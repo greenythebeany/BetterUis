@@ -195,10 +195,38 @@
   window.addEventListener('load', alignToHelp);
   if (document.fonts) document.fonts.ready.then(alignToHelp);
 
+  // Signed out (public pages): a "Sign in" button on the right end of the
+  // breadcrumb bar, in the extension's UI language (popup setting, 'auto' =
+  // the page's), keeping the page's lang= so the login form matches it.
+  const LOGIN_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M15 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2"/>' +
+    '<path d="M21 12h-13l3 -3"/><path d="M11 15l-3 -3"/></svg>';
+
+  function addLoginButton() {
+    if (/^\/(auth|system)\//.test(location.pathname)) return;
+    if (document.querySelector('a[href*="logout"]')) return;
+    const bar = document.querySelector('nav[aria-label="breadcrumb"]');
+    const i18n = window.BetterAisI18n;
+    if (!bar || !i18n || bar.querySelector('.ba-login-btn')) return;
+    const lang = i18n.languageFromUrl(location.href);
+    const link = document.createElement('a');
+    link.className = 'ba-login-btn';
+    link.href = '/auth/' + (lang ? '?lang=' + lang : '');
+    link.append(window.BetterAisDom.parseMarkup(LOGIN_ICON), document.createElement('span'));
+    bar.append(link);
+    const label = (setting) => {
+      link.lastChild.textContent = i18n.translator(i18n.resolve(setting))('signIn');
+    };
+    label('auto');
+    chrome.storage.local.get('uiLanguage', (data) => label(data.uiLanguage || 'auto'));
+  }
+
   // The site builds #menu-popup with its own script, sometimes after
   // DOMContentLoaded - so keep watching until the row exists, and give up
   // after a few seconds on pages that simply have no user menu.
   function start() {
+    addLoginButton();
     build();
     if (document.querySelector('.betterais-usermenu')) return;
     const observer = new MutationObserver(() => {

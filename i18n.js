@@ -49,6 +49,7 @@
       updateAction: 'Download',
       ttAccentLabel: 'Timetable in the accent color',
       ttAccentHint: 'Lectures and exercises in shades of the accent instead of green and blue.',
+      signIn: 'Log in',
     },
     sk: {
       brandSub: 'pre is.stuba.sk',
@@ -89,6 +90,7 @@
       updateAction: 'Stiahnuť',
       ttAccentLabel: 'Rozvrh vo farbe zvýraznenia',
       ttAccentHint: 'Prednášky a cvičenia v odtieňoch zvýraznenia namiesto zelenej a modrej.',
+      signIn: 'Prihlásiť sa',
     },
     cs: {
       brandSub: 'pro is.stuba.sk',
@@ -129,6 +131,7 @@
       updateAction: 'Stáhnout',
       ttAccentLabel: 'Rozvrh v barvě zvýraznění',
       ttAccentHint: 'Přednášky a cvičení v odstínech zvýraznění místo zelené a modré.',
+      signIn: 'Přihlásit se',
     },
   };
 

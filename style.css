@@ -5105,6 +5105,47 @@ html.light-mode #header ~ nav[aria-label="breadcrumb"] {
   }
 }
 
+/* "Sign in" on the bar's right end when signed out (header.js). Inset 6px
+   from the bar's edges; radius = bar radius (10px) - inset = 4px, so the
+   corners run parallel. Negative margins eat the bar's padding so the bar
+   keeps its 56px height. */
+html.dark-mode nav[aria-label="breadcrumb"] a.ba-login-btn,
+html.light-mode nav[aria-label="breadcrumb"] a.ba-login-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  margin: -8px calc(6px - var(--crumb-pad-r)) -8px auto !important;
+  padding: 0 18px;
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--link) !important;
+  font: 600 13.5px/1 var(--font-sans);
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: filter var(--t-fast) var(--ease);
+}
+
+html.dark-mode nav[aria-label="breadcrumb"] a.ba-login-btn:hover,
+html.light-mode nav[aria-label="breadcrumb"] a.ba-login-btn:hover {
+  color: var(--link) !important;
+  filter: brightness(.95);
+}
+
+nav[aria-label="breadcrumb"] a.ba-login-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 760px) {
+  html.dark-mode nav[aria-label="breadcrumb"] a.ba-login-btn,
+  html.light-mode nav[aria-label="breadcrumb"] a.ba-login-btn {
+    height: 40px;
+    margin: 2px 2px 2px auto !important;
+    padding: 0 14px;
+  }
+}
+
 /* The site nudges breadcrumb pieces with relative offsets (li top:-1px, the
    icon box top:-2px), which left the home icon 3px above the search/help
    icons on the bar's centre line. Flex centring does the job - drop them. */
@@ -7781,9 +7822,35 @@ html.light-mode .uis-masonry-box:has(input[name="odhlaseni"]) .uis-masonry-box-a
   flex: 1;
   padding: 12px 18px !important;
   border-color: var(--link) !important;
-  border-radius: var(--radius-pill) !important;
+  border-radius: var(--radius-sm) !important;
   background: var(--link) !important;
   color: #ffffff !important;
+}
+
+/* UIS pins title, text and actions to grid rows 1-3 (and the text to the
+   left), which dropped the ::before tile into row 4 under the button. Tile
+   first, the rest one row down, all centred. */
+html.dark-mode .uis-masonry-box:has(input[name="odhlaseni"])::before,
+html.light-mode .uis-masonry-box:has(input[name="odhlaseni"])::before {
+  grid-row: 1;
+}
+
+html.dark-mode .uis-masonry-box:has(input[name="odhlaseni"]) .uis-masonry-box-title,
+html.light-mode .uis-masonry-box:has(input[name="odhlaseni"]) .uis-masonry-box-title {
+  grid-row: 2;
+  justify-self: center;
+}
+
+html.dark-mode .uis-masonry-box:has(input[name="odhlaseni"]) .uis-masonry-box-desc,
+html.light-mode .uis-masonry-box:has(input[name="odhlaseni"]) .uis-masonry-box-desc {
+  grid-row: 3;
+  justify-self: center;
+  text-align: center !important;
+}
+
+html.dark-mode .uis-masonry-box:has(input[name="odhlaseni"]) .uis-masonry-box-actions,
+html.light-mode .uis-masonry-box:has(input[name="odhlaseni"]) .uis-masonry-box-actions {
+  grid-row: 4;
 }
 
 /* ---- public homepage (is.stuba.sk/ signed out, built by mobile.js) --------

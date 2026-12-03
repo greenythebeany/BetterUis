@@ -541,7 +541,7 @@ function MobileApp() {
                   en="The first prototype to try out. Allow installs from unknown sources when installing – the app isn't on Google Play yet."
                 />
               </p>
-              <a className="btn btn-primary" href={APP_APK_URL}><T sk="Stiahnuť APK (v0.1.0)" en="Download APK (v0.1.0)" /></a>
+              <a className="btn btn-primary" href={APP_APK_URL}><T sk="Stiahnuť APK (v0.1.1)" en="Download APK (v0.1.1)" /></a>
               <a className="text-link" href={APP_REPO_URL}><T sk="Zdrojový kód na GitHube →" en="Source code on GitHub →" /></a>
             </article>
           )}

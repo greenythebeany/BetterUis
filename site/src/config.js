@@ -17,4 +17,4 @@ export const FIREFOX_LIVE = false;
 // public release yet - the section links the repository until there is one.
 export const APP_REPO_URL = 'https://github.com/greenythebeany/BetterUis-App';
 // the current Android build; bump with each app release
-export const APP_APK_URL = 'https://github.com/greenythebeany/BetterUis-App/releases/download/v0.1.0/BetterUis-v0.1.0.apk';
+export const APP_APK_URL = 'https://github.com/greenythebeany/BetterUis-App/releases/download/v0.1.1/BetterUis-v0.1.1.apk';

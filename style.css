@@ -10778,3 +10778,12 @@ html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* phones: UIS gives #stranka "overflow-y: scroll" below 768px, a scrollbar
+   track that is never used (the page scrolls, not #stranka) and shows as an
+   empty 16px strip right of the content */
+@media (width < 768px) {
+  html:is(.dark-mode, .light-mode) #stranka {
+    overflow-y: visible !important;
+  }
+}

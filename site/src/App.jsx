@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { BROWSER_ICONS } from './browsers.js';
-import { STORE_LIVE, STORE_URL, FIREFOX_LIVE, FIREFOX_URL, RELEASE_URL, ISSUES_URL, INSTALL_GUIDE_URL, REPO_URL } from './config.js';
+import { STORE_LIVE, STORE_URL, FIREFOX_LIVE, FIREFOX_URL, RELEASE_URL, ISSUES_URL, INSTALL_GUIDE_URL, REPO_URL, APP_REPO_URL } from './config.js';
 
 // extension version, read from ../manifest.json at build time (vite.config.js)
 // eslint-disable-next-line no-undef
@@ -514,6 +514,54 @@ function Features({ accent, setAccent }) {
   );
 }
 
+// Mobile app teaser: an Android prototype exists, iOS is planned. Phones see
+// only the card for their own system, computers both.
+function MobileApp() {
+  const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
+  const showAndroid = !IS_IOS;
+  const showIos = IS_IOS || !isAndroid;
+  return (
+    <section className="section" id="aplikacia">
+      <div className="wrap">
+        <h2><T sk="Mobilná aplikácia" en="Mobile app" /></h2>
+        <p className="section-lead">
+          <T
+            sk="Pripravujeme BetterUis ako aplikáciu: ten istý dizajn, prihlásenie cez UIS, potiahnutie na obnovenie a neskôr aj offline rozvrh. Zadarmo a neoficiálne – nie je to aplikácia STU."
+            en="We're building BetterUis as an app: the same design, sign-in through UIS, pull to refresh and later an offline timetable. Free and unofficial – it is not an STU app."
+          />
+        </p>
+        <div className="install">
+          {showAndroid && (
+            <article className="install-card">
+              <span className="badge"><T sk="Prototyp" en="Prototype" /></span>
+              <h3>Android</h3>
+              <p>
+                <T
+                  sk="Prvý prototyp je hotový a testuje sa. Hotovú verziu na stiahnutie pridáme sem."
+                  en="The first prototype is built and being tested. The finished download will appear here."
+                />
+              </p>
+              <a className="text-link" href={APP_REPO_URL}><T sk="Prototyp na GitHube →" en="Prototype on GitHub →" /></a>
+            </article>
+          )}
+          {showIos && (
+            <article className="install-card">
+              <span className="badge"><T sk="Pripravujeme" en="Coming later" /></span>
+              <h3>iPhone a iPad</h3>
+              <p>
+                <T
+                  sk="Verzia pre iOS príde po Androide. Dovtedy funguje BetterUis na počítači."
+                  en="The iOS version comes after Android. Until then BetterUis works on a computer."
+                />
+              </p>
+            </article>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Install() {
   return (
     <section className="section" id="instalacia">
@@ -730,6 +778,7 @@ export default function App() {
         <BeforeAfter />
         <Features accent={accent} setAccent={setAccent} />
         <Install />
+        <MobileApp />
         <Faq />
       </main>
       <Footer />

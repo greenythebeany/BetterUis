@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BetterUis",
-  "version": "5.0.6",
+  "version": "5.1.0",
   "description": "__MSG_extDescription__",
   "default_locale": "sk",
   "permissions": [
@@ -41,7 +41,8 @@
         "i18n.js",
         "header.js",
         "motion.js",
-        "sizes.js"
+        "sizes.js",
+        "emails.js"
       ],
       "css": [
         "style.css",
@@ -69,6 +70,17 @@
       ],
       "js": [
         "studies.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "*://is.stuba.sk/auth/lide/*",
+        "*://is.stuba.sk/lide/*"
+      ],
+      "js": [
+        "people.js"
       ],
       "run_at": "document_idle",
       "all_frames": false

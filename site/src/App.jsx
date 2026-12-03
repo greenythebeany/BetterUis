@@ -36,7 +36,11 @@ function writeStored(key, value) {
 function initialLang() {
   const saved = readStored('bu-lang');
   if (saved === 'sk' || saved === 'en') return saved;
-  return /^(sk|cs)/i.test(navigator.language || '') ? 'sk' : 'en';
+  // crawlers (Googlebot renders with en-US) index the Slovak page the HTML
+  // and its meta tags are written in, not an English re-render
+  if (/bot|crawler|spider|slurp|lighthouse/i.test(navigator.userAgent || '')) return 'sk';
+  const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  return langs.some((l) => /^(sk|cs)/i.test(l)) ? 'sk' : 'en';
 }
 
 // ---- small pieces ----------------------------------------------------------
@@ -583,8 +587,8 @@ const FAQ = [
     en: ['Does it see my grades or messages?', 'It restyles the pages inside your browser, but nothing is saved or sent anywhere. There is no tracking and no data collection.'],
   },
   {
-    sk: ['Ako zapnúť tmavý režim v AIS / UIS STU?', 'Nainštaluj BetterUis pre Chrome, Brave, Edge alebo Firefox a v jeho okne vyber tému Tmavá, prípadne zapni tmavý režim podľa času.'],
-    en: ['How do I turn on dark mode in STU AIS / UIS?', 'Install BetterUis for Chrome, Brave, Edge or Firefox and pick the Dark theme in its popup, or let dark mode switch on by time of day.'],
+    sk: ['Ako zapnúť tmavý režim v UIS STU?', 'Nainštaluj BetterUis pre Chrome, Brave, Edge alebo Firefox a v jeho okne vyber tému Tmavá, prípadne zapni tmavý režim podľa času.'],
+    en: ['How do I turn on dark mode in STU UIS?', 'Install BetterUis for Chrome, Brave, Edge or Firefox and pick the Dark theme in its popup, or let dark mode switch on by time of day.'],
   },
   {
     sk: ['Môže na UIS niečo pokaziť?', 'Mení len vzhľad – každý formulár, tlačidlo a odkaz robí to isté ako predtým. Ak by niečo vyzeralo zle, vypni rozšírenie a pôvodná stránka je späť.'],
@@ -656,7 +660,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = lang === 'en' ? 'BetterUis – a modern look and dark mode for STU UIS / AIS (is.stuba.sk)' : 'BetterUis – moderný vzhľad a tmavý režim pre UIS / AIS STU (is.stuba.sk)';
+    document.title = lang === 'en' ? 'BetterUis – a modern look and dark mode for STU UIS (is.stuba.sk)' : 'BetterUis – moderný vzhľad a tmavý režim pre UIS STU (is.stuba.sk)';
   }, [lang]);
 
   useEffect(() => {

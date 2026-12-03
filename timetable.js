@@ -187,9 +187,15 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'betterais-ics-btn';
+    const pdfButton = document.createElement('button');
+    pdfButton.type = 'button';
+    pdfButton.className = 'betterais-ics-btn is-secondary';
+    const printButton = document.createElement('button');
+    printButton.type = 'button';
+    printButton.className = 'betterais-ics-btn is-secondary';
     const status = document.createElement('span');
     status.className = 'betterais-ics-status';
-    bar.append(button, status);
+    bar.append(button, pdfButton, printButton, status);
 
     // The last status shown, kept as a key + vars so a language switch can
     // re-render it instead of leaving a message in the old language.
@@ -200,6 +206,8 @@
     }
     function relabel() {
       button.textContent = t('icsButton');
+      pdfButton.textContent = t('pdfButton');
+      printButton.textContent = t('printButton');
       if (lastStatus) setStatus(lastStatus.key, lastStatus.vars);
     }
     relabel();
@@ -230,6 +238,21 @@
       } finally {
         button.disabled = false;
       }
+    });
+
+    // Browsers can't write a PDF on their own, so "PDF" is the print dialog
+    // too, with a hint to pick "Save as PDF" and the page title set to the
+    // name the saved file gets.
+    pdfButton.addEventListener('click', () => {
+      setStatus('pdfHint');
+      const previous = document.title;
+      document.title = t('pdfFileName');
+      window.addEventListener('afterprint', () => { document.title = previous; }, { once: true });
+      window.print();
+    });
+    printButton.addEventListener('click', () => {
+      setStatus(null);
+      window.print();
     });
 
     const title = document.getElementById('titulek');
@@ -479,6 +502,26 @@
       wrapControls(td);
     });
   }
+
+  // ---- print / PDF -------------------------------------------------------------
+  // Only the title and the week grid are printed, on landscape paper and in
+  // light colours whatever the theme (style.css, @media print). The copy is
+  // a body-level .ba-print box that exists only while printing, so Ctrl+P
+  // gets the same result as the buttons.
+  function preparePrint() {
+    const week = document.querySelector('.betterais-tt .ba-tt-week');
+    if (!week || document.querySelector('.ba-print')) return;
+    const box = node('div', 'ba-print');
+    const title = document.getElementById('titulek');
+    if (title) box.append(node('h1', 'ba-print-title', title.textContent.trim()));
+    box.append(week.cloneNode(true));
+    document.body.append(box);
+  }
+
+  window.addEventListener('beforeprint', preparePrint);
+  window.addEventListener('afterprint', () => {
+    document.querySelectorAll('.ba-print').forEach((box) => box.remove());
+  });
 
   inject();
   buildTimetableView();

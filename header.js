@@ -80,11 +80,46 @@
       const flags = langs.cloneNode(true);
       flags.className = 'betterais-usermenu-langs';
       nameDay.classList.add('betterais-nameday');
+      markNameDay(nameDay);
       nameDay.append(flags);
+      splitDate(nameDay.nextElementSibling);
     }
     header.classList.add('betterais-has-usermenu');
     addWordmark(header);
     alignToHelp();
+  }
+
+  // The first line is the day's name day, not the user's name: a cake
+  // glyph and a muted tone (style.css) say so, the tooltip spells it out.
+  const CAKE_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M3 20h18v-8a3 3 0 0 0 -3 -3h-12a3 3 0 0 0 -3 3v8z"/>' +
+    '<path d="M3 14.803c.312 .135 .654 .204 1 .197a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1c.35 .007 .692 -.062 1 -.197"/>' +
+    '<path d="M12 4l1.465 1.638a2 2 0 1 1 -3.015 .099l1.55 -1.737z"/></svg>';
+
+  function markNameDay(line) {
+    const textNode = Array.from(line.childNodes).find((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+    if (!textNode) return;
+    const label = document.createElement('span');
+    label.className = 'betterais-nameday-text';
+    const i18n = window.BetterAisI18n;
+    if (i18n) label.title = i18n.translator(i18n.resolve('auto'))('nameDay');
+    label.append(window.BetterAisDom.parseMarkup(CAKE_ICON), textNode.textContent.trim());
+    textNode.replaceWith(label);
+  }
+
+  // "2. 12. 2026  16:01" -> date | time, so the line can span the same
+  // width as the name-day line above it
+  function splitDate(line) {
+    if (!line || line.classList.contains('dvdr')) return;
+    const match = /^(.*\d)\s+(\d{1,2}:\d{2})$/.exec(line.textContent.replace(/\s+/g, ' ').trim());
+    if (!match) return;
+    const day = document.createElement('span');
+    const time = document.createElement('span');
+    day.textContent = match[1];
+    time.textContent = match[2];
+    line.replaceChildren(day, time);
+    line.classList.add('betterais-date');
   }
 
   // "UIS" wordmark after the site's own logo: two accent squares sit above a
@@ -106,9 +141,9 @@
   // in the U's place, full height, in the same weight as "IS" - no accent.
   // The A is a little wider than the U, so "IS" moves right.
   const WORDMARK_AIS =
-    '<svg class="betterais-wordmark" data-brand="ais" viewBox="0 0 132 60" role="img" aria-label="AIS">' +
+    '<svg class="betterais-wordmark" data-brand="ais" viewBox="0 0 127 60" role="img" aria-label="AIS">' +
     '<path class="wm-a" fill-rule="evenodd" d="M0 58L18 2H30L48 58H35L31.14 46H16.86L13 58ZM19.43 38L24 23.8L28.57 38Z"/>' +
-    '<text class="wm-text" x="55" y="58">IS</text>' +
+    '<text class="wm-text" x="50" y="58">IS</text>' +
     '<text class="wm-full" x="-2" y="58">AIS</text>' +
     '</svg>';
 
@@ -120,6 +155,31 @@
     const left = header.querySelector('.left');
     if (!left || left.querySelector('.betterais-wordmark')) return;
     left.prepend(window.BetterAisDom.parseMarkup(wordmarkMarkup()));
+    linkHome(left);
+  }
+
+  // The UIS | STU logo goes home, like the house in the breadcrumb bar
+  // (instead of the site's "about the system" box on #uis-logo). Capture
+  // phase, so the site's own click handler on the logo never runs.
+  function homeHref() {
+    const crumb = document.querySelector('nav[aria-label="breadcrumb"] .breadcrumb-item:first-child a[href]');
+    return crumb ? crumb.href : '/';
+  }
+
+  function linkHome(left) {
+    if (left.hasAttribute('data-betterais-home')) return;
+    left.setAttribute('data-betterais-home', '');
+    left.setAttribute('role', 'link');
+    left.tabIndex = 0;
+    const go = (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.ctrlKey || event.metaKey || event.button === 1) window.open(homeHref(), '_blank');
+      else window.location.href = homeHref();
+    };
+    left.addEventListener('click', go, true);
+    left.addEventListener('auxclick', (event) => { if (event.button === 1) go(event); }, true);
+    left.addEventListener('keydown', (event) => { if (event.key === 'Enter') go(event); });
   }
 
   // the popup toggle flips html[data-brand] live - swap the drawn wordmark

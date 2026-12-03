@@ -576,6 +576,24 @@ html.light-mode [aria-label="breadcrumb"] {
   margin-left: auto;
 }
 
+/* since Dec 2026 search + help sit in one .buttonsinbreadcrumbs wrapper:
+   the wrapper goes right, search inside it no longer pushes */
+html:is(.dark-mode, .light-mode) [aria-label="breadcrumb"] .buttonsinbreadcrumbs {
+  display: flex !important;
+  align-items: center !important;
+  margin-left: auto !important;
+}
+
+html:is(.dark-mode, .light-mode) [aria-label="breadcrumb"] .buttonsinbreadcrumbs > .searchinbreadcrumbs {
+  margin-left: 0;
+}
+
+/* ...and the header's university name became a heading with a link;
+   BetterUis draws its own STU mark (#header .left::after) */
+html:is(.dark-mode, .light-mode) #header .left > [role="heading"] {
+  display: none !important;
+}
+
 /* Right-hand breathing room lives on the last icon, not the bar: on some
    setups the bar's own padding is forced to 0 by the site, which left the ?
    icon flush against the edge. header.js then centres the logout icon over
@@ -783,7 +801,7 @@ input[type="button"] {
   background-color: var(--link) !important;
   padding: 9px 18px;
   border: none !important;
-  border-radius: var(--radius-pill) !important;
+  border-radius: var(--radius-sm) !important;
   cursor: pointer;
   font: 600 13px/1 var(--font-sans) !important;
   letter-spacing: .01em;
@@ -1554,6 +1572,17 @@ html.light-mode #menitko #vsechny-polozky > .polozky-obal {
   margin-bottom: 14px;
 }
 
+/* "Otvoriť všetko" sits halfway between the breadcrumb bar and the cards:
+   24px above (the bar's 40px bottom margin pulled back) and 24px below
+   (the cards' grid row adds -8px of its own) */
+html:is(.dark-mode, .light-mode) #base .menitko-all {
+  margin: -16px 0 32px !important;
+}
+
+html:is(.dark-mode, .light-mode) #base .menitko-all :is(#otevrit-vse, #zavrit-vse) {
+  margin: 0 !important;
+}
+
 html.dark-mode #finder a,
 html.dark-mode #otevrit-vse a,
 html.dark-mode #zavrit-vse a,
@@ -1571,7 +1600,8 @@ html.light-mode #zavrit-vse a {
   height: 100%;
   min-height: 40px;
   padding: 10px 20px;
-  border-radius: var(--radius-pill) !important;
+  /* same corners as the breadcrumb bar */
+  border-radius: var(--radius-sm) !important;
   font: 600 13px/1 var(--font-sans);
   box-shadow: var(--elev);
   transition: filter var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
@@ -2772,6 +2802,26 @@ html.light-mode .uis_msg.warning {
 .uis_msg .uf-icon {
   flex: none;
   margin-top: 1px;
+}
+
+/* the site gives the icon an 8.8px margin and pins its glyph to the box's
+   top-left corner: drop both, centre the glyph and the icon on the text */
+html:is(.dark-mode, .light-mode) .uis_msg {
+  align-items: center !important;
+}
+
+html:is(.dark-mode, .light-mode) .uis_msg > .uf-icon {
+  align-self: center !important;
+  margin: 0 !important;
+}
+
+html:is(.dark-mode, .light-mode) .uis_msg > div {
+  margin: 0 !important;
+}
+
+html:is(.dark-mode, .light-mode) .uis_msg > .uf-icon > svg {
+  inset: 0 !important;
+  margin: auto !important;
 }
 
 /* ---- form controls ------------------------------------------------------- */
@@ -4511,7 +4561,7 @@ html.light-mode table.betterais-rowtable > tbody > tr.sudy:not(.betterais-card-h
   background-color: var(--link) !important;
   padding: 10px 20px;
   border: none !important;
-  border-radius: var(--radius-pill) !important;
+  border-radius: var(--radius-sm) !important;
   cursor: pointer;
   font: 600 13px/1 var(--font-sans);
   letter-spacing: .01em;
@@ -4827,6 +4877,56 @@ html.light-mode #header.betterais-has-usermenu .right .info {
   gap: 10px;
 }
 
+/* name day and date are quiet context, not the user's name (header.js
+   markNameDay / splitDate): muted, a size down, cake glyph on the name */
+html:is(.dark-mode, .light-mode) #header .betterais-nameday-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mute);
+  font-size: 13.5px;
+}
+
+html:is(.dark-mode, .light-mode) #header .betterais-nameday-text svg {
+  width: 15px;
+  height: 15px;
+}
+
+html:is(.dark-mode, .light-mode) #header .betterais-date {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--mute);
+  font-size: 13.5px;
+}
+
+/* the user's own name stands out in the icon row */
+html:is(.dark-mode, .light-mode) #header a.betterais-usermenu-name {
+  color: var(--ink) !important;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* desktop: name-day and date lines share one right-hand column, so both
+   run exactly as wide as the wider of the two; the hairline and the icon
+   row span the whole block */
+@media (min-width: 761px) {
+  html:is(.dark-mode, .light-mode) #header.betterais-has-usermenu .right .info {
+    display: grid !important;
+    grid-template-columns: 1fr max-content;
+    row-gap: 2px;
+  }
+
+  html:is(.dark-mode, .light-mode) #header.betterais-has-usermenu .right .info > * {
+    grid-column: 1 / -1;
+  }
+
+  html:is(.dark-mode, .light-mode) #header.betterais-has-usermenu .right .info > :is(.betterais-nameday, .betterais-date) {
+    grid-column: 2;
+    justify-content: space-between;
+  }
+}
+
 .betterais-usermenu-badge {
   min-width: 18px;
   padding: 1px 6px;
@@ -4921,6 +5021,17 @@ html.light-mode #header .left {
   gap: 0 !important;
   min-width: 0;
   font-size: 0 !important;
+}
+
+/* the logo links home (header.js linkHome) */
+html:is(.dark-mode, .light-mode) #header .left[data-betterais-home] {
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+html:is(.dark-mode, .light-mode) #header .left[data-betterais-home]:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
 }
 
 html.dark-mode #header .right,
@@ -5899,7 +6010,7 @@ html.light-mode #ui-datepicker-div .ui-datepicker-buttonpane button {
   margin: 0 !important;
   padding: 7px 14px !important;
   border: 1px solid var(--line-2) !important;
-  border-radius: 999px !important;
+  border-radius: var(--radius-sm) !important;
   background: none !important;
   color: var(--ink) !important;
   font: 600 12px/1 var(--font-sans) !important;
@@ -8741,6 +8852,14 @@ html.light-mode .zasadky-container > .zasadka:not(.vyveska) {
   display: inline-block;
 }
 
+/* the site pins each glyph to its icon box's top-left corner, so a 16px
+   glyph in a 19px box (system message, important "!", tag +) sat ~1.5px
+   high - centre it in the box */
+:root:is(.dark-mode, .light-mode) #base table.ba-mail-list td .uf-icon > svg {
+  inset: 0 !important;
+  margin: auto !important;
+}
+
 /* forwarding notice sits on the page, not on a grey slab */
 :root:is(.dark-mode, .light-mode) #base .ba-mail-main > table:first-child,
 :root:is(.dark-mode, .light-mode) #base .ba-mail-main > table:first-child td {
@@ -8937,7 +9056,7 @@ html.light-mode .zasadky-container > .zasadka:not(.vyveska) {
   margin: 0 !important;
   padding: 8px 18px !important;
   border: 1px solid var(--line) !important;
-  border-radius: var(--radius-pill) !important;
+  border-radius: var(--radius-sm) !important;
   background: var(--surface) !important;
   box-shadow: none !important;
   color: var(--ink) !important;
@@ -9352,7 +9471,7 @@ html.light-mode #menitko .polozky-obal > .ramecek-boky > div > .polozky-obr {
   gap: 6px;
   padding: 4px 12px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--surface);
 }
 
@@ -9613,9 +9732,256 @@ html.light-mode #menitko .polozky-obal > .ramecek-boky > div > .polozky-obr {
    header.js draws a separate AIS mark: a plain A in place of the U, no
    accent; the viewBox is a little wider. */
 .betterais-wordmark[data-brand="ais"] {
-  aspect-ratio: 132 / 60;
+  aspect-ratio: 127 / 60;
 }
 
 .betterais-wordmark .wm-a {
   fill: var(--ink);
+}
+
+/* ---- study overviews (studies.js: E-index, Kontrola plánu) ---------------
+   Icons that only carried a word become labelled pills, results a coloured
+   grade square, period labels real headings, two-column statistics tables
+   number tiles. Kontrola plánu splits into one card per subject group. */
+html:is(.dark-mode, .light-mode) .ba-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font: 600 11.5px/1 var(--font-sans);
+  white-space: nowrap;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pill small {
+  font: 500 11px/1 var(--font-sans);
+  opacity: .8;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pill.is-req {
+  border-color: color-mix(in srgb, var(--link) 30%, transparent);
+  background: color-mix(in srgb, var(--link) 12%, transparent);
+  color: var(--link);
+}
+
+html:is(.dark-mode, .light-mode) .ba-pill.is-opt {
+  border-color: color-mix(in srgb, var(--tone-warn) 35%, transparent);
+  background: color-mix(in srgb, var(--tone-warn) 12%, transparent);
+  color: var(--tone-warn);
+}
+
+html:is(.dark-mode, .light-mode) .ba-pill.is-free {
+  border-color: color-mix(in srgb, var(--tone-info) 35%, transparent);
+  background: color-mix(in srgb, var(--tone-info) 12%, transparent);
+  color: var(--tone-info);
+}
+
+html:is(.dark-mode, .light-mode) .ba-pill.is-ok {
+  border-color: color-mix(in srgb, #2e8b57 35%, transparent);
+  background: color-mix(in srgb, #2e8b57 12%, transparent);
+  color: #2e8b57;
+}
+
+html.dark-mode .ba-pill.is-ok {
+  color: #5cc28a;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pill.is-bad {
+  border-color: color-mix(in srgb, var(--tone-danger) 35%, transparent);
+  background: color-mix(in srgb, var(--tone-danger) 12%, transparent);
+  color: var(--tone-danger);
+}
+
+/* grade square: A darkest green ... E orange, FX red, Z (credit) blue */
+html:is(.dark-mode, .light-mode) .ba-grade {
+  --grade: #6b7280;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-2);
+  font: 400 13px/1 var(--font-sans);
+  white-space: nowrap;
+}
+
+html:is(.dark-mode, .light-mode) .ba-grade b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: var(--grade);
+  color: #ffffff;
+  font: 700 12px/1 var(--font-sans);
+}
+
+.ba-grade[data-grade="A"] { --grade: #1b7f3b !important; }
+.ba-grade[data-grade="B"] { --grade: #3f9a3a !important; }
+.ba-grade[data-grade="C"] { --grade: #7a9a1e !important; }
+.ba-grade[data-grade="D"] { --grade: #c08a00 !important; }
+.ba-grade[data-grade="E"] { --grade: #d9661f !important; }
+.ba-grade:is([data-grade="FX"], [data-grade="F"], [data-fail]) { --grade: #c62f35 !important; }
+.ba-grade[data-grade="Z"] { --grade: #2c6bb5 !important; }
+
+html:is(.dark-mode, .light-mode) .ba-course-table td.odsazena,
+html:is(.dark-mode, .light-mode) .ba-course-table th.zahlavi {
+  text-align: left !important;
+}
+
+html:is(.dark-mode, .light-mode) .ba-study-heading {
+  margin: 32px 0 52px;
+  color: var(--ink);
+  font: 600 18px/1.3 var(--font-sans);
+}
+
+/* no table toolbar under it (studies.js tightenHeadings) */
+html:is(.dark-mode, .light-mode) .ba-study-heading.is-tight {
+  margin-bottom: 14px;
+}
+
+html:is(.dark-mode, .light-mode) .ba-stats {
+  margin: 32px 0 8px;
+}
+
+html:is(.dark-mode, .light-mode) .ba-stats h3 {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font: 600 15px/1.3 var(--font-sans);
+}
+
+html:is(.dark-mode, .light-mode) .ba-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+html:is(.dark-mode, .light-mode) .ba-stats-grid.ba-facts {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  margin: 0 0 24px;
+}
+
+html:is(.dark-mode, .light-mode) .ba-stat {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--elev);
+}
+
+html:is(.dark-mode, .light-mode) .ba-stat b {
+  display: block;
+  color: var(--ink);
+  font: 600 26px/1.1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+html:is(.dark-mode, .light-mode) .ba-stat.is-key b {
+  color: var(--link);
+}
+
+html:is(.dark-mode, .light-mode) .ba-stat span {
+  display: block;
+  margin-top: 6px;
+  color: var(--mute);
+  font: 400 12.5px/1.45 var(--font-sans);
+}
+
+/* study facts: label above a smaller value */
+html:is(.dark-mode, .light-mode) .ba-facts .ba-stat span {
+  margin: 0 0 6px;
+}
+
+html:is(.dark-mode, .light-mode) .ba-facts .ba-stat b {
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+html:is(.dark-mode, .light-mode) .ba-plan-checks {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+html:is(.dark-mode, .light-mode) .ba-plan-check {
+  --check: #2e8b57;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid color-mix(in srgb, var(--check) 30%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--check) 9%, var(--surface));
+  color: var(--ink);
+  font: 600 14px/1.4 var(--font-sans);
+}
+
+html:is(.dark-mode, .light-mode) .ba-plan-check.is-open {
+  --check: var(--tone-warn);
+}
+
+html:is(.dark-mode, .light-mode) .ba-plan-check svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--check);
+}
+
+html:is(.dark-mode, .light-mode) .ba-plan-group {
+  margin: 0 0 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--elev);
+}
+
+html:is(.dark-mode, .light-mode) .ba-plan-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font: 600 14px/1.3 var(--font-sans);
+}
+
+html:is(.dark-mode, .light-mode) .ba-plan-head .ba-pill {
+  margin-left: auto;
+}
+
+html:is(.dark-mode, .light-mode) .ba-plan-group table {
+  width: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  table-layout: fixed;
+}
+
+html:is(.dark-mode, .light-mode) .ba-plan-group table tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+/* same column widths in every group card (the hidden tm number cell is
+   the first child) */
+.ba-plan-group td.odsazena:nth-child(2) { width: 13%; }
+.ba-plan-group td.odsazena:nth-child(3) { width: 39%; }
+.ba-plan-group td.odsazena:nth-child(4) { width: 12%; }
+.ba-plan-group td.odsazena:nth-child(5) { width: 10%; }
+.ba-plan-group td.odsazena:nth-child(6) { width: 10%; }
+.ba-plan-group td.odsazena:nth-child(7) { width: 16%; }
+
+@media (max-width: 760px) {
+  html:is(.dark-mode, .light-mode) .ba-plan-group table {
+    table-layout: auto;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-study-heading {
+    margin: 24px 0 12px;
+  }
 }

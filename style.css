@@ -10770,6 +10770,16 @@ html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl
   }
 }
 
+/* UIS stripes its highlight tables itself (every 2nd tr.uis-hl-table light
+   grey, rgb(231 234 237)). BetterUis paints the cells, so the stripe only
+   showed through transparent cells - e.g. the hidden number cell in the
+   rounded bottom-left corner of the Moje štúdium table, a light corner in
+   dark mode. Low specificity on purpose: BetterUis's own row backgrounds
+   (hover tint, phone cards, form rows) still win. */
+html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
+  background-color: transparent !important;
+}
+
 /* phones: UIS's #stranka grid keeps a second (empty) column next to its
    one-column areas, so pages with narrow content took only part of the
    width - one full-width column */

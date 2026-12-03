@@ -6919,6 +6919,39 @@ html.light-mode table:has(> thead > tr.zahlavi) td.odsazena:has(> input[type="ra
     box-shadow: none !important;
   }
 
+  /* UIS | STU side by side (the site's own phone CSS stacks the logo box
+     into a column), with room above it */
+  html.dark-mode #header > .left,
+  html.light-mode #header > .left {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+  }
+
+  html.dark-mode .wholepage > #header,
+  html.light-mode .wholepage > #header {
+    padding-top: 16px !important;
+  }
+
+  /* signed out: date on the left, language flags on the right */
+  html.dark-mode #header:not(.betterais-has-usermenu) .right .info,
+  html.light-mode #header:not(.betterais-has-usermenu) .right .info {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+    color: var(--mute) !important;
+  }
+
+  html.dark-mode #header:not(.betterais-has-usermenu) .right .info > .lang-switcher,
+  html.light-mode #header:not(.betterais-has-usermenu) .right .info > .lang-switcher {
+    margin: 0 !important;
+  }
+
   /* the profile photo has no room next to the stacked header */
   html.dark-mode[data-pfp] #header #pfp,
   html.light-mode[data-pfp] #header #pfp,

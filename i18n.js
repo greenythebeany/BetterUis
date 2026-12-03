@@ -56,6 +56,8 @@
       signIn: 'Log in',
       nameDay: 'Name day',
       courseFolder: 'Course folder',
+      peopleUnits: 'Workplaces',
+      peopleGroups: 'Who to search',
     },
     sk: {
       brandSub: 'pre is.stuba.sk',
@@ -103,6 +105,8 @@
       signIn: 'Prihlásiť sa',
       nameDay: 'Meniny',
       courseFolder: 'Zložka predmetu',
+      peopleUnits: 'Pracoviská',
+      peopleGroups: 'Koho hľadať',
     },
     cs: {
       brandSub: 'pro is.stuba.sk',
@@ -150,6 +154,8 @@
       signIn: 'Přihlásit se',
       nameDay: 'Svátek',
       courseFolder: 'Složka předmětu',
+      peopleUnits: 'Pracoviště',
+      peopleGroups: 'Koho hledat',
     },
   };
 

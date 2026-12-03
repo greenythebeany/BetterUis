@@ -38,7 +38,7 @@
       const svg = (window.BetterAisIcons || {})[MENU_ICONS[sysid]];
       if (svg) {
         link.classList.add('is-icon');
-        link.title = name;
+        link.setAttribute('data-ba-tip', name);
         link.setAttribute('aria-label', name);
         window.BetterAisDom.setMarkup(link, svg.replace('<svg ', '<svg class="betterais-icon" aria-hidden="true" '));
       } else {
@@ -50,7 +50,8 @@
         count.className = 'betterais-usermenu-badge';
         count.textContent = badge.textContent.trim();
         link.append(count);
-        link.title = `${name} (${count.textContent})`;
+        if (link.hasAttribute('data-ba-tip')) link.setAttribute('data-ba-tip', `${name} (${count.textContent})`);
+        else link.title = `${name} (${count.textContent})`;
       }
       if (/logout/.test(item.pathname)) {
         link.classList.add('is-logout');
@@ -172,6 +173,8 @@
     left.setAttribute('role', 'link');
     left.tabIndex = 0;
     const go = (event) => {
+      // a control placed in the logo row (the app's settings button) keeps its own click
+      if (event.target.closest && event.target.closest('button')) return;
       event.preventDefault();
       event.stopPropagation();
       if (event.ctrlKey || event.metaKey || event.button === 1) window.open(homeHref(), '_blank');
@@ -293,7 +296,34 @@
   // The site builds #menu-popup with its own script, sometimes after
   // DOMContentLoaded - so keep watching until the row exists, and give up
   // after a few seconds on pages that simply have no user menu.
+  // page subtitle "Study – <b>…</b>, period – <b>…</b>": one line per
+  // "Label – value" pair, the label capitalised. Read from the markup (text
+  // before each <b>), so it works in every UIS language.
+  function splitSubtitle() {
+    const sub = document.querySelector('#titulek > div');
+    if (!sub || sub.querySelector('select, input, .ba-subtitle-line')) return;
+    const nodes = Array.from(sub.childNodes);
+    if (!nodes.some((n) => n.nodeType === 1 && n.tagName === 'B')) return;
+    const lines = [];
+    let line = null;
+    nodes.forEach((n) => {
+      if (n.nodeType === 3) {
+        const label = n.textContent.replace(/^[\s,]+/, '').replace(/\s+$/, '');
+        if (!label) { n.remove(); return; }
+        line = document.createElement('div');
+        line.className = 'ba-subtitle-line';
+        line.append(label.charAt(0).toLocaleUpperCase() + label.slice(1) + ' ');
+        lines.push(line);
+        n.remove();
+      } else if (line) {
+        line.append(n);
+      }
+    });
+    if (lines.length) sub.prepend(...lines);
+  }
+
   function start() {
+    splitSubtitle();
     addLoginButton();
     build();
     if (document.querySelector('.betterais-usermenu')) return;

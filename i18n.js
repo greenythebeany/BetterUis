@@ -51,6 +51,7 @@
       ttAccentHint: 'Lectures and exercises in shades of the accent instead of green and blue.',
       signIn: 'Log in',
       nameDay: 'Name day',
+      courseFolder: 'Course folder',
     },
     sk: {
       brandSub: 'pre is.stuba.sk',
@@ -93,6 +94,7 @@
       ttAccentHint: 'Prednášky a cvičenia v odtieňoch zvýraznenia namiesto zelenej a modrej.',
       signIn: 'Prihlásiť sa',
       nameDay: 'Meniny',
+      courseFolder: 'Zložka predmetu',
     },
     cs: {
       brandSub: 'pro is.stuba.sk',
@@ -135,6 +137,7 @@
       ttAccentHint: 'Přednášky a cvičení v odstínech zvýraznění místo zelené a modré.',
       signIn: 'Přihlásit se',
       nameDay: 'Svátek',
+      courseFolder: 'Složka předmětu',
     },
   };
 

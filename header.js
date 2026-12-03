@@ -322,8 +322,25 @@
     if (lines.length) sub.prepend(...lines);
   }
 
+  // breadcrumb names cut off on narrow screens fade out instead of ending in
+  // a hard edge or "..." (style.css: [data-ba-cut])
+  function fadeCutCrumbs() {
+    const trail = document.querySelector('nav[aria-label="breadcrumb"] .breadcrumb');
+    if (!trail || trail.hasAttribute('data-ba-fade')) return;
+    trail.setAttribute('data-ba-fade', '');
+    const mark = () => {
+      trail.querySelectorAll('.breadcrumb-item > :is(a, span)').forEach((name) => {
+        name.toggleAttribute('data-ba-cut', name.scrollWidth > name.clientWidth + 1);
+      });
+    };
+    mark();
+    if (window.ResizeObserver) new ResizeObserver(mark).observe(trail);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(mark);
+  }
+
   function start() {
     splitSubtitle();
+    fadeCutCrumbs();
     addLoginButton();
     build();
     if (document.querySelector('.betterais-usermenu')) return;

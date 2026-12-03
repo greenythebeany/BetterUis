@@ -9700,6 +9700,13 @@ html.light-mode #menitko .polozky-obal > .ramecek-boky > div > .polozky-obr {
     text-overflow: ellipsis;
   }
 
+  /* cut-off names (header.js marks them) fade out softly at the end */
+  :root:is(.dark-mode, .light-mode) nav[aria-label="breadcrumb"] .breadcrumb-item > [data-ba-cut] {
+    text-overflow: clip;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
+  }
+
   :root:is(.dark-mode, .light-mode) #base table:has(> tbody > tr > td > a > .uf-icon[data-sysid="aktualizace-zaznamu"]) {
     width: 100% !important;
   }
@@ -10598,5 +10605,176 @@ html:is(.dark-mode, .light-mode) a.ba-person-action .uf-icon > svg {
 
   html:is(.dark-mode, .light-mode) .ba-person-body > .ba-person-block {
     margin-top: 0;
+  }
+}
+
+/* ---- document server: one document (dok_server/dokumenty_cteni.pl) --------
+   "Label: | value" rows become a card like the profile's contacts; the
+   blank spacer rows go, the attachment's download button sits under it.
+   Stacked label-over-value on phones. */
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] > table {
+  display: block !important;
+  width: auto !important;
+  margin: 8px 0 24px;
+  padding: 8px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--elev);
+}
+
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] > table > tbody {
+  display: grid !important;
+}
+
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] > table > tbody > tr {
+  display: grid !important;
+  border-bottom: none !important;
+  margin: 0 !important;
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  background: none !important;
+}
+
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] > table > tbody > tr:not(:has(> td > b)) {
+  display: none !important;
+}
+
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] > table > tbody > tr:has(> td > b):first-child,
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] > table > tbody > tr:not(:has(> td > b)) + tr:has(> td > b):nth-child(2) {
+  border-top: none;
+}
+
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] > table > tbody > tr > td {
+  display: block !important;
+  width: auto !important;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  min-width: 0;
+  color: var(--ink);
+  font: 400 14px/1.5 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] > table > tbody > tr > td:first-child,
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] > table > tbody > tr > td:first-child b {
+  color: var(--mute) !important;
+  font-weight: 400;
+}
+
+/* empty comment: a dash instead of a blank */
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] > table > tbody > tr > td:last-child:empty::after {
+  content: "–";
+  color: var(--mute);
+}
+
+html:is(.dark-mode, .light-mode) #base #stranka main.mainpage:has(> form[action$="dokumenty_cteni.pl"]) {
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* attachment (documents.js): big file icon, name, size in MB */
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] .ba-attachment {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] .ba-attachment-icon {
+  flex: none;
+  display: inline-flex;
+  width: 40px !important;
+  height: 40px !important;
+  vertical-align: middle;
+}
+
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] .ba-attachment-icon svg {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] .ba-attachment-name {
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] .ba-attachment-size {
+  flex: none;
+  margin-left: auto;
+  color: var(--mute);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] .ba-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  margin-top: 20px !important;
+  padding: 9px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--link);
+  color: #fff;
+  font: 600 13px/1 var(--font-sans);
+  letter-spacing: .01em;
+  cursor: pointer;
+  transition: filter var(--t-fast) var(--ease);
+}
+
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] .ba-download-btn:hover {
+  filter: brightness(1.08);
+}
+
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] .ba-download-btn:active {
+  filter: brightness(.94);
+}
+
+html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] .ba-download-btn svg {
+  flex: none;
+}
+
+@media (max-width: 760px) {
+  html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] > table {
+    padding: 4px 16px;
+  }
+
+  html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] > table > tbody > tr {
+    grid-template-columns: 1fr !important;
+    gap: 2px;
+  }
+
+  html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] .ba-download-btn {
+    width: 100%;
+  }
+}
+
+/* header divider above the icon row: reaches as far past the icons on the
+   left as it does past the sign-out arrow on the right */
+@media (min-width: 761px) {
+  html:is(.dark-mode, .light-mode) #header.betterais-has-usermenu .right .info > .dvdr {
+    left: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    justify-self: stretch;
+    margin-left: -15px !important;
+    margin-right: -15px !important;
+  }
+}
+
+/* phones: UIS's #stranka grid keeps a second (empty) column next to its
+   one-column areas, so pages with narrow content took only part of the
+   width - one full-width column */
+@media (max-width: 760px) {
+  html:is(.dark-mode, .light-mode) #base #stranka {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 }

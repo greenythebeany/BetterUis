@@ -87,6 +87,16 @@
     },
     {
       "matches": [
+        "*://is.stuba.sk/auth/dok_server/dokumenty_cteni.pl*"
+      ],
+      "js": [
+        "documents.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
         "*://is.stuba.sk/auth/katalog/rozvrhy_view.pl*"
       ],
       "js": [

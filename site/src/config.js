@@ -12,3 +12,7 @@ export const INSTALL_GUIDE_URL = `${REPO_URL}#installation`;
 // has made it public, and the Firefox card links straight to it.
 export const FIREFOX_URL = 'https://addons.mozilla.org/firefox/addon/betteruis/';
 export const FIREFOX_LIVE = false;
+
+// Android app prototype (Flutter WebView with the BetterUis design). No
+// public release yet - the section links the repository until there is one.
+export const APP_REPO_URL = 'https://github.com/greenythebeany/BetterUis-App';

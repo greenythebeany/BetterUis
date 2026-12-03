@@ -38,7 +38,7 @@ function initialLang() {
   if (saved === 'sk' || saved === 'en') return saved;
   // crawlers (Googlebot renders with en-US) index the Slovak page the HTML
   // and its meta tags are written in, not an English re-render
-  if (/bot|crawler|spider|slurp|lighthouse/i.test(navigator.userAgent || '')) return 'sk';
+  if (/bot|crawler|spider|slurp|google|bing|yandex|baidu|duckduck|lighthouse|headless|inspectiontool/i.test(navigator.userAgent || '')) return 'sk';
   const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
   return langs.some((l) => /^(sk|cs)/i.test(l)) ? 'sk' : 'en';
 }

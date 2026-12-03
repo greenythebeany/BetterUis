@@ -7024,6 +7024,40 @@ html.light-mode table:has(> thead > tr.zahlavi) td.odsazena:has(> input[type="ra
     color: var(--mute) !important;
   }
 
+  html.dark-mode .ba-att-ops a[data-ba-tip],
+  html.light-mode .ba-att-ops a[data-ba-tip] {
+    position: relative;
+  }
+
+  html.dark-mode .ba-att-ops a[data-ba-tip]::after,
+  html.light-mode .ba-att-ops a[data-ba-tip]::after {
+    content: attr(data-ba-tip);
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 20;
+    padding: 5px 9px;
+    border-radius: var(--radius-sm);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-2px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+
+  html.dark-mode .ba-att-ops a[data-ba-tip]:hover::after,
+  html.dark-mode .ba-att-ops a[data-ba-tip]:focus-visible::after,
+  html.light-mode .ba-att-ops a[data-ba-tip]:hover::after,
+  html.light-mode .ba-att-ops a[data-ba-tip]:focus-visible::after {
+    opacity: 1;
+    transform: none;
+  }
+
   html.dark-mode .ba-att-ops .uf-icon,
   html.light-mode .ba-att-ops .uf-icon {
     display: inline-flex !important;

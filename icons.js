@@ -97,6 +97,8 @@
     'base-home': { icon: 'home' },
     'base-email': { icon: 'mail' },
     'base-email-nook': { icon: 'mail' },
+    // notifications on ("Zrušiť posielanie upozornenia") - green mail
+    'base-email-ok': { icon: 'mail', tone: 'ok' },
     // e-test points (List záznamníka učiteľa) - was a green clip-art sheet
     'etesty-body': { icon: 'file-description' },
     'base-help': { icon: 'help' },
@@ -136,6 +138,8 @@
     'prihlasovani-zkousky': { icon: 'pencil' },
     'studevid-diplomka-navrh': { icon: 'notebook' },
     'hodnoceni-prubezne': { icon: 'chart-bar' },
+    // Automatické hodnotenie - a 3-layer site sprite (sheet + gear + badge)
+    'auto-hodnoceni': { icon: 'clipboard-check' },
     'post-slozky': { icon: 'folder' },
     // Miesta odovzdania: "Zobraziť súbory" - the site sprite is white-only
     'base-op': { icon: 'folder' },

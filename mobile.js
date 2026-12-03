@@ -407,6 +407,23 @@
     return { state, title };
   }
 
+  // hover label for an icon-only link: the icon's own title, or a name for
+  // the folder icon, which UIS leaves untitled
+  function withTip(a) {
+    const icon = a.querySelector('.uf-icon');
+    if (!icon) return a;
+    let tip = icon.getAttribute('title') || icon.getAttribute('aria-label') || '';
+    const i18n = window.BetterAisI18n;
+    if (!tip && icon.getAttribute('data-sysid') === 'post-slozky' && i18n) {
+      tip = i18n.translator(i18n.resolve('auto'))('courseFolder');
+    }
+    if (!tip) return a;
+    a.setAttribute('data-ba-tip', tip);
+    a.setAttribute('aria-label', tip);
+    icon.removeAttribute('title');
+    return a;
+  }
+
   function buildAttendance(root) {
     root.querySelectorAll('table:not([data-betterais-att])').forEach((table) => {
       if (!table.querySelector('tbody [data-sysid^="doch-"]')) return;
@@ -440,7 +457,7 @@
           subject.append(...Array.from(subjectCell.childNodes).map((n) => n.cloneNode(true)));
           const ops = el('div', 'ba-att-ops');
           cells.slice(2 + weeks.length).forEach((c) => {
-            c.querySelectorAll('a').forEach((a) => ops.append(a.cloneNode(true)));
+            c.querySelectorAll('a').forEach((a) => ops.append(withTip(a.cloneNode(true))));
           });
           top.append(subject, ops);
           card.append(top);

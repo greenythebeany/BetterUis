@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BetterUis",
-  "version": "5.0.5",
+  "version": "5.0.6",
   "description": "__MSG_extDescription__",
   "default_locale": "sk",
   "permissions": [
@@ -32,6 +32,7 @@
         "*://is.stuba.sk/*"
       ],
       "js": [
+        "layout.js",
         "dom.js",
         "content.js",
         "loader.js",
@@ -59,6 +60,17 @@
         "login.css"
       ],
       "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "*://is.stuba.sk/auth/student/pruchod_studiem.pl*",
+        "*://is.stuba.sk/auth/studijni/studijni_povinnosti.pl*"
+      ],
+      "js": [
+        "studies.js"
+      ],
+      "run_at": "document_idle",
       "all_frames": false
     },
     {

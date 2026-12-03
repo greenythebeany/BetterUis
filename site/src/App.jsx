@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { BROWSER_ICONS } from './browsers.js';
-import { STORE_LIVE, STORE_URL, FIREFOX_LIVE, FIREFOX_URL, RELEASE_URL, ISSUES_URL, INSTALL_GUIDE_URL, REPO_URL, APP_REPO_URL } from './config.js';
+import { STORE_LIVE, STORE_URL, FIREFOX_LIVE, FIREFOX_URL, RELEASE_URL, ISSUES_URL, INSTALL_GUIDE_URL, REPO_URL, APP_REPO_URL, APP_APK_URL } from './config.js';
 
 // extension version, read from ../manifest.json at build time (vite.config.js)
 // eslint-disable-next-line no-undef
@@ -537,11 +537,12 @@ function MobileApp() {
               <h3>Android</h3>
               <p>
                 <T
-                  sk="Prvý prototyp je hotový a testuje sa. Hotovú verziu na stiahnutie pridáme sem."
-                  en="The first prototype is built and being tested. The finished download will appear here."
+                  sk="Prvý prototyp na vyskúšanie. Pri inštalácii povoľte inštaláciu z neznámych zdrojov – aplikácia zatiaľ nie je v Google Play."
+                  en="The first prototype to try out. Allow installs from unknown sources when installing – the app isn't on Google Play yet."
                 />
               </p>
-              <a className="text-link" href={APP_REPO_URL}><T sk="Prototyp na GitHube →" en="Prototype on GitHub →" /></a>
+              <a className="btn btn-primary" href={APP_APK_URL}><T sk="Stiahnuť APK (v0.1.0)" en="Download APK (v0.1.0)" /></a>
+              <a className="text-link" href={APP_REPO_URL}><T sk="Zdrojový kód na GitHube →" en="Source code on GitHub →" /></a>
             </article>
           )}
           {showIos && (

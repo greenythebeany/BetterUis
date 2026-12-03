@@ -215,10 +215,18 @@
     const help = document.querySelector('[aria-label="breadcrumb"] .helpinbreadcrumbs .uf-icon')
       || document.querySelector('[aria-label="breadcrumb"] .searchinbreadcrumbs .uf-icon');
     if (!logout || !help) return;
-    // with the photo shown it sits where the logout icon would align - so
-    // drop the alignment and use the default inset (style.css)
+    // with the photo shown, its right edge lines up with the bar's
     if (document.documentElement.getAttribute('data-pfp') !== 'off') {
-      header.style.removeProperty('--header-pad-r');
+      const pfp = header.querySelector('#pfp');
+      const bar = document.querySelector('nav[aria-label="breadcrumb"]');
+      if (!pfp || !bar || !pfp.getBoundingClientRect().width) {
+        header.style.removeProperty('--header-pad-r');
+        return;
+      }
+      const gap = bar.getBoundingClientRect().right - pfp.getBoundingClientRect().right;
+      if (Math.abs(gap) < 0.5) return;
+      const pad = parseFloat(getComputedStyle(header).paddingRight) || 0;
+      header.style.setProperty('--header-pad-r', `${Math.max(0, pad - gap)}px`);
       return;
     }
     const centre = (el) => {

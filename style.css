@@ -4577,6 +4577,18 @@ html.light-mode table.betterais-rowtable > tbody > tr.sudy:not(.betterais-card-h
   opacity: .6;
 }
 
+.betterais-ics-btn.is-secondary {
+  color: var(--ink) !important;
+  background-color: var(--surface) !important;
+  border: 1px solid var(--line-2) !important;
+  padding: 9px 18px;
+}
+
+.betterais-ics-btn.is-secondary:hover {
+  filter: none;
+  border-color: var(--link) !important;
+}
+
 .betterais-ics-status {
   font-size: 13px;
   color: var(--mute);
@@ -10017,5 +10029,93 @@ html:is(.dark-mode, .light-mode) .ba-plan-group table tr:last-child td {
 
   html:is(.dark-mode, .light-mode) .ba-study-heading {
     margin: 24px 0 12px;
+  }
+}
+
+/* ---- timetable print / PDF ----------------------------------------------
+   timetable.js puts a copy of the title and week grid in body > .ba-print
+   while printing; everything else is dropped, the paper is landscape and
+   the colours are the light theme's whatever theme is on screen. */
+.ba-print {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  html:has(body > .ba-print),
+  html:has(body > .ba-print) body {
+    background: #fff !important;
+  }
+
+  body:has(> .ba-print) > :not(.ba-print) {
+    display: none !important;
+  }
+
+  html .ba-print {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #faf9fa;
+    --ink: #1a1719;
+    --ink-2: #332f32;
+    --mute: #6b656a;
+    --mute-2: #8d868c;
+    --line: #e4e0e3;
+    --line-2: #d2ccd0;
+    --tone-info: #2c6bb5;
+    --tone-warn: #a86a12;
+    --tone-danger: #c0343a;
+    --link: var(--link-raw);
+    display: block !important;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html .ba-print .ba-print-title {
+    margin: 0 0 12px;
+    color: var(--ink);
+    font: 700 18px/1.25 var(--font-sans);
+  }
+
+  /* the week fills the sheet: rows share the height left under the title
+     and the scale, classes grow with their row */
+  html .ba-print {
+    height: 188mm;
+    flex-direction: column;
+  }
+
+  html .ba-print.ba-print {
+    display: flex !important;
+  }
+
+  html .ba-print .ba-tt-week {
+    display: flex !important;
+    flex: 1;
+    flex-direction: column;
+    padding: 4px 12px 8px;
+    box-shadow: none;
+  }
+
+  html .ba-print .ba-tt-row:not(.ba-tt-scale) {
+    flex: 1;
+  }
+
+  html .ba-print .ba-tt-row:not(.ba-tt-scale) .ba-tt-track {
+    min-height: 0;
+  }
+
+  html .ba-print .ba-tt-event {
+    top: calc(6px + var(--tt-lane, 0) * (100% - 6px) / var(--tt-lanes, 1));
+    height: calc((100% - 6px) / var(--tt-lanes, 1) - 6px);
+    break-inside: avoid;
+  }
+
+  /* the taller blocks have room for full subject names and rooms */
+  html .ba-print :is(.ba-tt-subject, .ba-tt-where) {
+    white-space: normal;
   }
 }

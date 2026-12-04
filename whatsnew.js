@@ -10,15 +10,16 @@
   // [lead, text] per item; only the newest version needs notes - an update
   // that skips versions shows the one it lands on
   const NOTES = {
-    '5.2.3': {
+    '5.2.4': {
       sk: {
         title: 'Čo je nové v BetterUis {version}',
         sub: 'Rozšírenie sa práve aktualizovalo. Tu je prehľad zmien.',
         ok: 'Rozumiem',
         all: 'Všetky zmeny',
         items: [
-          ['Ikony súborov', 'v tmavom režime majú pod sebou bielu a text na páse je biely, takže sú dobre čitateľné.'],
-          ['Logo na mobile', 'v hornej lište ostalo len logo STU bez drobného názvu univerzity.'],
+          ['Vyhľadávanie aplikácií', 'pole a zoznam návrhov v dizajne BetterUis, v tmavom aj svetlom režime.'],
+          ['Na mobile', 'koniec stránky sa už neschová pod spodné záložky, nápovedy sú preč a tlačidlá „označiť ako prečítané“ sú vedľa seba.'],
+          ['Rozvrh do PDF', 'na mobile sa týždeň zmestí na jednu stranu.'],
         ],
       },
       cz: {
@@ -27,8 +28,9 @@
         ok: 'Rozumím',
         all: 'Všechny změny',
         items: [
-          ['Ikony souborů', 'v tmavém režimu mají pod sebou bílou a text na pruhu je bílý, takže jsou dobře čitelné.'],
-          ['Logo na mobilu', 'v horní liště zůstalo jen logo STU bez drobného názvu univerzity.'],
+          ['Vyhledávání aplikací', 'pole a seznam návrhů v designu BetterUis, v tmavém i světlém režimu.'],
+          ['Na mobilu', 'konec stránky se už neschová pod spodní záložky, nápovědy jsou pryč a tlačítka „označit jako přečtené“ jsou vedle sebe.'],
+          ['Rozvrh do PDF', 'na mobilu se týden vejde na jednu stranu.'],
         ],
       },
       en: {
@@ -37,11 +39,13 @@
         ok: 'Got it',
         all: 'All changes',
         items: [
-          ['File icons', 'in dark mode they sit on white and the label on the band is white, so they are easy to read.'],
-          ['Phone logo', 'the top bar keeps only the STU mark, without the tiny university name.'],
+          ['App search', 'the field and its suggestion list in the BetterUis look, dark and light.'],
+          ['On a phone', 'the end of a page no longer hides under the bottom tabs, help notes are gone and the "mark as read" buttons sit side by side.'],
+          ['Timetable PDF', 'on a phone the week fits on one page.'],
         ],
       },
     },
+
   };
 
   const KEY = 'whatsNew';

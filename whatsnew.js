@@ -10,20 +10,15 @@
   // [lead, text] per item; only the newest version needs notes - an update
   // that skips versions shows the one it lands on
   const NOTES = {
-    '5.2.2': {
+    '5.2.3': {
       sk: {
         title: 'Čo je nové v BetterUis {version}',
         sub: 'Rozšírenie sa práve aktualizovalo. Tu je prehľad zmien.',
         ok: 'Rozumiem',
         all: 'Všetky zmeny',
         items: [
-          ['Nový vzhľad na mobile', 'horná lišta, spodné záložky s plynulým prechodom a bočné menu s fotkou, jazykmi a nastaveniami.'],
-          ['Prihlásenie na mobile', 'logo UIS, nadpis nad formulárom a nápoveda zbalená pod ním.'],
-          ['Pošta', 'jeden panel s obnovením a radením, zoznam správ zarovnaný s priečinkami.'],
-          ['Dokumenty', 'karty s predmetom, autorom a dátumom, tlačidlá Zobraziť a stiahnuť, obnovenie pri stránkovaní.'],
-          ['Rozvrh', 'kompaktné tlačidlá Kalendár, PDF a Tlač.'],
-          ['Opravy', 'stránka na mobile sa už neorezáva a spodná lišta drží na mieste.'],
-          ['Toto okno', 'po každej aktualizácii ukáže, čo je nové.'],
+          ['Ikony súborov', 'v tmavom režime majú pod sebou bielu a text na páse je biely, takže sú dobre čitateľné.'],
+          ['Logo na mobile', 'v hornej lište ostalo len logo STU bez drobného názvu univerzity.'],
         ],
       },
       cz: {
@@ -32,13 +27,8 @@
         ok: 'Rozumím',
         all: 'Všechny změny',
         items: [
-          ['Nový vzhled na mobilu', 'horní lišta, spodní záložky s plynulým přechodem a boční menu s fotkou, jazyky a nastavením.'],
-          ['Přihlášení na mobilu', 'logo UIS, nadpis nad formulářem a nápověda sbalená pod ním.'],
-          ['Pošta', 'jeden panel s obnovením a řazením, seznam zpráv zarovnaný se složkami.'],
-          ['Dokumenty', 'karty s předmětem, autorem a datem, tlačítka Zobrazit a stáhnout, obnovení u stránkování.'],
-          ['Rozvrh', 'kompaktní tlačítka Kalendář, PDF a Tisk.'],
-          ['Opravy', 'stránka na mobilu se už neořezává a spodní lišta drží na místě.'],
-          ['Toto okno', 'po každé aktualizaci ukáže, co je nového.'],
+          ['Ikony souborů', 'v tmavém režimu mají pod sebou bílou a text na pruhu je bílý, takže jsou dobře čitelné.'],
+          ['Logo na mobilu', 'v horní liště zůstalo jen logo STU bez drobného názvu univerzity.'],
         ],
       },
       en: {
@@ -47,13 +37,8 @@
         ok: 'Got it',
         all: 'All changes',
         items: [
-          ['New phone layout', 'a top bar, bottom tabs that slide between pages, and a side menu with your photo, languages and settings.'],
-          ['Phone sign-in', 'the UIS logo, a title over the form and the help note folded under it.'],
-          ['Mail', 'one toolbar with refresh and sorting, the message list lined up with the folders.'],
-          ['Documents', 'cards with the subject, author and date, View and download buttons, refresh next to the pages.'],
-          ['Timetable', 'compact Calendar, PDF and Print buttons.'],
-          ['Fixes', 'pages on phones no longer get cut off and the bottom bar stays in place.'],
-          ['This window', "shows what's new after every update."],
+          ['File icons', 'in dark mode they sit on white and the label on the band is white, so they are easy to read.'],
+          ['Phone logo', 'the top bar keeps only the STU mark, without the tiny university name.'],
         ],
       },
     },

@@ -258,11 +258,12 @@
     return (
       `<svg class="betterais-icon betterais-icon-file betterais-file-${family}" ` +
       'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">' +
+      '<path class="betterais-file-under" d="M7 2h7l6 6v12a2 2 0 0 1 -2 2h-11a2 2 0 0 1 -2 -2v-16a2 2 0 0 1 2 -2"/>' +
       '<path opacity=".28" d="M7 2h7l6 6v12a2 2 0 0 1 -2 2h-11a2 2 0 0 1 -2 -2v-16a2 2 0 0 1 2 -2"/>' +
       '<path d="M14 2l6 6h-5a1 1 0 0 1 -1 -1z"/>' +
       '<rect x="1" y="12" width="22" height="9" rx="2"/>' +
       `<text x="12" y="18.7" text-anchor="middle" font-size="${size}" font-weight="700" ` +
-      'style="fill: var(--surface); font-family: var(--font-sans); letter-spacing: .02em">' +
+      'class="betterais-file-label" style="font-family: var(--font-sans); letter-spacing: .02em">' +
       `${label.toUpperCase()}</text></svg>`
     );
   }

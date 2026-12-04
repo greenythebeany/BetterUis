@@ -3499,6 +3499,25 @@ html.dark-mode .uf-icon > svg.betterais-icon-file.betterais-file-code,    html.l
 html.dark-mode .uf-icon > svg.betterais-icon-file.betterais-file-text,    html.light-mode .uf-icon > svg.betterais-icon-file.betterais-file-text,
 html.dark-mode .uf-icon > svg.betterais-icon-file.betterais-file-other,   html.light-mode .uf-icon > svg.betterais-icon-file.betterais-file-other   { color: var(--mute) !important; }
 
+/* file icons keep their colour; the page sits on white (dark mode only,
+   so it reads on dark surfaces) and the label on the band is white */
+.uf-icon > svg.betterais-icon-file .betterais-file-under {
+  display: none;
+  fill: #fff;
+}
+
+html.dark-mode .uf-icon > svg.betterais-icon-file .betterais-file-under {
+  display: inline;
+}
+
+.uf-icon > svg.betterais-icon-file .betterais-file-label {
+  fill: var(--surface);
+}
+
+html.dark-mode .uf-icon > svg.betterais-icon-file .betterais-file-label {
+  fill: #fff;
+}
+
 /* file icons keep their family colour on hover (the generic rule turns
    every injected icon accent-coloured) - a slight lift says "clickable" */
 html.dark-mode a:hover .uf-icon > .betterais-icon-file,
@@ -11129,14 +11148,16 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
     padding-right: 12px;
   }
 
+  /* the STU mark only: the university's name beside it is unreadable at
+     this size, so the mask is cropped to its left part */
   html:is(.dark-mode, .light-mode) .ba-pbar-stu {
     height: 20px;
-    aspect-ratio: 4.713;
+    aspect-ratio: 4.75;
     background: var(--ink);
-    -webkit-mask-position: center;
-    mask-position: center;
-    -webkit-mask-size: contain;
-    mask-size: contain;
+    -webkit-mask-position: left center;
+    mask-position: left center;
+    -webkit-mask-size: auto 100%;
+    mask-size: auto 100%;
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
   }

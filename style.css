@@ -11056,6 +11056,15 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
     padding-bottom: calc(64px + env(safe-area-inset-bottom)) !important;
   }
 
+  /* anything wider than the screen (a long UIS table, an off-screen
+     drawer) would widen Chrome's layout viewport: the page then shows cut
+     off on the right and the fixed tab bar sits below the screen. clip,
+     not hidden, so neither becomes a scroller and the top bar stays sticky. */
+  html:is(.dark-mode, .light-mode):is(.ba-phone-chrome, .ba-phone-login),
+  html:is(.dark-mode, .light-mode):is(.ba-phone-chrome, .ba-phone-login) body {
+    overflow-x: clip !important;
+  }
+
   /* top bar */
   html:is(.dark-mode, .light-mode) #ba-pbar {
     position: sticky;
@@ -11627,15 +11636,17 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
     animation-duration: .15s;
   }
 
-  /* tap: the content leaves at once while UIS works (phone.js), the bars
-     stay; when the page arrives its old snapshot (already moved) only fades */
-  html.ba-leaving .wholepage > :not(#ba-pbar),
-  html.ba-leaving-back .wholepage > :not(#ba-pbar) {
-    animation: ba-leave-left .26s cubic-bezier(.4, 0, .2, 1) forwards;
+  /* tap: the content slides fully out at once while UIS works (phone.js)
+     and the screen stays empty until the next page slides in, so a slow
+     UIS never looks like a stalled animation; the bars stay. UIS's hidden
+     user menu (opacity 0) is left alone: the animation would show it. */
+  html.ba-leaving .wholepage > :not(#ba-pbar, #menu-popup),
+  html.ba-leaving-back .wholepage > :not(#ba-pbar, #menu-popup) {
+    animation: ba-leave-left .22s cubic-bezier(.4, 0, 1, 1) forwards;
     pointer-events: none;
   }
 
-  html.ba-leaving-back .wholepage > :not(#ba-pbar) {
+  html.ba-leaving-back .wholepage > :not(#ba-pbar, #menu-popup) {
     animation-name: ba-leave-right;
   }
 
@@ -11644,11 +11655,11 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
     overflow-x: clip;
   }
 
-  html.ba-arriving .wholepage > :not(#ba-pbar) {
+  html.ba-arriving .wholepage > :not(#ba-pbar, #menu-popup) {
     animation: ba-slide-in-right .34s cubic-bezier(.2, .7, .15, 1) both;
   }
 
-  html.ba-arriving-back .wholepage > :not(#ba-pbar) {
+  html.ba-arriving-back .wholepage > :not(#ba-pbar, #menu-popup) {
     animation: ba-slide-in-left .34s cubic-bezier(.2, .7, .15, 1) both;
   }
 
@@ -11656,18 +11667,18 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
     overflow-x: clip;
   }
 
-  html.ba-arrive-wait .wholepage > :not(#ba-pbar) {
+  html.ba-arrive-wait .wholepage > :not(#ba-pbar, #menu-popup) {
     visibility: hidden;
     animation: none !important;
   }
 }
 
 @keyframes ba-leave-left {
-  to { transform: translateX(-28%); opacity: .35; }
+  to { transform: translateX(-100%); opacity: 0; }
 }
 
 @keyframes ba-leave-right {
-  to { transform: translateX(28%); opacity: .35; }
+  to { transform: translateX(100%); opacity: 0; }
 }
 
 
@@ -12443,5 +12454,172 @@ details.ba-login-help {
   html:is(.dark-mode, .light-mode) details.ba-login-help {
     display: block;
     margin-top: 14px;
+  }
+}
+
+/* ---- "what's new" after an update (whatsnew.js) ---------------------------- */
+html:is(.dark-mode, .light-mode) .ba-whatsnew {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, #000 45%, transparent);
+  animation: ba-whatsnew-fade .2s ease both;
+}
+
+html:is(.dark-mode, .light-mode) .ba-whatsnew.is-closing {
+  animation: ba-whatsnew-fade .2s ease reverse both;
+}
+
+html:is(.dark-mode, .light-mode) .ba-whatsnew-card {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 30px 30px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 64px color-mix(in srgb, #000 30%, transparent);
+  font-family: var(--font-sans);
+  animation: ba-whatsnew-rise .28s cubic-bezier(.2, .7, .15, 1) both;
+}
+
+html:is(.dark-mode, .light-mode) .ba-whatsnew-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--link) 12%, var(--surface));
+  color: var(--link);
+  font: 700 12px/1 var(--font-mono);
+}
+
+html:is(.dark-mode, .light-mode) .ba-whatsnew-title {
+  margin: 14px 0 6px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--ink) !important;
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -.02em;
+}
+
+html:is(.dark-mode, .light-mode) .ba-whatsnew-sub {
+  margin: 0 0 18px;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+html:is(.dark-mode, .light-mode) .ba-whatsnew-list {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+html:is(.dark-mode, .light-mode) .ba-whatsnew-list li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--ink-2, var(--ink));
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+html:is(.dark-mode, .light-mode) .ba-whatsnew-list li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: .5em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--link);
+}
+
+html:is(.dark-mode, .light-mode) .ba-whatsnew-list strong {
+  color: var(--ink);
+  font-weight: 750;
+}
+
+html:is(.dark-mode, .light-mode) .ba-whatsnew-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+}
+
+html:is(.dark-mode, .light-mode) .ba-whatsnew-all {
+  color: var(--link) !important;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none !important;
+}
+
+html:is(.dark-mode, .light-mode) .ba-whatsnew-ok {
+  min-width: 140px;
+  height: 46px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--link);
+  color: #fff;
+  font: 700 15px/1 var(--font-sans);
+  cursor: pointer;
+}
+
+html:is(.dark-mode, .light-mode) .ba-whatsnew-ok:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 760px) {
+  /* phones: a sheet from the bottom edge */
+  html:is(.dark-mode, .light-mode) .ba-whatsnew {
+    place-items: end stretch;
+    padding: 0;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-whatsnew-card {
+    width: 100%;
+    max-height: 88vh;
+    padding: 26px 20px calc(20px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    border-bottom: 0;
+    animation-name: ba-whatsnew-sheet;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-whatsnew-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-whatsnew-all {
+    text-align: center;
+  }
+}
+
+@keyframes ba-whatsnew-fade {
+  from { opacity: 0; }
+}
+
+@keyframes ba-whatsnew-rise {
+  from { opacity: 0; transform: translateY(16px) scale(.98); }
+}
+
+@keyframes ba-whatsnew-sheet {
+  from { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:is(.dark-mode, .light-mode) :is(.ba-whatsnew, .ba-whatsnew-card) {
+    animation: none !important;
   }
 }

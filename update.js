@@ -49,6 +49,8 @@
     if (await storeManaged()) return { current, latest: current, available: false };
     const { updateCheck } = await chrome.storage.local.get('updateCheck');
     let latest = updateCheck && updateCheck.latest;
+    // the release's notes (GitHub markdown), shown in the popup's banner
+    let notes = (updateCheck && updateCheck.notes) || '';
     const fresh = updateCheck && Date.now() - updateCheck.at < CHECK_EVERY_MS;
     if (force || !fresh) {
       try {
@@ -57,15 +59,17 @@
           headers: { Accept: 'application/vnd.github+json' },
         });
         if (response.ok) {
-          const tag = String((await response.json()).tag_name || '');
+          const release = await response.json();
+          const tag = String(release.tag_name || '');
           latest = tag.replace(/^v/i, '') || latest;
-          await chrome.storage.local.set({ updateCheck: { at: Date.now(), latest } });
+          notes = String(release.body || '');
+          await chrome.storage.local.set({ updateCheck: { at: Date.now(), latest, notes } });
         }
       } catch (_) {
         // offline or GitHub unreachable - keep the last known answer
       }
     }
-    return { current, latest: latest || current, available: !!latest && isNewer(latest, current) };
+    return { current, latest: latest || current, notes, available: !!latest && isNewer(latest, current) };
   }
 
   // toolbar badge: a small accent dot while an update is waiting

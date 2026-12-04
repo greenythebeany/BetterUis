@@ -601,6 +601,17 @@ h1 {
   text-underline-offset: 4px;
 }
 
+.hero-source {
+  display: table;
+  margin-top: 14px;
+}
+
+/* a link after a card's button goes on its own line under it */
+.install-card > .btn + .text-link {
+  display: table;
+  margin-top: 14px;
+}
+
 /* ---- faq ---- */
 details {
   border-bottom: 1px solid var(--line);

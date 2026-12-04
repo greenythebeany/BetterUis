@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { BROWSER_ICONS } from './browsers.js';
-import { STORE_LIVE, STORE_URL, FIREFOX_LIVE, FIREFOX_URL, RELEASE_URL, ISSUES_URL, INSTALL_GUIDE_URL, REPO_URL, APP_REPO_URL, APP_APK_URL } from './config.js';
+import { STORE_LIVE, STORE_URL, FIREFOX_LIVE, FIREFOX_URL, RELEASE_URL, ISSUES_URL, INSTALL_GUIDE_URL, REPO_URL, APP_REPO_URL, APP_APK_URL, APP_APK_VERSION } from './config.js';
 
 // extension version, read from ../manifest.json at build time (vite.config.js)
 // eslint-disable-next-line no-undef
@@ -105,6 +105,7 @@ const BROWSER = detectBrowser();
 // iPadOS Safari reports itself as a Mac - a "Mac" with a touch screen is an iPad
 const IS_IOS = typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
 const IS_PHONE = typeof navigator !== 'undefined' && (IS_IOS || /Android|Mobile/i.test(navigator.userAgent));
+const IS_ANDROID = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
 const BROWSER_NAMES = { chrome: 'Chrome', firefox: 'Firefox', brave: 'Brave', edge: 'Edge', opera: 'Opera', vivaldi: 'Vivaldi' };
 // Slovak "do …" (into …) forms
 const BROWSER_INTO_SK = { chrome: 'Chrome', firefox: 'Firefoxu', brave: 'Brave', edge: 'Edge', opera: 'Opery', vivaldi: 'Vivaldi' };
@@ -132,7 +133,7 @@ function PhoneNote() {
   if (!IS_PHONE || BROWSER === 'firefox') return null;
   return (
     <p className="small muted phone-note">
-      <T sk="Na mobile funguje BetterUis len vo Firefoxe pre Android. " en="On a phone BetterUis works only in Firefox for Android. " />
+      <T sk="V prehliadači na mobile funguje BetterUis ako rozšírenie len vo Firefoxe pre Android. " en="In a phone browser BetterUis runs as an extension only in Firefox for Android. " />
       <a href={FIREFOX_LIVE ? FIREFOX_URL : INSTALL_GUIDE_URL}><T sk="Ako na to" en="How to install" /></a>
     </p>
   );
@@ -141,8 +142,17 @@ function PhoneNote() {
 function StoreButton({ className = 'btn btn-primary' }) {
   const into = BROWSER_INTO_SK[BROWSER];
   const name = BROWSER_NAMES[BROWSER];
-  // phone browsers other than Firefox for Android can't install it: no
-  // install button there, only the quiet note under the actions (PhoneNote)
+  // Android browsers other than Firefox can't run the extension: there the
+  // main button downloads the Android app instead, the way a computer gets
+  // "Add to Brave"; iPhone and iPad get only the note (PhoneNote)
+  if (IS_ANDROID && BROWSER !== 'firefox') {
+    return (
+      <a className={className} href={APP_APK_URL}>
+        <BrowserIcon browser="android" />
+        <T sk="Stiahnuť aplikáciu" en="Download the app" />
+      </a>
+    );
+  }
   if (IS_IOS || (IS_PHONE && BROWSER !== 'firefox')) return null;
   if (BROWSER === 'firefox') {
     return (
@@ -247,8 +257,12 @@ function Hero() {
           </p>
           <div className="cta">
             <StoreButton />
-            <a className="btn btn-ghost" href={RELEASE_URL}><T sk="Stiahnuť z GitHubu" en="Download from GitHub" /></a>
+            {/* the GitHub ZIP is for computers (and Firefox for Android) */}
+            {(!IS_PHONE || BROWSER === 'firefox') && (
+              <a className="btn btn-ghost" href={RELEASE_URL}><T sk="Stiahnuť z GitHubu" en="Download from GitHub" /></a>
+            )}
           </div>
+          <a className="text-link hero-source" href={REPO_URL}><T sk="Zdrojový kód na GitHube →" en="Source code on GitHub →" /></a>
           <PhoneNote />
           <p className="small muted">
             <T
@@ -541,7 +555,7 @@ function MobileApp() {
                   en="The first prototype to try out. Allow installs from unknown sources when installing – the app isn't on Google Play yet."
                 />
               </p>
-              <a className="btn btn-primary" href={APP_APK_URL}><T sk="Stiahnuť APK (v0.1.9)" en="Download APK (v0.1.9)" /></a>
+              <a className="btn btn-primary" href={APP_APK_URL}><T sk={`Stiahnuť APK (v${APP_APK_VERSION})`} en={`Download APK (v${APP_APK_VERSION})`} /></a>
               <a className="text-link" href={APP_REPO_URL}><T sk="Zdrojový kód na GitHube →" en="Source code on GitHub →" /></a>
             </article>
           )}

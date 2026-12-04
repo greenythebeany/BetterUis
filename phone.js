@@ -473,7 +473,10 @@
   // loading - by the time the drawer opens. In the app (app_settings.js puts
   // its own settings button in the header) the row opens the app's sheet.
   function settingsRow(t, drawer) {
-    const ext = typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id && chrome.runtime.getURL;
+    // the app's chrome shim (BetterUis-App) has a runtime but no popup.html:
+    // there the row opens the app's own settings sheet instead
+    const ext = typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id && chrome.runtime.getURL &&
+      Boolean(chrome.runtime.getURL('popup.html'));
     const row = el('button', 'ba-pd-row ba-pd-settings-row');
     row.type = 'button';
     const mark = row.appendChild(el('span', 'ba-pd-icon'));

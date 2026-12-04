@@ -339,6 +339,10 @@
   }
 
   function start() {
+    // signed out (login page) there's no user menu to build, but the
+    // UIS | STU logo belongs there too
+    const head = document.getElementById('header');
+    if (head) addWordmark(head);
     splitSubtitle();
     fadeCutCrumbs();
     addLoginButton();

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BetterUis",
-  "version": "5.1.1",
+  "version": "5.2.0",
   "description": "__MSG_extDescription__",
   "default_locale": "sk",
   "permissions": [
@@ -40,6 +40,7 @@
         "mobile.js",
         "i18n.js",
         "header.js",
+        "phone.js",
         "motion.js",
         "sizes.js",
         "emails.js"
@@ -124,7 +125,9 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "fonts/*.woff2"
+        "fonts/*.woff2",
+        "popup.html",
+        "icons/icon32.png"
       ],
       "matches": [
         "*://is.stuba.sk/*"

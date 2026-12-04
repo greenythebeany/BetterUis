@@ -3090,6 +3090,7 @@ html.light-mode tr[bgcolor][height="1"] {
   :root {
     --logo-h: 30px;
     --header-inset: 12px;
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* ---- page frame ------------------------------------------------------ */
@@ -11071,7 +11072,9 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
     display: none !important;
   }
 
-  html:is(.dark-mode, .light-mode).ba-phone-chrome body {
+  /* room for the fixed tab bar under the last element; :not(#ba-ptabs)
+     outweighs the page frame's `body:not(:has(#login-btn)) { padding: 0 }` */
+  html:is(.dark-mode, .light-mode).ba-phone-chrome body:not(#ba-ptabs) {
     padding-bottom: calc(64px + env(safe-area-inset-bottom)) !important;
   }
 
@@ -11487,6 +11490,11 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
   /* folded help paragraphs and study picker */
   html:is(.dark-mode, .light-mode) details.ba-help {
     margin: 6px 0 12px;
+  }
+
+  /* on a phone the help notes go: only the sign-in page keeps its own */
+  html:is(.dark-mode, .light-mode) details.ba-help:not(.ba-login-help) {
+    display: none !important;
   }
 
   html:is(.dark-mode, .light-mode) details:is(.ba-help, .ba-study) > summary {
@@ -12093,6 +12101,19 @@ html:is(.dark-mode, .light-mode) a.ba-refresh .uf-icon {
   :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick .ba-c-dl svg {
     width: 13px !important;
     height: 13px !important;
+  }
+
+  /* "Vybrané / Všetky označiť ako prečítané" side by side, each half the
+     width, the label on two lines if it must */
+  :root:is(.dark-mode, .light-mode) #base input:is([name="oznacit_jako_prectene"], [name="oznacit_vse_jako_prectene"]) {
+    width: calc(50% - 6px) !important;
+    height: auto !important;
+    min-height: 48px;
+    margin: 0 !important;
+    padding: 6px 12px !important;
+    white-space: normal !important;
+    line-height: 1.25 !important;
+    vertical-align: top;
   }
 
   /* document lists: no select box; "Zobraziť" as a word, the file icon

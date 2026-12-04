@@ -258,15 +258,33 @@
     // Browsers can't write a PDF on their own, so "PDF" is the print dialog
     // too, with a hint to pick "Save as PDF" and the page title set to the
     // name the saved file gets.
+    // A phone (the Android app's WebView) prints the page at the screen's
+    // width, so the week came out as a narrow strip over pages: until the
+    // next touch after the dialog, the page lays out 1100px wide like a
+    // desktop window.
+    function widenForPrint() {
+      const meta = document.querySelector('meta[name="viewport"]');
+      if (!meta || !matchMedia('(max-width: 760px)').matches) return;
+      const previous = meta.content;
+      meta.content = 'width=1100';
+      const restore = () => {
+        meta.content = previous;
+        window.removeEventListener('pointerdown', restore, true);
+      };
+      setTimeout(() => window.addEventListener('pointerdown', restore, true), 0);
+    }
+
     pdfButton.addEventListener('click', () => {
       setStatus('pdfHint');
       const previous = document.title;
       document.title = t('pdfFileName');
       window.addEventListener('afterprint', () => { document.title = previous; }, { once: true });
+      widenForPrint();
       window.print();
     });
     printButton.addEventListener('click', () => {
       setStatus(null);
+      widenForPrint();
       window.print();
     });
 

@@ -272,8 +272,18 @@
         if (anchor.nextSibling !== fold) anchor.after(fold);
         return;
       }
-      const target = helpTarget(anchor);
+      let target = helpTarget(anchor);
       if (!target) return;
+      // a row of buttons stays together (Nové dokumenty: "Vybrané" and
+      // "Všetky označiť ako prečítané"): the fold goes under the last one
+      const BUTTON = 'input[type="submit"], input[type="button"], button';
+      if (target.matches(BUTTON)) {
+        for (let n = target.nextSibling; n; n = n.nextSibling) {
+          if (n === fold || n.nodeType === 8 || (n.nodeType === 3 && !n.textContent.replace(/[\s ]/g, ''))) continue;
+          if (n.nodeType !== 1 || !n.matches(BUTTON)) break;
+          target = n;
+        }
+      }
       target.after(fold);
       // spacing (&nbsp;) the site put between two buttons stays with the
       // first one, or it would indent the next line

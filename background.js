@@ -16,6 +16,16 @@ async function reloadPendingTab() {
 }
 
 chrome.runtime.onInstalled.addListener(reloadPendingTab);
+
+// "What's new" (whatsnew.js): the browser updated BetterUis - the next UIS
+// page shows this version's notes once. Not on a fresh install, and not
+// when the version didn't change (reloading an unpacked folder).
+chrome.runtime.onInstalled.addListener((details) => {
+  const version = chrome.runtime.getManifest().version;
+  if (details.reason === 'update' && details.previousVersion && details.previousVersion !== version) {
+    chrome.storage.local.set({ whatsNew: version });
+  }
+});
 chrome.runtime.onStartup.addListener(reloadPendingTab);
 // also on any plain worker start, in case the install event was missed
 reloadPendingTab();

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BetterUis",
-  "version": "5.2.0",
+  "version": "5.2.2",
   "description": "__MSG_extDescription__",
   "default_locale": "sk",
   "permissions": [
@@ -82,6 +82,16 @@
       ],
       "js": [
         "people.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "*://is.stuba.sk/auth/*"
+      ],
+      "js": [
+        "whatsnew.js"
       ],
       "run_at": "document_idle",
       "all_frames": false

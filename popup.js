@@ -273,6 +273,53 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!updateResult) return;
         updateBanner.hidden = !updateResult.available;
         document.getElementById('updateTitle').textContent = t('updateAvailable', { version: updateResult.latest });
+        renderNotes(updateResult.notes || '');
+    }
+
+    // The release's notes (GitHub markdown) as a short list: "### " lines
+    // become headings, "- " lines items with their **bold** lead; links keep
+    // their text. Stops at the install instructions; built with text nodes
+    // only, never as HTML.
+    function renderNotes(markdown) {
+        const box = document.getElementById('updateNotes');
+        box.replaceChildren();
+        let list = null;
+        const inline = function (parent, text) {
+            text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').split(/(\*\*[^*]+\*\*)/).forEach(function (part) {
+                if (!part) return;
+                const bold = /^\*\*([^*]+)\*\*$/.exec(part);
+                if (bold) {
+                    const strong = document.createElement('strong');
+                    strong.textContent = bold[1];
+                    parent.append(strong);
+                } else {
+                    parent.append(document.createTextNode(part.replace(/`/g, '')));
+                }
+            });
+        };
+        for (const raw of markdown.split(/\r?\n/)) {
+            const line = raw.trim();
+            if (/^##\s+install/i.test(line)) break;
+            if (!line || /^##\s/.test(line) || /^\*\*\[/.test(line)) continue;
+            const heading = /^###\s+(.*)/.exec(line);
+            const item = /^[-*]\s+(.*)/.exec(line);
+            if (heading) {
+                const h = document.createElement('p');
+                h.className = 'update-notes-heading';
+                inline(h, heading[1]);
+                box.append(h);
+                list = null;
+            } else if (item) {
+                if (!list) {
+                    list = document.createElement('ul');
+                    box.append(list);
+                }
+                const li = document.createElement('li');
+                inline(li, item[1]);
+                list.append(li);
+            }
+        }
+        box.hidden = !box.childElementCount;
     }
 
     document.getElementById('updateAction').addEventListener('click', function () {
@@ -284,6 +331,13 @@ document.addEventListener('DOMContentLoaded', function () {
             updateResult = result;
             renderUpdate();
             BetterUisUpdate.updateBadge(result);
+            // an answer cached before the notes were kept: ask again once
+            if (result.available && !result.notes) {
+                BetterUisUpdate.check(true).then(function (fresh) {
+                    updateResult = fresh;
+                    renderUpdate();
+                });
+            }
         });
     }
 

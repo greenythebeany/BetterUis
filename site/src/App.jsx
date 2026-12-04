@@ -257,10 +257,7 @@ function Hero() {
           </p>
           <div className="cta">
             <StoreButton />
-            {/* the GitHub ZIP is for computers (and Firefox for Android) */}
-            {(!IS_PHONE || BROWSER === 'firefox') && (
-              <a className="btn btn-ghost" href={RELEASE_URL}><T sk="Stiahnuť z GitHubu" en="Download from GitHub" /></a>
-            )}
+            <a className="btn btn-ghost" href={RELEASE_URL}><T sk="Stiahnuť z GitHubu" en="Download from GitHub" /></a>
           </div>
           <a className="text-link hero-source" href={REPO_URL}><T sk="Zdrojový kód na GitHube →" en="Source code on GitHub →" /></a>
           <PhoneNote />

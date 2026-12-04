@@ -549,6 +549,76 @@
     if (n && n.nodeType === Node.TEXT_NODE) n.textContent = n.textContent.replace(/^\s+/, '');
   }
 
+  // message sizes in MB like the rest of BetterUis; mails are mostly a few
+  // KB, which shows as "<0,1 MB" instead of a string of zeros. The site's
+  // own text stays in the tooltip.
+  const MAIL_UNITS = { b: 1, kb: 1024, kib: 1024, mb: 1048576, mib: 1048576, gb: 1073741824, gib: 1073741824 };
+
+  function mailSize(cell) {
+    if (cell.hasAttribute('data-ba-mb')) return;
+    const original = (cell.title || cell.textContent).trim();
+    const m = /^([\d\s .,]+?)\s*(B|KB|KiB|MB|MiB|GB|GiB)$/i.exec(original);
+    if (!m) return;
+    const bytes = parseFloat(m[1].replace(/[\s ]/g, '').replace(',', '.')) * MAIL_UNITS[m[2].toLowerCase()];
+    if (!Number.isFinite(bytes)) return;
+    const lang = (/[?;&]lang=(sk|cz|en)\b/.exec(location.href) || [])[1] || 'sk';
+    const locale = lang === 'en' ? 'en-GB' : lang === 'cz' ? 'cs-CZ' : 'sk-SK';
+    const mb = bytes / 1048576;
+    const fmt = (n) => n.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    cell.textContent = mb < 0.1 ? `<${fmt(0.1)} MB` : `${fmt(mb)} MB`;
+    cell.title = original;
+    cell.setAttribute('data-ba-mb', '');
+    cell.setAttribute('data-betterais-size', '1');
+  }
+
+  // One toolbar above both columns: refresh, sorting, the forwarding note
+  // and the filter link. The site scatters them over the sidebar and two
+  // tables above the list, which pushes the list below the sidebar card.
+  // The controls stay inside the form, so sorting still submits.
+  function buildMailBar(form, cols) {
+    const bar = el('div', 'ba-mail-bar');
+    const refresh = cols[0].querySelector(':scope > table:first-child td > div');
+    if (refresh && refresh.querySelector('a')) {
+      const table = refresh.closest('table');
+      refresh.classList.add('ba-mail-refresh');
+      bar.append(refresh);
+      table.remove();
+    }
+    const select = cols[1].querySelector('select[name="razeni"]');
+    let filter = null;
+    if (select) {
+      const cell = select.closest('td');
+      const sort = el('div', 'ba-mail-sort');
+      sort.append(select);
+      const submit = cell.querySelector('input[type="submit"]');
+      if (submit) {
+        sort.append(submit);
+        // phone hides the "Zoradiť" button: picking an order applies it
+        select.addEventListener('change', () => {
+          if (window.matchMedia('(max-width: 760px)').matches) submit.click();
+        });
+      }
+      bar.append(sort);
+      filter = cell.closest('tr').querySelector('a[href*="nastaveni_filtry"]');
+      const row = cell.closest('table').closest('tr');
+      if (row) row.remove();
+    }
+    const note = cols[1].querySelector(':scope > table:first-child .uis_msg');
+    if (note) {
+      const table = note.closest('table');
+      note.classList.add('ba-mail-note');
+      bar.append(note);
+      table.remove();
+    }
+    if (filter) {
+      filter.classList.add('ba-mail-filter');
+      bar.append(filter);
+    }
+    if (!bar.children.length) return;
+    cols[1].querySelectorAll(':scope > p:empty').forEach((p) => p.remove());
+    form.querySelector(':scope > table').before(bar);
+  }
+
   function polishMail(root) {
     const form = root.querySelector('form[name="post_slozka"]:not(.ba-mail)');
     if (!form) return;
@@ -603,6 +673,8 @@
       if (fill && box) fill.style.setProperty('width', (parseFloat(fill.style.width) / box) * 100 + '%', 'important');
     }
 
+    buildMailBar(form, cols);
+
     const list = cols[1].querySelector('table[id^="tmtab_"]');
     if (list) {
       list.classList.add('ba-mail-list');
@@ -610,10 +682,41 @@
         if (tr.children.length !== MAIL_COLS.length) return;
         Array.from(tr.children).forEach((cell, i) => {
           cell.classList.add('ba-m-' + MAIL_COLS[i]);
-          if (MAIL_COLS[i] === 'subject') trimLeadingSpace(cell);
+          if (MAIL_COLS[i] === 'size' && cell.tagName === 'TD') mailSize(cell);
+          if (MAIL_COLS[i] === 'subject') {
+            trimLeadingSpace(cell);
+            // the site cuts subjects at ~30 characters ("... od...") but
+            // keeps the whole one in the link's title: show it, style.css
+            // ends it at the column's edge instead
+            const link = cell.querySelector('a[title]');
+            const shown = link ? link.textContent.replace(/\.{3}$|…$/, '').trim() : '';
+            if (link && shown && link.textContent.trim() !== link.title.trim() && link.title.startsWith(shown)) {
+              link.textContent = link.title;
+            }
+          }
         });
       });
+      fitMailList(list, cols[0].querySelector(':scope > table:has(.tree)'));
     }
+  }
+
+  // Desktop: the list card ends where the sidebar card ends, the extra
+  // height shared by the rows. Skipped when it would make rows tall
+  // (a short folder) and on a phone, where the sidebar stacks above.
+  function fitMailList(list, card) {
+    if (!card || !list.tBodies[0]) return;
+    const desktop = window.matchMedia('(min-width: 761px)');
+    const fit = () => {
+      list.style.removeProperty('height');
+      if (!desktop.matches) return;
+      const rows = list.tBodies[0].rows.length;
+      const want = card.getBoundingClientRect().bottom - list.getBoundingClientRect().top;
+      const extra = want - list.offsetHeight;
+      if (rows && extra > 0 && extra / rows <= 16) list.style.height = want + 'px';
+    };
+    new ResizeObserver(fit).observe(card);
+    desktop.addEventListener('change', fit);
+    window.addEventListener('resize', fit);
   }
 
   // ---- jQuery UI dialogs ("Pridať tag", ...) -------------------------------

@@ -36,6 +36,17 @@
     box-sizing: border-box;
   }
 
+  .is-embed body {
+    width: auto !important;
+  }
+
+  /* in the phone menu: no update banner - a phone browser can't install
+     the ZIP anyway, and store builds update themselves */
+  .is-embed #updateBanner,
+  .is-embed .brand {
+    display: none !important;
+  }
+
   body {
     font-family: var(--font-sans);
     width: 300px;

@@ -20,6 +20,18 @@ const PRESET_THEMES = [
     { slug: 'solarized-light', label: 'Solarized Light', bg: '#ffffff', accent: '#268bd2' },
 ];
 
+// shown inside the phone menu (phone.js) rather than as the toolbar popup:
+// it takes the drawer's width
+if (/[?&]embed\b/.test(location.search)) {
+    document.documentElement.classList.add('is-embed');
+    // in the phone drawer the photo switch drives the drawer's avatar too,
+    // so it isn't "in the header" there
+    document.addEventListener('DOMContentLoaded', () => {
+        const pfp = document.querySelector('[data-i18n="pfpLabel"]');
+        if (pfp) pfp.dataset.i18n = 'pfpShort';
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     const themeButtons = document.querySelectorAll('#themeSwitch button');
     const reloadButton = document.getElementById('reload-button');

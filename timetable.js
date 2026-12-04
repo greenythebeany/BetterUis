@@ -197,6 +197,21 @@
     status.className = 'betterais-ics-status';
     bar.append(button, pdfButton, printButton, status);
 
+    // icon + full label (desktop) + short label (phone, style.css)
+    function label(target, icon, full, short) {
+      const mark = document.createElement('span');
+      mark.className = 'betterais-ics-icon is-' + icon;
+      mark.setAttribute('aria-hidden', 'true');
+      const long = document.createElement('span');
+      long.className = 'betterais-ics-long';
+      long.textContent = full;
+      const brief = document.createElement('span');
+      brief.className = 'betterais-ics-short';
+      brief.textContent = short;
+      target.replaceChildren(mark, long, brief);
+      target.title = full;
+    }
+
     // The last status shown, kept as a key + vars so a language switch can
     // re-render it instead of leaving a message in the old language.
     let lastStatus = null;
@@ -205,9 +220,9 @@
       status.textContent = key ? t(key, vars) : '';
     }
     function relabel() {
-      button.textContent = t('icsButton');
-      pdfButton.textContent = t('pdfButton');
-      printButton.textContent = t('printButton');
+      label(button, 'calendar', t('icsButton'), t('icsShort'));
+      label(pdfButton, 'pdf', t('pdfButton'), t('pdfShort'));
+      label(printButton, 'print', t('printButton'), t('printShort'));
       if (lastStatus) setStatus(lastStatus.key, lastStatus.vars);
     }
     relabel();

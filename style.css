@@ -887,6 +887,12 @@ html.light-mode .obsah {
   border-radius: var(--radius);
 }
 
+/* the site's menitka.css pins the dashboard cards at 5px with two IDs;
+   same rounding as the "Otvoriť všetko" button above them */
+html:is(.dark-mode, .light-mode) #menitko #vsechny-polozky > .polozky-obal {
+  border-radius: var(--radius-sm);
+}
+
 /* section cards in the #menitko app grid ("Portál verejných informácií",
    "Moje štúdium", etc.) */
 html.dark-mode .polozky-obal,
@@ -4620,6 +4626,78 @@ html.light-mode table.betterais-rowtable > tbody > tr.sudy:not(.betterais-card-h
   color: var(--mute);
 }
 
+/* export buttons: full labels on desktop; on a phone one row of three
+   equal buttons, icon over a short label (timetable.js builds both) */
+.betterais-ics-icon,
+.betterais-ics-short {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  html:is(.dark-mode, .light-mode) .betterais-ics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 14px;
+  }
+
+  html:is(.dark-mode, .light-mode) .betterais-ics-btn,
+  html:is(.dark-mode, .light-mode) .betterais-ics-btn.is-secondary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    height: 58px;
+    padding: 0 4px;
+    border: 1px solid var(--line-2) !important;
+    background-color: var(--surface) !important;
+    color: var(--ink) !important;
+    font: 600 12px/1 var(--font-sans);
+  }
+
+  html:is(.dark-mode, .light-mode) .betterais-ics-btn:not(.is-secondary) {
+    border-color: transparent !important;
+    background-color: color-mix(in srgb, var(--link) 12%, var(--surface)) !important;
+    color: var(--link) !important;
+  }
+
+  html:is(.dark-mode, .light-mode) .betterais-ics-long {
+    display: none;
+  }
+
+  html:is(.dark-mode, .light-mode) .betterais-ics-short {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  html:is(.dark-mode, .light-mode) .betterais-ics-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    -webkit-mask: var(--ba-ics-icon) center / contain no-repeat;
+    mask: var(--ba-ics-icon) center / contain no-repeat;
+  }
+
+  .betterais-ics-icon.is-calendar { --ba-ics-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M4 11h16M12 15v3M10.5 16.5h3'/%3E%3C/svg%3E"); }
+  .betterais-ics-icon.is-pdf { --ba-ics-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5'/%3E%3C/svg%3E"); }
+  .betterais-ics-icon.is-print { --ba-ics-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2'/%3E%3Crect x='7' y='14' width='10' height='7' rx='1'/%3E%3C/svg%3E"); }
+
+  html:is(.dark-mode, .light-mode) .betterais-ics-status {
+    grid-column: 1 / -1;
+    font-size: 12px;
+  }
+
+  html:is(.dark-mode, .light-mode) .betterais-ics-status:empty {
+    display: none;
+  }
+}
+
 /* ---- page transitions ---------------------------------------------------
    UIS is a multi-page site, so every click is a full navigation. Opting
    every page into cross-document View Transitions (style.css is injected on
@@ -4739,6 +4817,26 @@ html.light-mode table.betterais-rowtable > tbody > tr.sudy:not(.betterais-card-h
 #betterais-loader.is-complete .bl-fill {
   transform: scaleX(1);
   transition: transform .28s cubic-bezier(.2, .7, .15, 1);
+}
+
+/* phone: a slim line under the status bar instead of the full cover, so
+   the page slide stays visible and the page stays readable meanwhile */
+#betterais-loader.is-slim {
+  inset: 0 0 auto;
+  height: 3px;
+  background: none;
+  pointer-events: none;
+}
+
+#betterais-loader.is-slim .bl-mark {
+  display: none;
+}
+
+#betterais-loader.is-slim .bl-bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 0;
+  background: none;
 }
 
 @keyframes bl-breathe {
@@ -8612,7 +8710,7 @@ html.light-mode .zasadky-container > .zasadka:not(.vyveska) {
   vertical-align: top;
 }
 
-:root:is(.dark-mode, .light-mode) #base .ba-mail-side {
+:root:is(.dark-mode, .light-mode) #base form.ba-mail > table > tbody > tr > td.ba-mail-side {
   width: 260px;
   min-width: 260px;
   padding-right: 20px !important;
@@ -8651,28 +8749,6 @@ html.light-mode .zasadky-container > .zasadka:not(.vyveska) {
 
 :root:is(.dark-mode, .light-mode) #base .ba-mail-side > p:empty {
   display: none;
-}
-
-/* refresh link above the card */
-:root:is(.dark-mode, .light-mode) #base .ba-mail-side > table:first-child {
-  margin-bottom: 12px !important;
-}
-
-:root:is(.dark-mode, .light-mode) #base .ba-mail-side > table:first-child td > div {
-  gap: 8px !important;
-  min-height: 38px;
-  padding: 0 12px;
-  white-space: nowrap;
-  font-size: 13px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-}
-
-:root:is(.dark-mode, .light-mode) #base .ba-mail-side > table:first-child .uf-icon {
-  width: 16px !important;
-  height: 16px !important;
-  color: var(--mute);
 }
 
 /* folder tree -> plain list */
@@ -8974,54 +9050,119 @@ html.light-mode .zasadky-container > .zasadka:not(.vyveska) {
   margin: auto !important;
 }
 
-/* forwarding notice sits on the page, not on a grey slab */
-:root:is(.dark-mode, .light-mode) #base .ba-mail-main > table:first-child,
-:root:is(.dark-mode, .light-mode) #base .ba-mail-main > table:first-child td {
-  padding: 0 !important;
-  border: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
+/* toolbar above both columns (mobile.js buildMailBar): refresh, sort,
+   forwarding note, filter link - one row, one control height */
+:root:is(.dark-mode, .light-mode) #base .ba-mail-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
 }
 
-/* the forwarding notice is a standing state, not an error - a slim
-   one-line note instead of a full-width alert card */
-:root:is(.dark-mode, .light-mode) #base .ba-mail-main > table:first-child .uis_msg {
+:root:is(.dark-mode, .light-mode) #base .ba-mail-bar > .ba-mail-refresh {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px !important;
+  height: 38px;
+  padding: 0 12px 0 20px;
+  white-space: nowrap;
+  font-size: 13.5px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-sizing: border-box;
+  width: 260px;
+  margin-right: 10px;
+}
+
+@media (max-width: 760px) {
+  :root:is(.dark-mode, .light-mode) #base .ba-mail-bar > .ba-mail-refresh {
+    width: auto;
+    margin-right: 0;
+  }
+}
+
+:root:is(.dark-mode, .light-mode) #base .ba-mail-refresh .uf-icon {
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--mute);
+}
+
+:root:is(.dark-mode, .light-mode) #base .ba-mail-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+:root:is(.dark-mode, .light-mode) #base .ba-mail-sort > :is(select, input) {
+  height: 38px !important;
+  min-height: 38px !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+  font-size: 13px !important;
+}
+
+:root:is(.dark-mode, .light-mode) #base .ba-mail-sort > select {
+  border: 1px solid var(--line) !important;
+  background-color: var(--surface) !important;
+  color: var(--ink) !important;
+}
+
+:root:is(.dark-mode, .light-mode) #base .ba-mail-bar > .ba-mail-note {
   display: inline-flex !important;
   align-items: center;
   gap: 8px;
   width: auto !important;
   max-width: 100%;
+  height: 38px;
   min-height: 0 !important;
-  margin: 0 0 12px !important;
-  padding: 6px 12px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
   border: 1px solid var(--line) !important;
-  border-radius: var(--radius-pill) !important;
+  border-radius: var(--radius-sm) !important;
   background: var(--surface) !important;
   box-shadow: none !important;
+  box-sizing: border-box;
 }
 
-:root:is(.dark-mode, .light-mode) #base .ba-mail-main > table:first-child .uis_msg::before {
+:root:is(.dark-mode, .light-mode) #base .ba-mail-note::before {
   display: none !important;
 }
 
-:root:is(.dark-mode, .light-mode) #base .ba-mail-main > table:first-child .uis_msg .uf-icon {
+:root:is(.dark-mode, .light-mode) #base .ba-mail-note .uf-icon {
   width: 15px !important;
   height: 15px !important;
   margin: 0 !important;
   color: var(--mute) !important;
 }
 
-:root:is(.dark-mode, .light-mode) #base .ba-mail-main > table:first-child .uis_msg .uf-icon svg {
+:root:is(.dark-mode, .light-mode) #base .ba-mail-note .uf-icon svg {
   color: var(--mute) !important;
 }
 
-:root:is(.dark-mode, .light-mode) #base .ba-mail-main > table:first-child .uis_msg :is(div, .text) {
+:root:is(.dark-mode, .light-mode) #base .ba-mail-note :is(div, .text) {
   margin: 0 !important;
   padding: 0 !important;
   color: var(--mute) !important;
   font-size: 12.5px !important;
   font-weight: 500 !important;
   line-height: 1.4 !important;
+}
+
+:root:is(.dark-mode, .light-mode) #base .ba-mail-bar > .ba-mail-filter {
+  margin-left: auto;
+  font-size: 13px;
+}
+
+/* the list's wrapper tables are only stacking */
+:root:is(.dark-mode, .light-mode) #base .ba-mail-main > table,
+:root:is(.dark-mode, .light-mode) #base .ba-mail-main > table > tbody > tr > td.odsazena {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
 }
 
 /* select-all helpers are secondary - quiet outlined buttons */
@@ -9042,7 +9183,7 @@ html.light-mode .zasadky-container > .zasadka:not(.vyveska) {
     width: 100% !important;
   }
 
-  :root:is(.dark-mode, .light-mode) #base .ba-mail-side {
+  :root:is(.dark-mode, .light-mode) #base form.ba-mail > table > tbody > tr > td.ba-mail-side {
     min-width: 0;
     padding: 0 0 18px !important;
   }
@@ -9190,7 +9331,6 @@ html.light-mode .zasadky-container > .zasadka:not(.vyveska) {
   filter: brightness(1.08);
 }
 
-:root:is(.dark-mode, .light-mode) #base .ba-mail-side > table:first-child td > div,
 :root:is(.dark-mode, .light-mode) #base .ba-mail-side td.ba-mail-iconrow {
   width: 100% !important;
   box-sizing: border-box;
@@ -9628,6 +9768,96 @@ html.light-mode #menitko .polozky-obal > .ramecek-boky > div > .polozky-obr {
 
   :root:is(.dark-mode, .light-mode) #base table.ba-mail-list > tbody > tr > td.ba-m-from {
     padding-left: 0 !important;
+  }
+}
+
+/* ---- Pošta on a phone, top: one control row and the folder strip --------
+   Refresh is an icon button, the order applies on pick (mobile.js), the
+   forwarding note is one quiet line, the filter link stays in Nastavenie.
+   The sidebar keeps only the folder chips - no card, stats or legend. */
+@media (max-width: 760px) {
+  :root:is(.dark-mode, .light-mode) #base .ba-mail-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 12px;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-mail-bar > .ba-mail-sort {
+    order: 1;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-mail-sort > select {
+    flex: 1;
+    width: 100% !important;
+    min-width: 0;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-mail-sort > input[type="submit"],
+  :root:is(.dark-mode, .light-mode) #base .ba-mail-bar > .ba-mail-filter {
+    display: none !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-mail-bar > .ba-mail-refresh {
+    order: 2;
+    flex: none;
+    justify-content: center;
+    width: 38px;
+    gap: 0 !important;
+    padding: 0;
+    font-size: 0;
+  }
+
+  /* icon only: the label link would still take the gap beside it */
+  :root:is(.dark-mode, .light-mode) #base .ba-mail-bar > .ba-mail-refresh > :not(a:has(.uf-icon)) {
+    display: none !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-mail-bar > .ba-mail-refresh > a {
+    display: grid;
+    place-items: center;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-mail-bar > .ba-mail-note {
+    order: 3;
+    width: 100% !important;
+    height: auto;
+    padding: 0 2px !important;
+    border: 0 !important;
+    background: none !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-mail-note > div {
+    min-width: 0;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-mail-note .text {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 12px !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base form.ba-mail > table > tbody > tr > td.ba-mail-side {
+    padding: 0 0 12px !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-mail-side > table:has(.tree) {
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base td.ba-mail-side tr:not(:has(.tree)),
+  :root:is(.dark-mode, .light-mode) #base .ba-mail-side > :not(table:has(.tree)) {
+    display: none !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-mail-side .tree > ul {
+    margin: 0 !important;
+    padding: 0 0 2px !important;
+    width: 100% !important;
   }
 }
 
@@ -10795,5 +11025,1423 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
 @media (width < 768px) {
   html:is(.dark-mode, .light-mode) #stranka {
     overflow-y: visible !important;
+  }
+}
+
+/* ---- phone chrome (phone.js) ---------------------------------------------
+   One sticky bar (back, page name, search, menu) and a bottom bar with the
+   five main places replace the UIS header and breadcrumb bar on a phone;
+   the header's links live in the drawer behind the menu button. */
+#ba-pbar,
+#ba-ptabs,
+#ba-pdrawer,
+#ba-pscrim {
+  display: none;
+}
+
+@media (min-width: 761px) {
+  html:is(.dark-mode, .light-mode) details:is(.ba-help, .ba-study) > summary {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  html:is(.dark-mode, .light-mode).ba-phone-chrome #header,
+  html:is(.dark-mode, .light-mode).ba-phone-chrome .wholepage > nav:has(> ol.breadcrumb),
+  html:is(.dark-mode, .light-mode).ba-phone-chrome #titulek > h1 {
+    display: none !important;
+  }
+
+  html:is(.dark-mode, .light-mode).ba-phone-chrome body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* top bar */
+  html:is(.dark-mode, .light-mode) #ba-pbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 54px;
+    padding: 0 6px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pbar-btn {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pbar-btn:active {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pbar-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pbar-search svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pbar-brand {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+    padding: 0 8px;
+    color: var(--ink) !important;
+    font-weight: 800;
+    font-size: 18px;
+    text-decoration: none !important;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pbar-brand .betterais-wordmark {
+    height: 24px;
+    padding-right: 12px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pbar-stu {
+    height: 20px;
+    aspect-ratio: 4.713;
+    background: var(--ink);
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  /* home: the logo says where you are */
+  html:is(.dark-mode, .light-mode) .ba-pbar-title.is-home {
+    visibility: hidden;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pbar-logo {
+    flex: none;
+    padding: 0 10px;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: .02em;
+    color: var(--link) !important;
+    text-decoration: none !important;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pbar-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 4px !important;
+    font-size: 17px !important;
+    font-weight: 650 !important;
+    line-height: 1.2 !important;
+    color: var(--ink) !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border: 0 !important;
+  }
+
+  /* bottom bar */
+  html:is(.dark-mode, .light-mode) #ba-ptabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-ptab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 0 4px;
+    border-radius: 12px;
+    color: var(--mute) !important;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-ptab-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 28px;
+    border-radius: 999px;
+    transition: background-color var(--t-fast, .15s) ease;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-ptab-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-ptab.is-on {
+    color: var(--link) !important;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-ptab.is-on .ba-ptab-icon {
+    background: color-mix(in srgb, var(--link) 14%, transparent);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-ptab-badge {
+    position: absolute;
+    top: -3px;
+    left: calc(50% + 6px);
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--link);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+    box-shadow: 0 0 0 2px var(--surface);
+  }
+
+  /* drawer */
+  html:is(.dark-mode, .light-mode) #ba-pscrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, .4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+  }
+
+  html.ba-pdrawer-open:is(.dark-mode, .light-mode) #ba-pscrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  html:is(.dark-mode, .light-mode) #ba-pdrawer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1001;
+    width: min(86vw, 340px);
+    padding: 10px 12px calc(16px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+    box-shadow: var(--elev-lift);
+    transform: translateX(105%);
+    transition: transform .25s var(--ease-out, ease);
+  }
+
+  html.ba-pdrawer-open:is(.dark-mode, .light-mode) #ba-pdrawer {
+    transform: none;
+  }
+
+  html.ba-pdrawer-open:is(.dark-mode, .light-mode) body {
+    overflow: hidden !important;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-user {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 6px;
+    color: var(--ink) !important;
+    text-decoration: none !important;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-avatar {
+    position: relative;
+    overflow: hidden;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    background: var(--link);
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--surface);
+  }
+
+  html:not([data-pfp="on"]) .ba-pd-photo {
+    display: none;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-names {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-name {
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-ident,
+  html:is(.dark-mode, .light-mode) .ba-pd-day {
+    color: var(--mute);
+    font-size: 13px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-ident {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-day {
+    padding: 0 8px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-group {
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+    border-radius: var(--radius-lg, 16px);
+    background: var(--surface);
+    box-shadow: var(--elev);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-heading {
+    padding: 8px 10px 4px;
+    color: var(--mute);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 46px;
+    padding: 0 10px;
+    border-radius: 10px;
+    color: var(--ink) !important;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none !important;
+  }
+
+  html:is(.dark-mode, .light-mode) a.ba-pd-row:active {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-row.is-current {
+    color: var(--link) !important;
+    font-weight: 650;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-icon {
+    display: grid;
+    place-items: center;
+    color: var(--link);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--link);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-trail .ba-pd-row {
+    min-height: 40px;
+    font-size: 14px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-trail .ba-pd-row + .ba-pd-row {
+    margin-left: 12px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-langrow {
+    display: flex;
+    gap: 8px;
+    padding: 4px 8px 8px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-flag {
+    width: 20px;
+    height: 14px;
+    object-fit: cover;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px 8px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+    color: var(--ink) !important;
+    font-weight: 600;
+    text-decoration: none !important;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-row.is-logout {
+    color: var(--tone-danger) !important;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-row.is-logout .ba-pd-icon {
+    color: var(--tone-danger);
+  }
+
+  /* folded help paragraphs and study picker */
+  html:is(.dark-mode, .light-mode) details.ba-help {
+    margin: 6px 0 12px;
+  }
+
+  html:is(.dark-mode, .light-mode) details:is(.ba-help, .ba-study) > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html:is(.dark-mode, .light-mode) details:is(.ba-help, .ba-study) > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-help-summary {
+    width: max-content;
+    padding: 6px 10px 6px 8px;
+    border-radius: 999px;
+    color: var(--mute);
+    font-size: 13px;
+    font-weight: 600;
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-help-summary svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  html:is(.dark-mode, .light-mode) :is(.ba-help-chevron, .ba-study-chevron) {
+    display: grid;
+    transition: transform .2s ease;
+  }
+
+  html:is(.dark-mode, .light-mode) details[open] > summary :is(.ba-help-chevron, .ba-study-chevron) {
+    transform: rotate(180deg);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-help-body {
+    padding: 10px 2px 0;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-help-body > div.small + div.small {
+    margin-top: 10px;
+  }
+
+  html:is(.dark-mode, .light-mode) details.ba-study {
+    margin: 4px 0 14px;
+    border-radius: var(--radius, 14px);
+    background: var(--surface);
+    box-shadow: var(--elev);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-study-summary {
+    padding: 12px 14px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-study-label {
+    color: var(--mute);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-study-value {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-study-chevron svg,
+  html:is(.dark-mode, .light-mode) .ba-help-chevron svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-study-body {
+    padding: 0 14px 14px;
+  }
+
+  /* the subtitle (Štúdium – …, Obdobie – …) the bar's title no longer
+     carries: one muted line */
+  html:is(.dark-mode, .light-mode).ba-phone-chrome #titulek {
+    margin-top: 4px !important;
+  }
+
+  html:is(.dark-mode, .light-mode).ba-phone-chrome #titulek > hr {
+    display: none !important;
+  }
+}
+
+/* phones: denser cards - short fields (codes, dates, flags) three to a row,
+   other fields two columns wide, long text full width, packed without
+   holes; a 6-field e-index card went from ~170px to ~110px */
+@media (max-width: 760px) {
+  :root:is(.dark-mode, .light-mode) #base table.betterais-cards > tbody > tr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    gap: 10px 12px;
+    padding: 12px 14px !important;
+    margin-bottom: 10px !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.betterais-cards > tbody > tr > td:not(.betterais-cell-short, .betterais-cell-title, .betterais-cell-wide, [nowrap]) {
+    grid-column: span 2;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.betterais-cards > tbody > tr > td.betterais-cell-title {
+    padding-bottom: 8px !important;
+    font-size: 15.5px;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.betterais-cards > tbody > tr > td::before {
+    font-size: 10.5px;
+  }
+}
+
+/* phones: page-to-page slide (phone.js tags the direction). The bars keep
+   their own snapshot, so only the content moves. */
+@media (max-width: 760px) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  html:is(.dark-mode, .light-mode) #ba-pbar {
+    view-transition-name: ba-pbar;
+  }
+
+  html:is(.dark-mode, .light-mode) #ba-ptabs {
+    view-transition-name: ba-ptabs;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: .32s;
+    animation-timing-function: cubic-bezier(.2, .7, .15, 1);
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: .32s;
+    animation-timing-function: cubic-bezier(.2, .7, .15, 1);
+  }
+
+  html:active-view-transition-type(forward)::view-transition-old(root) {
+    animation-name: ba-slide-out-left;
+  }
+
+  html:active-view-transition-type(forward)::view-transition-new(root) {
+    animation-name: ba-slide-in-right;
+  }
+
+  html:active-view-transition-type(back)::view-transition-old(root) {
+    z-index: 1;
+    animation-name: ba-slide-out-right;
+  }
+
+  html:active-view-transition-type(back)::view-transition-new(root) {
+    animation-name: ba-slide-in-left;
+  }
+
+  html:active-view-transition-type(reload)::view-transition-old(root),
+  html:active-view-transition-type(reload)::view-transition-new(root) {
+    animation-duration: .15s;
+  }
+
+  /* tap: the content leaves at once while UIS works (phone.js), the bars
+     stay; when the page arrives its old snapshot (already moved) only fades */
+  html.ba-leaving .wholepage > :not(#ba-pbar),
+  html.ba-leaving-back .wholepage > :not(#ba-pbar) {
+    animation: ba-leave-left .26s cubic-bezier(.4, 0, .2, 1) forwards;
+    pointer-events: none;
+  }
+
+  html.ba-leaving-back .wholepage > :not(#ba-pbar) {
+    animation-name: ba-leave-right;
+  }
+
+  html.ba-leaving .wholepage,
+  html.ba-leaving-back .wholepage {
+    overflow-x: clip;
+  }
+
+  html.ba-arriving .wholepage > :not(#ba-pbar) {
+    animation: ba-slide-in-right .34s cubic-bezier(.2, .7, .15, 1) both;
+  }
+
+  html.ba-arriving-back .wholepage > :not(#ba-pbar) {
+    animation: ba-slide-in-left .34s cubic-bezier(.2, .7, .15, 1) both;
+  }
+
+  html:is(.ba-arriving, .ba-arriving-back) .wholepage {
+    overflow-x: clip;
+  }
+
+  html.ba-arrive-wait .wholepage > :not(#ba-pbar) {
+    visibility: hidden;
+    animation: none !important;
+  }
+}
+
+@keyframes ba-leave-left {
+  to { transform: translateX(-28%); opacity: .35; }
+}
+
+@keyframes ba-leave-right {
+  to { transform: translateX(28%); opacity: .35; }
+}
+
+
+@keyframes ba-slide-in-right {
+  from { transform: translateX(100%); }
+}
+
+@keyframes ba-slide-out-left {
+  to { transform: translateX(-28%); opacity: .6; }
+}
+
+@keyframes ba-slide-in-left {
+  from { transform: translateX(-28%); opacity: .6; }
+}
+
+@keyframes ba-slide-out-right {
+  to { transform: translateX(100%); }
+}
+
+/* phones: BetterUis settings as the drawer's second page (phone.js) */
+@media (max-width: 760px) {
+  html:is(.dark-mode, .light-mode) button.ba-pd-row {
+    width: 100%;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-next {
+    display: grid;
+    color: var(--mute);
+    transform: rotate(180deg);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-next svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-page {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform .25s var(--ease-out, ease), visibility 0s .25s;
+  }
+
+  html:is(.dark-mode, .light-mode) #ba-pdrawer.is-settings {
+    overflow: hidden;
+  }
+
+  html:is(.dark-mode, .light-mode) #ba-pdrawer.is-settings .ba-pd-page {
+    transform: none;
+    visibility: visible;
+    transition: transform .25s var(--ease-out, ease);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-pagehead {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 54px;
+    padding: 0 6px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-pagetitle {
+    font-size: 17px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-frame {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color-scheme: normal;
+  }
+}
+
+/* document server: paginator and the refresh button on one line (phone.js) */
+html:is(.dark-mode, .light-mode) .ba-pagerow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pagerow > ul.paginator {
+  margin: 0 !important;
+}
+
+html:is(.dark-mode, .light-mode) a.ba-refresh {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink) !important;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none !important;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+/* the refresh glyph's svg is smaller than its icon box and sits in its
+   top-left corner: centre it in the box */
+html:is(.dark-mode, .light-mode) :is(a.ba-refresh, #base .ba-mail-refresh) .uf-icon {
+  display: inline-grid !important;
+  place-items: center;
+}
+
+html:is(.dark-mode, .light-mode) :is(a.ba-refresh, #base .ba-mail-refresh) .uf-icon > svg {
+  position: static !important;
+  grid-area: 1 / 1;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+}
+
+html:is(.dark-mode, .light-mode) :is(a.ba-refresh, #base .ba-mail-bar > .ba-mail-refresh) .uf-icon {
+  width: 19px !important;
+  height: 19px !important;
+}
+
+@media (hover: hover) {
+  html:is(.dark-mode, .light-mode) a.ba-refresh:hover {
+    border-color: var(--link);
+  }
+}
+
+html:is(.dark-mode, .light-mode) a.ba-refresh .uf-icon {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  color: var(--mute);
+}
+
+@media (max-width: 760px) {
+  html:is(.dark-mode, .light-mode) .ba-pagerow > ul.paginator {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  html:is(.dark-mode, .light-mode) a.ba-refresh {
+    justify-content: center;
+    width: 42px;
+    padding: 0;
+  }
+
+  html:is(.dark-mode, .light-mode) a.ba-refresh .ba-refresh-label {
+    display: none;
+  }
+}
+
+/* timetable shown: its options form ("Spôsob zobrazenia rozvrhu") is
+   hidden on a phone (phone.js marks it) */
+@media (max-width: 760px) {
+  html:is(.dark-mode, .light-mode) .ba-tt-opts {
+    display: none !important;
+  }
+}
+
+/* phone-only additions to the card cells (phone.js) */
+.ba-c-word,
+.ba-c-dl {
+  display: none;
+}
+
+/* phones: compact cards (phone.js .ba-compact: Moje štúdium studies, new
+   documents) - title with the select box / dot in its corner, one muted
+   meta line, then the row's actions as small buttons (labelled pills in
+   .ba-compact-labels, icons otherwise). A card went from ~300px to ~110px. */
+@media (max-width: 760px) {
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr {
+    position: relative;
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.betterais-cell-title {
+    flex: 1 0 100%;
+    padding: 0 40px 2px 0 !important;
+    border: 0 !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-pick {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+
+  /* a "pick" link (Zvoliť) keeps its 44px tap area, but around the icon
+     instead of beside it, so the empty circle sits where the check does */
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-pick a {
+    display: block !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: -9px !important;
+    padding: 9px !important;
+    line-height: 0;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-pick input {
+    margin: 0 !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td:is(.ba-c-pick, .ba-c-meta, .ba-c-action)::before {
+    display: none;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-meta {
+    display: inline !important;
+    order: 1;
+    max-width: 100%;
+    color: var(--mute) !important;
+    font-size: 13px;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-meta :is(a, a:visited) {
+    color: var(--mute) !important;
+    text-decoration: none !important;
+    font-weight: 500;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-meta ~ td.ba-c-meta::before {
+    display: inline;
+    content: "· ";
+    font: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--mute);
+  }
+
+  /* actions on their own line */
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr::after {
+    content: "";
+    order: 2;
+    flex-basis: 100%;
+    height: 4px;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-action {
+    position: relative;
+    order: 3;
+    flex-direction: row-reverse !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    min-width: 40px;
+    height: 34px;
+    padding: 0 10px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 999px !important;
+    background: var(--surface-2) !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-labels > tbody > tr > td.ba-c-action {
+    padding: 0 12px 0 9px !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-labels > tbody > tr > td.ba-c-action::before {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-action a {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none !important;
+  }
+
+  /* the whole pill is the link */
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-action a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-action :is(.uf-icon, img, svg) {
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* document cards: a grid - title on top; person · subject code, then the
+     date on the left; Zobraziť and the file + download capsule (same size)
+     on the right */
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) 118px;
+    grid-template-areas:
+      "title title view"
+      "person subject file"
+      "date date file";
+    align-items: center;
+    gap: 6px 6px;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr::after,
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td:is(.betterais-cell-blank, .UISTMNumberCell) {
+    display: none !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.betterais-cell-title { grid-area: title; align-self: center; }
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.ba-c-person { grid-area: person; white-space: nowrap; }
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.ba-c-subject { grid-area: subject; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.ba-c-date { grid-area: date; }
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.ba-c-view { grid-area: view; }
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.ba-c-file { grid-area: file; }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.ba-c-meta {
+    display: block !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.ba-c-meta::before {
+    display: none !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick td.ba-c-subject a[data-ba-code] {
+    font-size: 0 !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick td.ba-c-subject a[data-ba-code]::after {
+    content: attr(data-ba-code);
+    font-size: 13px;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.ba-c-subject::before {
+    display: inline !important;
+    content: "· ";
+    color: var(--mute);
+  }
+
+  /* both right-hand buttons: same width and height */
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.ba-c-action:is(.ba-c-view, .ba-c-file) {
+    display: flex !important;
+    width: auto !important;
+    height: 36px !important;
+    padding: 0 12px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 999px !important;
+    background: var(--surface-2) !important;
+    box-sizing: border-box;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.ba-c-file a {
+    justify-content: center;
+    gap: 14px !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.ba-c-action.ba-c-file :is(.uf-icon, .uf-icon svg) {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick .ba-c-dl {
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick .ba-c-dl svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  /* document lists: no select box; "Zobraziť" as a word, the file icon
+     bare and large as the download */
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.ba-c-pick {
+    display: none !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.betterais-cell-title {
+    padding-right: 0 !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-view .uf-icon {
+    display: none !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-view {
+    padding: 0 16px !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-view .ba-c-word {
+    display: inline;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-file {
+    min-width: 0;
+    height: 34px;
+    padding: 0 4px !important;
+    border: 0 !important;
+    background: none !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-file :is(.uf-icon, img, svg) {
+    width: 30px !important;
+    height: 30px !important;
+  }
+}
+
+/* phones: BetterUis settings as the drawer's second page (phone.js) */
+@media (max-width: 760px) {
+  html:is(.dark-mode, .light-mode) button.ba-pd-row {
+    width: 100%;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-next {
+    display: grid;
+    color: var(--mute);
+    transform: rotate(180deg);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-next svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-page {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform .25s var(--ease-out, ease), visibility 0s .25s;
+  }
+
+  html:is(.dark-mode, .light-mode) #ba-pdrawer.is-settings {
+    overflow: hidden;
+  }
+
+  html:is(.dark-mode, .light-mode) #ba-pdrawer.is-settings .ba-pd-page {
+    transform: none;
+    visibility: visible;
+    transition: transform .25s var(--ease-out, ease);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-pagehead {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 54px;
+    padding: 0 6px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-pagetitle {
+    font-size: 17px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pd-frame {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color-scheme: normal;
+  }
+}
+
+/* phones: Moje štúdium study cards (phone.js .ba-studies) - title, one
+   meta line, a row of small action buttons; ~300px -> ~130px a card */
+@media (max-width: 760px) {
+  :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr {
+    position: relative;
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr > td.betterais-cell-title {
+    flex: 1 0 100%;
+    padding: 0 40px 0 0 !important;
+    border: 0 !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr > td.ba-st-pick {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr > td.ba-st-pick::before,
+  :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr > td.ba-st-meta::before {
+    display: none;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr > td.ba-st-meta {
+    display: inline !important;
+    color: var(--mute) !important;
+    font-size: 13px;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr > td.ba-st-meta ~ td.ba-st-meta::before {
+    display: inline;
+    content: "· ";
+    font: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr > td.ba-st-action {
+    position: relative;
+    order: 3;
+    flex-direction: row-reverse !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 6px 12px 6px 9px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 999px !important;
+    background: var(--surface-2) !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr > td.ba-st-meta {
+    order: 1;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr > td.ba-st-action::before {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr > td.ba-st-action a {
+    min-width: 0 !important;
+    min-height: 0 !important;
+    position: static;
+  }
+
+  /* the whole pill is the link */
+  :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr > td.ba-st-action a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr > td.ba-st-action :is(a, .uf-icon) {
+    display: inline-grid !important;
+    place-items: center;
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr > td.ba-st-action svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  /* actions on their own line: a full-width break after the meta line */
+  :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr::after {
+    content: "";
+    order: 2;
+    flex-basis: 100%;
+    height: 2px;
+  }
+}
+
+@media (max-width: 760px) {
+  html:is(.dark-mode, .light-mode) .ba-pd-logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+  }
+}
+
+/* Pošta, wider screens: every message on one line - the subject takes all
+   the room left and ends in "…" at the column's edge; date and size keep
+   to their content at the right */
+@media (min-width: 761px) {
+  :root:is(.dark-mode, .light-mode) #base table.ba-mail-list td.ba-m-subject {
+    max-width: 0;
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-mail-list td.ba-m-subject * {
+    white-space: nowrap !important;
+  }
+
+  /* the list is table-layout: fixed - the header cells set the widths */
+  :root:is(.dark-mode, .light-mode) #base table.ba-mail-list th.ba-m-from {
+    width: 170px !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-mail-list th.ba-m-subject {
+    width: auto !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-mail-list th.ba-m-date {
+    width: 112px !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-mail-list th.ba-m-size {
+    width: 58px !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-mail-list th.ba-m-ops {
+    width: 96px !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-mail-list :is(th, td):is(.ba-m-date, .ba-m-size) {
+    padding-left: 10px !important;
+    padding-right: 6px !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-mail-list :is(th, td).ba-m-size {
+    text-align: right !important;
+  }
+}
+
+/* Pošta: the folder page is one big layout table (sidebar | list). The
+   generic info-table look (white card, cell borders) caught it on the live
+   site and painted the whole area white - it is only layout */
+:root:is(.dark-mode, .light-mode) #base form.ba-mail > table,
+:root:is(.dark-mode, .light-mode) #base form.ba-mail > table > tbody > tr > td {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+/* ...and the cells around the list (notice, sorting, pager): no white, and
+   no side padding, so the list lines up with the header's right edge */
+:root:is(.dark-mode, .light-mode) #base td.ba-mail-main td.odsazena:not(table.ba-mail-list td) {
+  background: transparent !important;
+  border: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* ---- phone login (phone.js) ------------------------------------------------
+   Logo bar with the language flags, a title over the form, the "can't sign
+   in" note folded under the links. Desktop keeps the site's own layout. */
+.ba-login-title,
+details.ba-login-help {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  html:is(.dark-mode, .light-mode).ba-phone-login #header,
+  html:is(.dark-mode, .light-mode).ba-phone-login .wholepage > nav:has(> ol.breadcrumb),
+  html:is(.dark-mode, .light-mode).ba-phone-login #titulek,
+  html:is(.dark-mode, .light-mode).ba-phone-login .login-vypisek {
+    display: none !important;
+  }
+
+  html:is(.dark-mode, .light-mode) #ba-pbar.is-login {
+    justify-content: space-between;
+    padding: 0 10px 0 6px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pbar-langs {
+    display: flex;
+    gap: 6px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pbar-lang {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pbar-lang img {
+    width: 20px;
+    height: 14px;
+    border-radius: 3px;
+    object-fit: cover;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pbar-lang span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-login-title {
+    display: block;
+    margin: 28px 2px 16px !important;
+    padding: 0 !important;
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -.02em;
+    color: var(--ink) !important;
+    background: none !important;
+    border: 0 !important;
+  }
+
+  html:is(.dark-mode, .light-mode).ba-phone-login body {
+    padding: 0 !important;
+  }
+
+  html:is(.dark-mode, .light-mode).ba-phone-login .mainpage {
+    margin: 0 !important;
+    padding: 0 16px 32px !important;
+  }
+
+  html:is(.dark-mode, .light-mode).ba-phone-login .highlightbox {
+    max-width: none;
+    padding: 20px !important;
+  }
+
+  html:is(.dark-mode, .light-mode).ba-phone-login .loginform-section.main {
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  html:is(.dark-mode, .light-mode).ba-phone-login .loginform-section.main .login-input,
+  html:is(.dark-mode, .light-mode).ba-phone-login .loginform-section.main input.reqfields {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box;
+  }
+
+  html:is(.dark-mode, .light-mode) details.ba-login-help {
+    display: block;
+    margin-top: 14px;
   }
 }

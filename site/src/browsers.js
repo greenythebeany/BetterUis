@@ -35,5 +35,17 @@ export const BROWSER_ICONS = {
       "M3.022 12.628c-.283 -4.043 8.717 -7.228 11.248 -2.688",
       "M12.628 20.978c-2.993 .21 -5.162 -4.725 -3.567 -9.748"
     ]
+  },
+  // the Android app's download button: Tabler Icons "brand-android" (MIT)
+  "android": {
+    "stroke": [
+      "M4 10l0 6",
+      "M20 10l0 6",
+      "M7 9h10v8a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-8a5 5 0 0 1 10 0",
+      "M8 3l1 2",
+      "M16 3l-1 2",
+      "M9 18l0 3",
+      "M15 18l0 3"
+    ]
   }
 };

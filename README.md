@@ -95,13 +95,13 @@ STU's own heritage maroon (`#7a1030`) is the default accent, and light mode is t
 - Custom accent color, chosen from a curated palette in the popup.
 
 ### Language
-The extension's own text (popup, timetable export button) is available in Slovak and English, picked in
-the popup; "Auto" follows the browser language. Strings live in `i18n.js`. UIS's own pages stay in the
+The extension's own text (popup, phone bars and menu, timetable buttons, the "What's new" window) is
+available in Slovak, Czech and English, picked in the popup; "Auto" follows the language of the UIS page. Strings live in `i18n.js`. UIS's own pages stay in the
 language set on the site.
 
 ### Timetable export
-The personal timetable page (`rozvrhy_view.pl`) gets an **Exportovať do kalendára (.ics)** button
-(`timetable.js`). It re-submits the page's own form in the "list of events / specific dates" mode, so every
+The personal timetable page (`rozvrhy_view.pl`) gets **Calendar (.ics)**, **PDF** and **Print** buttons
+(`timetable.js`); on phones they shrink to three compact icon buttons. The calendar export re-submits the page's own form in the "list of events / specific dates" mode, so every
 occurrence comes with its real date (holidays and odd/even weeks included), and downloads `rozvrh.ics` for
 Google, Apple or Outlook calendar. Event UIDs are stable, so re-importing updates rather than duplicates.
 - The accent is stored raw as `--link-raw` and derived per theme into `--link`. In dark mode it is lightened
@@ -145,6 +145,27 @@ blurring.
 - The header logo is restored, sized from a single `--logo-h` token with width derived from the source
   image's 525x82 ratio so it cannot be clipped.
 
+### Phone layout
+On screens up to 760px wide (`phone.js`, `mobile.js` and the phone blocks of `style.css`), UIS gets a
+layout of its own instead of a squeezed desktop page:
+- **Top bar** with the page name, back button, search and menu, in place of the ~230px tall UIS header
+  and breadcrumb bar.
+- **Bottom tab bar** - Domov, Rozvrh, Portál, Záznamník, Dokumenty (with the new-documents badge). Tabs
+  slide in from the side they sit on, and the other tabs are loaded ahead in the background, so
+  switching feels instant.
+- **Side menu** with your profile photo, the UIS user menu, language flags and the BetterUis settings.
+- **Compact cards** for tables: studies, mail, new documents (title, person, subject code and date, with
+  View and download buttons), and the attendance list.
+- **Help notes** folded into an "ⓘ Nápoveda" button under the field they explain.
+- **Sign-in page** with the UIS | STU logo, a title over the form and the help note folded under it.
+- Nothing wider than the screen can widen the page, so the bars stay in place on every phone.
+
+### What's new and updates
+After every update (store installs included), the next UIS page shows once a **What's new** window with
+the version's changes, in the page's language - a centered card on desktop, a sheet from the bottom on
+phones (`whatsnew.js`, noted by `background.js`). For manual installs, a newer GitHub release shows up
+as a large card in the popup with the release notes and a download button (`update.js`).
+
 ### Restored functionality
 The site's own stylesheets are left enabled. They are not purely decorative: rules keyed to data attributes
 control which two-factor fields are visible, and icon sizing is computed from CSS custom properties they
@@ -167,6 +188,7 @@ install it from this repository.
 | Chrome, Brave, Edge, Opera, Vivaldi (desktop) | ✅ | [Chrome Web Store](https://chromewebstore.google.com/detail/lglhfnbkijbilfglhmmfinbommhcgcdc), updates automatically |
 | Firefox (desktop and Android) | ✅ | Firefox Add-ons coming soon (in review); [manual install](#manual-install-from-this-repository) for now |
 | Brave / Chrome on Android, Safari, iOS | ❌ | These browsers can't run extensions at all |
+| Android app | 🧪 | Pre-release APK in [BetterUis-App releases](https://github.com/greenythebeany/BetterUis-App/releases): UIS with the BetterUis design in its own app |
 
 ### Chrome, Brave, Edge, Opera, Vivaldi - Chrome Web Store
 
@@ -268,16 +290,18 @@ menu, then **Settings → Install extension from file**.
 - Click the **BetterUis** icon in the toolbar for settings: light/dark theme (with an optional dark-mode
   schedule), accent colour, preset themes, the **Default / Nothing** style, animations and language.
 - Changes apply to open UIS tabs immediately.
+- On a phone the same settings live in the side menu (☰ in the top bar).
 - On the timetable page, **Export to calendar (.ics)** downloads your semester for Google, Apple or
   Outlook calendar.
 
 ### Updating
 
-**Chrome Web Store / Firefox Add-ons:** nothing to do - the browser updates BetterUis automatically.
+**Chrome Web Store / Firefox Add-ons:** nothing to do - the browser updates BetterUis automatically, and
+the next UIS page shows what's new.
 
 **Manual install:** BetterUis checks this repository's latest release for a newer version (at most every
-6 hours). When one is out, the toolbar icon shows a small badge and the popup shows a banner with a button
-that opens the latest release.
+6 hours). When one is out, the toolbar icon shows a small badge and the popup shows a large card with the
+release notes and a button that opens the latest release.
 
 - **Downloaded ZIP:** download the new ZIP and replace the contents of your BetterUis folder (keep the
   folder where it is).
@@ -313,13 +337,35 @@ Changing theme or accent color in the popup applies live and does not need eithe
 ```plaintext
 BetterUis/
 ├── manifest.json     Extension configuration (Manifest V3)
+├── background.js     Update badge, "what's new" note after an update, reload after Apply
+├── update.js         GitHub release check for manual installs (badge + popup card)
+├── layout.js         Shim for UIS's page skeleton
+├── dom.js            Builds DOM from the extension's own markup without innerHTML
 ├── content.js        Applies theme and accent at document_start
+├── loader.js         Page-transition loader (a slim line on phones)
 ├── icons.js          Replaces the site's icon systems with Tabler Icons
-├── style.css         Sitewide redesign
+├── mobile.js         Phone prerequisites: viewport, mail toolbar
+├── i18n.js           Slovak, Czech and English strings for the extension's own UI
+├── header.js         UIS | STU header with the user row instead of the photo dropdown
+├── phone.js          Phone layout: top bar, tab bar, side menu, cards, help folds, slides
+├── motion.js         Animated expand for the dashboard cards
+├── sizes.js          File sizes in readable units
+├── emails.js         "name [at] domain" shown as real e-mail addresses
+├── whatsnew.js       "What's new" window after an update
+├── studies.js        E-index and study plan pages
+├── people.js         Ľudia na STU (search and profile pages)
+├── documents.js      Document server: one document as a card
+├── timetable.js      Timetable: calendar (.ics), PDF and print buttons
+├── style.css         Sitewide redesign, phone layout included
+├── themes.css        Preset themes
+├── nothing.css       The "Nothing" interface style
 ├── login.css         Login page only (/auth/ and /system/login.pl)
-├── popup.html        Popup interface
+├── popup.html        Popup interface (also the phone menu's settings page)
 ├── popup.js          Popup logic and messaging
-└── icons/            Extension icons (16/32/48/128), cut out of icon.jpg with a transparent background
+├── licenses.html     Credits & licenses page
+├── fonts/            Roboto, Doto and Space Mono
+├── icons/            Extension icons (16/32/48/128)
+└── tools/            Firefox autoload tool for manual installs
 ```
 
 `login.css` is scoped to the login pages, which use the same markup at two different URLs.
@@ -329,18 +375,12 @@ BetterUis/
 ## Notes and limitations
 
 - Runs only on `is.stuba.sk`, as declared in `manifest.json`.
-- Desktop only. The content container has a minimum width and there is no mobile layout.
+- Phones (up to 760px wide) get their own layout; the desktop layout starts above that.
 - Slovak pages wrap the header row in `#ie1`, English pages use `#ie2`. Every header rule covers both,
   otherwise the English header loses its layout entirely.
 - Brave Shields blocks the site's `cookiebar.min.js`, since its URL carries `tracking=1&thirdparty=1`. The
   resulting console error is unrelated to this extension and harmless.
 - The site's `Feature-Policy` header warnings for `speaker` and `vr` also come from the server, not from here.
-
----
-
-## Credits
-
-Icons are [Tabler Icons](https://tabler.io/icons), MIT licensed.
 
 ---
 

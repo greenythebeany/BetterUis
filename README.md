@@ -188,7 +188,18 @@ install it from this repository.
 | Chrome, Brave, Edge, Opera, Vivaldi (desktop) | ✅ | [Chrome Web Store](https://chromewebstore.google.com/detail/lglhfnbkijbilfglhmmfinbommhcgcdc), updates automatically |
 | Firefox (desktop and Android) | ✅ | Firefox Add-ons coming soon (in review); [manual install](#manual-install-from-this-repository) for now |
 | Brave / Chrome on Android, Safari, iOS | ❌ | These browsers can't run extensions at all |
-| Android app | 🧪 | Pre-release APK in [BetterUis-App releases](https://github.com/greenythebeany/BetterUis-App/releases): UIS with the BetterUis design in its own app |
+| Android app | 🧪 | [Download the APK](https://github.com/greenythebeany/BetterUis-App/releases/download/v0.3.3/BetterUis-v0.3.3.apk) (pre-release 0.3.3) - UIS with the BetterUis design in its own app, see [below](#android-app) |
+
+### Android app
+
+UIS with the BetterUis phone layout in its own app, for when your phone's browser can't run extensions.
+Source and all versions: [BetterUis-App](https://github.com/greenythebeany/BetterUis-App) ·
+[releases](https://github.com/greenythebeany/BetterUis-App/releases).
+
+1. On the phone, download [BetterUis-v0.3.3.apk](https://github.com/greenythebeany/BetterUis-App/releases/download/v0.3.3/BetterUis-v0.3.3.apk).
+2. Open it and allow installing from unknown sources for your browser or file manager.
+3. Sign in on the UIS page as usual; the app never sees your password. New versions are offered in the
+   app and install over the old one.
 
 ### Chrome, Brave, Edge, Opera, Vivaldi - Chrome Web Store
 

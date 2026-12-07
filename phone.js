@@ -1008,9 +1008,23 @@
       setTimeout(() => root.classList.remove(cls), 700);
       setTimeout(() => (window.requestIdleCallback || setTimeout)(snapSkeleton), 1200);
     };
-    // after every DOMContentLoaded handler (cards, folds, bars) has run;
-    // a timer, not rAF, so a background tab still gets there
-    const ready = () => setTimeout(show, 0);
+    // after every DOMContentLoaded handler (cards, folds, bars) has run and
+    // the page has stopped changing size (fonts, images, late cards - the
+    // Portál cards grew a bit after being shown): the skeleton goes only
+    // over a finished page. Timers, not rAF, so a background tab gets there.
+    const settle = () => {
+      let timer = 0;
+      const done = () => { observer.disconnect(); show(); };
+      const observer = new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(done, 220); });
+      observer.observe(document.body);
+      document.querySelectorAll('.mainpage, #stranka, .wholepage').forEach((node) => observer.observe(node));
+      timer = setTimeout(done, 220);
+    };
+    const ready = () => setTimeout(() => {
+      if (!document.body) return show();
+      const fonts = document.fonts && document.fonts.status !== 'loaded' ? document.fonts.ready : Promise.resolve();
+      fonts.then(settle, settle);
+    }, 0);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, { once: true });
     else ready();
     setTimeout(show, 4000);

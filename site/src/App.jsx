@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { BROWSER_ICONS } from './browsers.js';
-import { STORE_LIVE, STORE_URL, FIREFOX_LIVE, FIREFOX_URL, RELEASE_URL, ISSUES_URL, INSTALL_GUIDE_URL, REPO_URL, APP_REPO_URL, APP_APK_URL, APP_APK_VERSION } from './config.js';
+import { STORE_LIVE, STORE_URL, FIREFOX_LIVE, FIREFOX_URL, FIREFOX_ANDROID_URL, RELEASE_URL, ISSUES_URL, INSTALL_GUIDE_URL, REPO_URL, APP_REPO_URL, APP_APK_URL, APP_APK_VERSION } from './config.js';
 
 // extension version, read from ../manifest.json at build time (vite.config.js)
 // eslint-disable-next-line no-undef
@@ -106,6 +106,8 @@ const BROWSER = detectBrowser();
 const IS_IOS = typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
 const IS_PHONE = typeof navigator !== 'undefined' && (IS_IOS || /Android|Mobile/i.test(navigator.userAgent));
 const IS_ANDROID = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
+// Firefox on Android gets the listing's Android page
+const FIREFOX_LINK = FIREFOX_LIVE ? (IS_ANDROID ? FIREFOX_ANDROID_URL : FIREFOX_URL) : INSTALL_GUIDE_URL;
 const BROWSER_NAMES = { chrome: 'Chrome', firefox: 'Firefox', brave: 'Brave', edge: 'Edge', opera: 'Opera', vivaldi: 'Vivaldi' };
 // Slovak "do …" (into …) forms
 const BROWSER_INTO_SK = { chrome: 'Chrome', firefox: 'Firefoxu', brave: 'Brave', edge: 'Edge', opera: 'Opery', vivaldi: 'Vivaldi' };
@@ -134,7 +136,7 @@ function PhoneNote() {
   return (
     <p className="small muted phone-note">
       <T sk="V prehliadači na mobile funguje BetterUis ako rozšírenie len vo Firefoxe pre Android. " en="In a phone browser BetterUis runs as an extension only in Firefox for Android. " />
-      <a href={FIREFOX_LIVE ? FIREFOX_URL : INSTALL_GUIDE_URL}><T sk="Ako na to" en="How to install" /></a>
+      <a href={FIREFOX_LIVE ? FIREFOX_ANDROID_URL : INSTALL_GUIDE_URL}><T sk="BetterUis pre Firefox na Androide" en="BetterUis for Firefox on Android" /></a>
     </p>
   );
 }
@@ -156,7 +158,7 @@ function StoreButton({ className = 'btn btn-primary' }) {
   if (IS_IOS || (IS_PHONE && BROWSER !== 'firefox')) return null;
   if (BROWSER === 'firefox') {
     return (
-      <a className={className} href={FIREFOX_LIVE ? FIREFOX_URL : INSTALL_GUIDE_URL}>
+      <a className={className} href={FIREFOX_LINK}>
         <BrowserIcon browser="firefox" />
         {FIREFOX_LIVE ? <T sk="Pridať do Firefoxu" en="Add to Firefox" /> : <T sk="Inštalácia do Firefoxu" en="Install in Firefox" />}
       </a>
@@ -244,8 +246,8 @@ function Hero() {
         <div className="hero-text">
           <p className="eyebrow">
             <span className="eyebrow-mark" aria-hidden="true"><i /><i /></span>
-            <a className="eyebrow-link" href={STORE_URL}>
-              <T sk="Nové: v Chrome Web Store · Firefox čoskoro" en="New: on the Chrome Web Store · Firefox soon" />
+            <a className="eyebrow-link" href={BROWSER === 'firefox' ? FIREFOX_LINK : STORE_URL}>
+              <T sk="Nové: v Chrome Web Store aj na Firefox Add-ons" en="New: on the Chrome Web Store and Firefox Add-ons" />
             </a>
           </p>
           <h1><T sk="Informačný systém STU, konečne moderný" en="The STU information system, finally modern" /></h1>
@@ -617,7 +619,7 @@ function Install() {
                   <li><T sk="Klikni na „Pridať do Firefoxu“." en="Click “Add to Firefox”." /></li>
                   <li><T sk="Funguje na počítači aj vo Firefoxe pre Android." en="Works on desktop and in Firefox for Android." /></li>
                 </ol>
-                <a className="text-link" href={FIREFOX_URL}><T sk="Otvoriť na Firefox Add-ons →" en="Open on Firefox Add-ons →" /></a>
+                <a className="text-link" href={FIREFOX_LINK}><T sk="Otvoriť na Firefox Add-ons →" en="Open on Firefox Add-ons →" /></a>
               </>
             ) : (
               <>

@@ -11926,7 +11926,23 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
   /* Záznamník: title + icon buttons, schedule lines, numbered week pills */
   #ba-skel .ba-skel-icons { display: flex; gap: 8px; margin-left: auto; }
 
-  #ba-skel .ba-skel-sq { width: 44px; height: 44px; margin: 0 0 12px; border-radius: 12px; }
+  #ba-skel .ba-skel-sq { width: 52px; height: 52px; margin: 0 0 14px; border-radius: 14px; }
+
+  #ba-skel .ba-skel-rec { padding: 20px 20px 8px; }
+
+  #ba-skel .ba-skel-rec > .ba-skel-row:first-child { align-items: flex-start; }
+
+  #ba-skel .ba-skel-rec .ba-skel-col .ba-skel-head { margin-top: 6px; }
+
+  #ba-skel .ba-skel-rec .ba-skel-row .ba-skel-line { flex: none; }
+
+  #ba-skel .ba-skel-count { width: 34px; height: 14px; margin: 0 0 14px auto; }
+
+  #ba-skel .ba-skel-select { gap: 12px; }
+
+  #ba-skel .ba-skel-label { width: 52px; height: 10px; }
+
+  #ba-skel .ba-skel-menu { width: 20px; height: 14px; border-radius: 3px; }
 
   #ba-skel .ba-skel-rule { height: 1px; margin: 2px 0 16px; background: var(--line); }
 
@@ -11937,7 +11953,7 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
     margin: 4px 0 12px;
   }
 
-  #ba-skel .ba-skel-num { height: 30px; margin: 0; border-radius: 8px; }
+  #ba-skel .ba-skel-num { height: 34px; margin: 0; border-radius: 10px; }
 
   /* home: notice cards with an icon tile and items inside */
   #ba-skel .ba-skel-icon { width: 56px; height: 56px; margin: 0 0 18px; border-radius: 14px; }
@@ -11968,6 +11984,22 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
     border-radius: 50%;
     background: var(--line-2);
   }
+
+  /* drawn from the page's own last layout (phone.js snapSkeleton) */
+  #ba-skel.ba-skel-snap { padding: 0; }
+
+  #ba-skel.ba-skel-snap > * {
+    position: absolute;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  #ba-skel.ba-skel-snap > .ba-skel-box {
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  #ba-skel.ba-skel-snap > .ba-skel-hr { background: var(--line); }
 
   html:not(.ba-arrive-wait, .ba-leaving, .ba-leaving-back) #ba-skel.ba-skel-out {
     animation: ba-skel-out .24s ease forwards;

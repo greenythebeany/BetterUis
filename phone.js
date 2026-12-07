@@ -790,6 +790,81 @@
   // The outline follows the page being opened (timetable, Portál,
   // Záznamník, documents, home), so the real content lands where its
   // placeholder was.
+  // A page once seen leaves its real layout behind (snapSkeleton): the
+  // skeleton is then drawn from it - its cards, lines of text, icons and
+  // buttons where they really are. The drawn layouts below are for a page
+  // not seen yet.
+  const SNAP_KEY = 'ba-skel:';
+  const BAR_TOP = 54;
+
+  function snapSkeleton() {
+    if (window.innerWidth > 760 || document.documentElement.classList.contains('ba-arrive-wait')) return;
+    const items = [];
+    const bottom = BAR_TOP + window.innerHeight;
+    const pageBg = getComputedStyle(document.body).backgroundColor;
+    const seen = (c) => c && c !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(c);
+    const r = Math.round;
+    const add = (k, rect, extra) => {
+      const y = rect.top + window.scrollY;
+      if (y > bottom || rect.bottom + window.scrollY < BAR_TOP || items.length > 700) return;
+      items.push([k, r(rect.left), r(y), r(rect.width), r(rect.height), ...(extra || [])]);
+    };
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT, {
+      acceptNode(node) {
+        const cs = getComputedStyle(node);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed' || cs.position === 'sticky' || +cs.opacity === 0) return NodeFilter.FILTER_REJECT;
+        if (/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(node.tagName)) return NodeFilter.FILTER_REJECT;
+        const rect = node.getBoundingClientRect();
+        if (rect.top + window.scrollY > bottom) return NodeFilter.FILTER_REJECT;
+        if (rect.width < 2 || rect.height < 2) return NodeFilter.FILTER_SKIP;
+        const solid = /^(IMG|svg|INPUT|BUTTON|SELECT|TEXTAREA|CANVAS|VIDEO)$/.test(node.tagName) || node.classList.contains('uf-icon');
+        const bg = seen(cs.backgroundColor) && cs.backgroundColor !== pageBg ? cs.backgroundColor : '';
+        const bw = ['Top', 'Right', 'Bottom', 'Left'].map((s) => (seen(cs[`border${s}Color`]) ? parseFloat(cs[`border${s}Width`]) || 0 : 0));
+        const radius = parseFloat(cs.borderTopLeftRadius) || 0;
+        if (solid || (bg && rect.width <= 140 && rect.height <= 80)) {
+          add(rect.width > 140 ? 'c' : 'b', rect, [r(radius), rect.width > 140 ? (bg || 'transparent') : '']);
+          return NodeFilter.FILTER_REJECT;
+        }
+        const sides = bw.filter(Boolean).length;
+        if (bg || sides >= 3 || cs.boxShadow !== 'none') add('c', rect, [r(radius), bg || 'transparent']);
+        else if (sides) {
+          if (bw[0]) add('l', { left: rect.left, top: rect.top, width: rect.width, height: 1, bottom: rect.top + 1 });
+          if (bw[2]) add('l', { left: rect.left, top: rect.bottom - 1, width: rect.width, height: 1, bottom: rect.bottom });
+          if (bw[3] > 2) add('a', { left: rect.left, top: rect.top, width: bw[3], height: rect.height, bottom: rect.bottom }, [0, cs.borderLeftColor]);
+        }
+        node.childNodes.forEach((t) => {
+          if (t.nodeType !== 3 || !t.textContent.trim()) return;
+          const range = document.createRange();
+          range.selectNodeContents(t);
+          Array.from(range.getClientRects()).forEach((line) => {
+            if (line.width < 3) return;
+            const h = Math.min(14, Math.max(8, line.height * 0.6));
+            add('t', { left: line.left, top: line.top + (line.height - h) / 2, width: line.width, height: h, bottom: line.bottom });
+          });
+        });
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    while (walker.nextNode());
+    try { localStorage.setItem(SNAP_KEY + location.pathname, JSON.stringify({ w: window.innerWidth, i: items })); } catch (_) { /* full: drawn layouts */ }
+  }
+
+  function snapItems(skel, path) {
+    let snap = null;
+    try { snap = JSON.parse(localStorage.getItem(SNAP_KEY + path)); } catch (_) { snap = null; }
+    if (!snap || !Array.isArray(snap.i) || !snap.i.length || Math.abs(snap.w - window.innerWidth) > 24) return false;
+    const kinds = { c: 'ba-skel-box', b: 'ba-skel-bar ba-skel-blk', t: 'ba-skel-bar ba-skel-txt', l: 'ba-skel-hr', a: 'ba-skel-hr' };
+    skel.classList.add('ba-skel-snap');
+    snap.i.forEach(([k, x, y, w, h, radius, color]) => {
+      const node = el('div', kinds[k] || 'ba-skel-box');
+      node.style.cssText = `left:${x}px;top:${y - BAR_TOP}px;width:${w}px;height:${h}px;border-radius:${k === 't' ? 6 : radius || 0}px`;
+      if (k === 'c' && color) node.style.background = color;
+      if (k === 'a' && color) node.style.background = color;
+      skel.append(node);
+    });
+    return true;
+  }
+
   function skeleton(path = location.pathname) {
     const old = document.getElementById('ba-skel');
     if (old && old.dataset.path === path) return;
@@ -798,6 +873,10 @@
     skel.dataset.path = path;
     skel.id = 'ba-skel';
     skel.setAttribute('aria-hidden', 'true');
+    if (snapItems(skel, path)) {
+      document.documentElement.append(skel);
+      return;
+    }
     const box = (cls, ...kids) => { const b = el('div', cls); b.append(...kids); return b; };
     const bar = (width, cls) => {
       const b = el('div', `ba-skel-bar${cls ? ` ${cls}` : ''}`);
@@ -818,11 +897,18 @@
         box('ba-skel-col', bar('76%', 'ba-skel-head'), bar('58%'), bar('34%')),
         box('ba-skel-end', bar('', 'ba-skel-pill'), bar('', 'ba-skel-pill')))));
     } else if (/^\/auth\/student\/list\.pl/.test(path)) {
-      skel.append(select(), select());
-      times(2, () => skel.append(card('',
-        row(bar('50%', 'ba-skel-head'), box('ba-skel-icons', ...times(3, () => bar('', 'ba-skel-sq')))),
-        box('ba-skel-rule'), bar('82%', 'ba-skel-line'), bar('74%', 'ba-skel-line'),
-        box('ba-skel-nums', ...times(14, () => bar('', 'ba-skel-num'))))));
+      // Štúdium picker, the view menu, then subject cards: name + icon
+      // buttons, schedule lines (the last with the attendance count) and,
+      // on some, the week grid
+      skel.append(
+        card('ba-skel-select', bar('', 'ba-skel-label'), bar('62%')),
+        card('ba-skel-select', bar('', 'ba-skel-menu'), bar('48%', 'ba-skel-head')));
+      [true, false, true].forEach((weeks, i) => skel.append(card('ba-skel-rec',
+        row(box('ba-skel-col', bar(i === 1 ? '64%' : '78%', 'ba-skel-head'), ...(i === 1 ? [bar('56%', 'ba-skel-head')] : [])),
+          box('ba-skel-icons', ...times(3, () => bar('', 'ba-skel-sq')))),
+        box('ba-skel-rule'), bar('78%', 'ba-skel-line'),
+        row(bar('76%', 'ba-skel-line'), ...(weeks ? [bar('', 'ba-skel-count')] : [])),
+        ...(weeks ? [box('ba-skel-nums', ...times(14, () => bar('', 'ba-skel-num')))] : []))));
     } else if (/^\/auth\/(student|studijni|elis\/student|ca)\//.test(path)) {
       skel.append(bar('62%'), bar('46%', 'ba-skel-line'), select(),
         card('', bar('48%', 'ba-skel-head'), bar('40%', 'ba-skel-head'), bar('36%', 'ba-skel-line'),
@@ -920,6 +1006,7 @@
       }
       root.classList.remove('ba-arrive-wait');
       setTimeout(() => root.classList.remove(cls), 700);
+      setTimeout(() => (window.requestIdleCallback || setTimeout)(snapSkeleton), 1200);
     };
     // after every DOMContentLoaded handler (cards, folds, bars) has run;
     // a timer, not rAF, so a background tab still gets there

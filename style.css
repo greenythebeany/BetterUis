@@ -11794,7 +11794,21 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
      user menu (opacity 0) is left alone: the animation would show it. */
   html.ba-leaving .wholepage > :not(#ba-pbar, #menu-popup),
   html.ba-leaving-back .wholepage > :not(#ba-pbar, #menu-popup) {
+    animation: ba-leave-left .3s cubic-bezier(.4, 0, .2, 1) forwards;
     pointer-events: none;
+  }
+
+  html.ba-leaving-back .wholepage > :not(#ba-pbar, #menu-popup) {
+    animation-name: ba-leave-right;
+  }
+
+  /* the opened page's skeleton swipes in alongside the old content */
+  html.ba-leaving:not(.ba-arrive-wait) #ba-skel {
+    animation: ba-skel-from-right .3s cubic-bezier(.4, 0, .2, 1) both;
+  }
+
+  html.ba-leaving-back:not(.ba-arrive-wait) #ba-skel {
+    animation: ba-skel-from-left .3s cubic-bezier(.4, 0, .2, 1) both;
   }
 
   html.ba-leaving .wholepage,
@@ -12030,6 +12044,14 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
 @keyframes ba-skel-shine {
   from { background-position: 100% 0; }
   to { background-position: 0 0; }
+}
+
+@keyframes ba-skel-from-right {
+  from { transform: translateX(100%); }
+}
+
+@keyframes ba-skel-from-left {
+  from { transform: translateX(-100%); }
 }
 
 @keyframes ba-leave-left {

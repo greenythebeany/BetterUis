@@ -11823,7 +11823,7 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
     overflow: hidden;
     background: var(--bg);
     pointer-events: none;
-    animation: ba-skel-in .16s ease both;
+    animation: ba-skel-in .2s ease both;
   }
 
   #ba-skel .ba-skel-card {
@@ -12002,11 +12002,15 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
   #ba-skel.ba-skel-snap > .ba-skel-hr { background: var(--line); }
 
   html:not(.ba-arrive-wait, .ba-leaving, .ba-leaving-back) #ba-skel.ba-skel-out {
-    animation: ba-skel-out .24s ease forwards;
+    animation: ba-skel-out .34s cubic-bezier(.4, 0, .2, 1) forwards;
   }
 
+  /* the new page shows the skeleton at once (the old one already faded it
+     in), so there is no flash of empty background between the two */
+  html.ba-arrive-wait #ba-skel { animation: none; }
+
   @media (prefers-reduced-motion: reduce) {
-    #ba-skel .ba-skel-bar { animation: none; }
+    html:not([data-motion="on"]) #ba-skel .ba-skel-bar { animation: none; }
   }
 }
 

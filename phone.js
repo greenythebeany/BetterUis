@@ -1002,7 +1002,7 @@
       const skel = document.getElementById('ba-skel');
       if (skel) {
         skel.classList.add('ba-skel-out');
-        setTimeout(() => skel.classList.remove('ba-skel-out'), 260);
+        setTimeout(() => skel.classList.remove('ba-skel-out'), 380);
       }
       root.classList.remove('ba-arrive-wait');
       setTimeout(() => root.classList.remove(cls), 700);

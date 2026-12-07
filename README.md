@@ -186,7 +186,7 @@ it updates itself. Firefox (computer and Android) installs it from [Firefox Add-
 | Chrome, Brave, Edge, Opera, Vivaldi (desktop) | ✅ | [Chrome Web Store](https://chromewebstore.google.com/detail/lglhfnbkijbilfglhmmfinbommhcgcdc), updates automatically |
 | Firefox (desktop and Android) | ✅ | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/betteruis/) ([Android](https://addons.mozilla.org/android/addon/betteruis/)), updates automatically |
 | Brave / Chrome on Android, Safari, iOS | ❌ | These browsers can't run extensions at all |
-| Android app | 🧪 | [Download the APK](https://github.com/greenythebeany/BetterUis-App/releases/download/v0.3.5/BetterUis-v0.3.5.apk) (pre-release 0.3.5) - UIS with the BetterUis design in its own app, see [below](#android-app) |
+| Android app | 🧪 | [Download the APK](https://github.com/greenythebeany/BetterUis-App/releases/download/v0.3.6/BetterUis-v0.3.6.apk) (pre-release 0.3.6) - UIS with the BetterUis design in its own app, see [below](#android-app) |
 
 ### Android app
 
@@ -194,7 +194,7 @@ UIS with the BetterUis phone layout in its own app, for when your phone's browse
 Source and all versions: [BetterUis-App](https://github.com/greenythebeany/BetterUis-App) ·
 [releases](https://github.com/greenythebeany/BetterUis-App/releases).
 
-1. On the phone, download [BetterUis-v0.3.5.apk](https://github.com/greenythebeany/BetterUis-App/releases/download/v0.3.5/BetterUis-v0.3.5.apk).
+1. On the phone, download [BetterUis-v0.3.6.apk](https://github.com/greenythebeany/BetterUis-App/releases/download/v0.3.6/BetterUis-v0.3.6.apk).
 2. Open it and allow installing from unknown sources for your browser or file manager.
 3. Sign in on the UIS page as usual; the app never sees your password. New versions are offered in the
    app and install over the old one.

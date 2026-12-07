@@ -12002,7 +12002,8 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
   #ba-skel.ba-skel-snap > .ba-skel-hr { background: var(--line); }
 
   html:not(.ba-arrive-wait, .ba-leaving, .ba-leaving-back) #ba-skel.ba-skel-out {
-    animation: ba-skel-out .34s cubic-bezier(.4, 0, .2, 1) forwards;
+    /* holds a moment over the finished page, then fades */
+    animation: ba-skel-out .5s cubic-bezier(.4, 0, .2, 1) .25s forwards;
   }
 
   /* the new page shows the skeleton at once (the old one already faded it

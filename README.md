@@ -18,7 +18,7 @@ site's functionality.
 > Huge thanks to everyone who tested the early builds, reported broken pages and put up with the
 > unpacked-extension dance. 💚
 
-**Version 5.2.5** · Website: **[betteruis.greenybeany.dev](https://betteruis.greenybeany.dev)**
+**Version 5.2.6** · Website: **[betteruis.greenybeany.dev](https://betteruis.greenybeany.dev)**
 
 **[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/lglhfnbkijbilfglhmmfinbommhcgcdc)** - Chrome, Brave, Edge, Opera and Vivaldi, with automatic updates.  
 **[Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/betteruis/)** - Firefox on the computer and [Firefox for Android](https://addons.mozilla.org/android/addon/betteruis/), with automatic updates.

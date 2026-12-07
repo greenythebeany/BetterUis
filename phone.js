@@ -849,10 +849,16 @@
     try { localStorage.setItem(SNAP_KEY + location.pathname, JSON.stringify({ w: window.innerWidth, i: items })); } catch (_) { /* full: drawn layouts */ }
   }
 
+  // at document_start a phone still lays out ~980px wide (viewport meta not
+  // parsed yet): the screen says how wide the page will be
+  function viewWidth() {
+    return window.screen && screen.width ? Math.min(window.innerWidth, screen.width) : window.innerWidth;
+  }
+
   function snapItems(skel, path) {
     let snap = null;
     try { snap = JSON.parse(localStorage.getItem(SNAP_KEY + path)); } catch (_) { snap = null; }
-    if (!snap || !Array.isArray(snap.i) || !snap.i.length || Math.abs(snap.w - window.innerWidth) > 24) return false;
+    if (!snap || !Array.isArray(snap.i) || !snap.i.length || Math.abs(snap.w - viewWidth()) > 24) return false;
     const kinds = { c: 'ba-skel-box', b: 'ba-skel-bar ba-skel-blk', t: 'ba-skel-bar ba-skel-txt', l: 'ba-skel-hr', a: 'ba-skel-hr' };
     skel.classList.add('ba-skel-snap');
     snap.i.forEach(([k, x, y, w, h, radius, color]) => {
@@ -1002,7 +1008,7 @@
       const skel = document.getElementById('ba-skel');
       if (skel) {
         skel.classList.add('ba-skel-out');
-        setTimeout(() => skel.classList.remove('ba-skel-out'), 380);
+        setTimeout(() => skel.classList.remove('ba-skel-out'), 820);
       }
       root.classList.remove('ba-arrive-wait');
       setTimeout(() => root.classList.remove(cls), 700);

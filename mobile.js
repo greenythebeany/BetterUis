@@ -123,7 +123,7 @@
 
   function labelTables(root) {
     root.querySelectorAll('table:not(.betterais-cards):not(.portal_menu):not(.ba-mail-list)').forEach((table) => {
-      if (table.querySelector('td[class^="rozvrh-"]') || table.hasAttribute('data-betterais-tt')) return;
+      if (table.querySelector('td[class^="rozvrh-"]') || table.hasAttribute('data-betterais-tt') || table.closest('.uisLegendContent')) return;
       const headRows = Array.from(table.querySelectorAll(':scope > thead > tr.zahlavi'));
       const bodyRows = Array.from(table.querySelectorAll(':scope > tbody > tr'));
 

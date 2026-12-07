@@ -13091,3 +13091,357 @@ html:is(.dark-mode, .light-mode) .ba-whatsnew-ok:hover {
     animation: none !important;
   }
 }
+
+/* ---- legend (.uisLegend: "Legenda (otvorí/zatvorí sa po kliknutí)") --------
+   UIS's collapsible key under a table: a card, its icon/label pairs as one
+   wrapped row of chips instead of a nested grey table. The timetable's
+   colour legend (td.rozvrh-*) keeps its own look (timetable.js). */
+:root:is(.dark-mode, .light-mode) #base .uisLegend {
+  margin: 18px 0 8px;
+  padding: 0 !important;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+:root:is(.dark-mode, .light-mode) #base .uisLegendTitle {
+  padding: 13px 18px;
+  color: var(--mute);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+:root:is(.dark-mode, .light-mode) #base .uisLegendTitle a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+:root:is(.dark-mode, .light-mode) #base .uisLegendContent:not(:has(td[class^="rozvrh-"])) {
+  padding: 2px 18px 14px;
+  border-top: 1px solid var(--line);
+}
+
+:root:is(.dark-mode, .light-mode) #base .uisLegendContent:not(:has(td[class^="rozvrh-"])) :is(table, tbody) {
+  display: block !important;
+  width: auto !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+:root:is(.dark-mode, .light-mode) #base .uisLegendContent:not(:has(td[class^="rozvrh-"])) tr {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, 26px 230px);
+  align-items: center;
+  gap: 4px 0;
+  padding-top: 10px;
+  background: none !important;
+}
+
+:root:is(.dark-mode, .light-mode) #base .uisLegendContent:not(:has(td[class^="rozvrh-"])) td {
+  display: flex !important;
+  align-items: center;
+  width: auto !important;
+  min-height: 24px;
+  padding: 0 18px 0 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+  font-size: 13px !important;
+}
+
+:root:is(.dark-mode, .light-mode) #base .uisLegendContent:not(:has(td[class^="rozvrh-"])) td:has(> .uf-icon) {
+  padding-right: 6px !important;
+}
+
+:root:is(.dark-mode, .light-mode) #base .uisLegendContent:not(:has(td[class^="rozvrh-"])) td[colspan] {
+  grid-column: 1 / -1;
+  min-height: 0;
+  color: var(--mute) !important;
+  font-size: 12px !important;
+}
+
+:root:is(.dark-mode, .light-mode) #base .uisLegendContent:not(:has(td[class^="rozvrh-"])) tr:has(> td[colspan]:only-child) + tr {
+  padding-top: 6px;
+}
+
+:root:is(.dark-mode, .light-mode) #base .uisLegendContent:not(:has(td[class^="rozvrh-"])) td[colspan] br,
+:root:is(.dark-mode, .light-mode) #base .uisLegendContent:not(:has(td[class^="rozvrh-"])) tr:has(> td[colspan]:only-child):not(:has(b)) {
+  display: none !important;
+}
+
+/* ---- column switches (.clm_main: Úložisko "Zobraziť: Poznámka Veľkosť …") --
+   the site's green/grey bullet sprites become chips: filled = the column is
+   shown (its icon is "bullet-skryt", the hide action). The site's own click
+   handlers stay on the link; the whole chip is its hit area. */
+:root:is(.dark-mode, .light-mode) #base .clm_main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  margin: 14px 0 12px;
+}
+
+:root:is(.dark-mode, .light-mode) #base .clm_main > b {
+  margin-right: 4px;
+  color: var(--mute);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+:root:is(.dark-mode, .light-mode) #base .clm_toggle {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 13px;
+  transition: border-color var(--t-fast, .15s), background-color var(--t-fast, .15s);
+}
+
+:root:is(.dark-mode, .light-mode) #base .clm_toggle::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--mute);
+  border-radius: 50%;
+}
+
+:root:is(.dark-mode, .light-mode) #base .clm_toggle .uf-icon {
+  display: none !important;
+}
+
+:root:is(.dark-mode, .light-mode) #base .clm_toggle a {
+  color: var(--mute);
+  text-decoration: none;
+}
+
+:root:is(.dark-mode, .light-mode) #base .clm_toggle a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+:root:is(.dark-mode, .light-mode) #base .clm_toggle:has(.uf-icon[data-sysid="bullet-skryt"]) {
+  border-color: color-mix(in srgb, var(--link) 45%, var(--line));
+  background: color-mix(in srgb, var(--link) 9%, var(--surface));
+}
+
+:root:is(.dark-mode, .light-mode) #base .clm_toggle:has(.uf-icon[data-sysid="bullet-skryt"])::before {
+  border-color: var(--link);
+  background: var(--link);
+}
+
+:root:is(.dark-mode, .light-mode) #base .clm_toggle:has(.uf-icon[data-sysid="bullet-skryt"]) a {
+  color: var(--link);
+  font-weight: 600;
+}
+
+/* ---- term schedule list (phone.js buildSchedule) --------------------------- */
+.ba-sched {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  :root:is(.dark-mode, .light-mode) #base .uisLegendContent:not(:has(td[class^="rozvrh-"])) tr {
+    grid-template-columns: 26px minmax(0, 1fr);
+  }
+
+  /* a column the site's column switches hid stays hidden in the card */
+  :root:is(.dark-mode, .light-mode) #base .mainpage table.betterais-cards > tbody > tr > td:is([style*="display: none"], [style*="display:none"]) {
+    display: none !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .clm_main {
+    flex-wrap: nowrap;
+    margin-inline: -12px;
+    padding: 0 12px 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .clm_main::-webkit-scrollbar {
+    display: none;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .clm_main > b {
+    flex: none;
+  }
+
+
+  :root:is(.dark-mode, .light-mode) #base table.strom.ba-sched-src {
+    display: none !important;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched {
+    position: relative;
+    display: block;
+    margin: 16px 0 8px;
+    padding-left: 24px;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 7px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--line);
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-mark {
+    position: relative;
+    margin: 12px 0;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-mark::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -22px;
+    width: 8px;
+    height: 8px;
+    margin-top: -6px;
+    border: 2px solid var(--mute);
+    border-radius: 50%;
+    background: var(--bg, var(--surface));
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-chip {
+    display: inline-block;
+    padding: 4px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--mute);
+    font-size: 12.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-mark.is-today .ba-sched-chip {
+    border-color: var(--link);
+    background: var(--link);
+    color: #fff;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-mark.is-today .ba-sched-chip b {
+    font-weight: 800;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-mark.is-today::before {
+    border-color: var(--link);
+    background: var(--link);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--link) 22%, transparent);
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-ev {
+    position: relative;
+    margin-bottom: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-ev::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: -21px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--link);
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-ev.is-past {
+    opacity: .6;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-ev:is(.is-past, .is-other)::before {
+    background: var(--mute);
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-ev.is-live {
+    border-color: color-mix(in srgb, var(--link) 45%, var(--line));
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-ev.is-live::before {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--link) 22%, transparent);
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-ev.is-logical .ba-sched-name {
+    font-style: italic;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-name {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-tag {
+    flex: none;
+    margin-top: 1px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--mute) 14%, transparent);
+    color: var(--mute);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-tag.is-live {
+    background: color-mix(in srgb, var(--link) 14%, transparent);
+    color: var(--link);
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 6px;
+    margin-top: 6px;
+    color: var(--mute);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-day {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-time {
+    font-size: 12px;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-sep {
+    margin: 14px 0 14px -24px;
+    border-top: 1px dashed var(--line);
+  }
+}

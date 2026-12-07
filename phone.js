@@ -973,6 +973,9 @@
       const back = tabDir ? tabDir === 'back' : event.navigationType === 'traverse' && navigation.currentEntry &&
         event.destination.index > -1 && event.destination.index < navigation.currentEntry.index;
       tabDir = null;
+      // a page whose layout was never kept (shown prerendered, or left
+      // before it settled) keeps it now, before it slides away
+      try { if (!localStorage.getItem(SNAP_KEY + location.pathname)) snapSkeleton(); } catch (_) { /* ignore */ }
       skeleton(new URL(event.destination.url).pathname);
       document.documentElement.classList.add(back ? 'ba-leaving-back' : 'ba-leaving');
       try { sessionStorage.setItem(SLIDE_KEY, back ? 'back' : 'forward'); } catch (_) { /* ignore */ }
@@ -990,6 +993,7 @@
     // time it's shown; slide it in when the tap reveals it
     if (document.prerendering) {
       document.addEventListener('prerenderingchange', () => {
+        setTimeout(() => (window.requestIdleCallback || setTimeout)(snapSkeleton), 1200);
         let dir = null;
         try {
           dir = sessionStorage.getItem(SLIDE_KEY);

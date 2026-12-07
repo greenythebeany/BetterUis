@@ -11813,7 +11813,8 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
 
   /* skeleton (phone.js) in the gap between pages: under the top bar,
      behind the tab bar; after the old content has slid out */
-  html:is(.ba-leaving, .ba-leaving-back, .ba-arrive-wait) #ba-skel {
+  html:is(.ba-leaving, .ba-leaving-back, .ba-arrive-wait) #ba-skel,
+  #ba-skel.ba-skel-out {
     position: fixed;
     inset: 54px 0 0;
     z-index: 850;
@@ -11968,6 +11969,10 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
     background: var(--line-2);
   }
 
+  html:not(.ba-arrive-wait, .ba-leaving, .ba-leaving-back) #ba-skel.ba-skel-out {
+    animation: ba-skel-out .24s ease forwards;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     #ba-skel .ba-skel-bar { animation: none; }
   }
@@ -11975,6 +11980,10 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
 
 #ba-skel {
   display: none;
+}
+
+@keyframes ba-skel-out {
+  to { opacity: 0; }
 }
 
 @keyframes ba-skel-in {

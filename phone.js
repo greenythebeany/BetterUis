@@ -816,7 +816,18 @@
         if (/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(node.tagName)) return NodeFilter.FILTER_REJECT;
         const rect = node.getBoundingClientRect();
         if (rect.top + window.scrollY > bottom) return NodeFilter.FILTER_REJECT;
+        // hairlines (<hr>, a header's bottom rule) are thinner than a box
+        if (rect.height <= 3 && rect.width > 20 && (seen(cs.backgroundColor) ||
+          ['Top', 'Bottom'].some((s) => parseFloat(cs[`border${s}Width`]) > 0 && seen(cs[`border${s}Color`])))) {
+          add('l', { left: rect.left, top: rect.top, width: rect.width, height: 1, bottom: rect.top + 1 });
+          return NodeFilter.FILTER_REJECT;
+        }
         if (rect.width < 2 || rect.height < 2) return NodeFilter.FILTER_SKIP;
+        // list bullets are ::marker, not an element
+        if (cs.display === 'list-item' && cs.listStyleType !== 'none' && cs.listStylePosition === 'outside') {
+          const line = Math.min(rect.height, parseFloat(cs.lineHeight) || 20);
+          add('b', { left: rect.left - 15, top: rect.top + line / 2 - 3, width: 6, height: 6, bottom: rect.top + line }, [3, '']);
+        }
         const icon = /^(IMG|svg|CANVAS|VIDEO)$/.test(node.tagName) || node.classList.contains('uf-icon');
         const control = /^(INPUT|BUTTON|SELECT|TEXTAREA)$/.test(node.tagName);
         const bg = seen(cs.backgroundColor) && cs.backgroundColor !== pageBg ? cs.backgroundColor : '';

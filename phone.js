@@ -791,8 +791,11 @@
   // Záznamník, documents, home), so the real content lands where its
   // placeholder was.
   function skeleton(path = location.pathname) {
-    if (document.getElementById('ba-skel')) return;
+    const old = document.getElementById('ba-skel');
+    if (old && old.dataset.path === path) return;
+    if (old) old.remove();
     const skel = el('div', '');
+    skel.dataset.path = path;
     skel.id = 'ba-skel';
     skel.setAttribute('aria-hidden', 'true');
     const box = (cls, ...kids) => { const b = el('div', cls); b.append(...kids); return b; };

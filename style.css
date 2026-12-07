@@ -11742,8 +11742,9 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
 /* phones: page-to-page slide (phone.js tags the direction). The bars keep
    their own snapshot, so only the content moves. */
 @media (max-width: 760px) {
+  /* page slides off for now: the skeleton alone covers the wait */
   @view-transition {
-    navigation: auto;
+    navigation: none;
   }
 
   html:is(.dark-mode, .light-mode) #ba-pbar {
@@ -11793,25 +11794,12 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
      user menu (opacity 0) is left alone: the animation would show it. */
   html.ba-leaving .wholepage > :not(#ba-pbar, #menu-popup),
   html.ba-leaving-back .wholepage > :not(#ba-pbar, #menu-popup) {
-    animation: ba-leave-left .22s cubic-bezier(.4, 0, 1, 1) forwards;
     pointer-events: none;
-  }
-
-  html.ba-leaving-back .wholepage > :not(#ba-pbar, #menu-popup) {
-    animation-name: ba-leave-right;
   }
 
   html.ba-leaving .wholepage,
   html.ba-leaving-back .wholepage {
     overflow-x: clip;
-  }
-
-  html.ba-arriving .wholepage > :not(#ba-pbar, #menu-popup) {
-    animation: ba-slide-in-right .34s cubic-bezier(.2, .7, .15, 1) both;
-  }
-
-  html.ba-arriving-back .wholepage > :not(#ba-pbar, #menu-popup) {
-    animation: ba-slide-in-left .34s cubic-bezier(.2, .7, .15, 1) both;
   }
 
   html:is(.ba-arriving, .ba-arriving-back) .wholepage {
@@ -11835,10 +11823,6 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
     background: var(--bg);
     pointer-events: none;
     animation: ba-skel-in .16s ease both;
-  }
-
-  html:is(.ba-leaving, .ba-leaving-back) #ba-skel {
-    animation-delay: .24s;
   }
 
   #ba-skel .ba-skel-card {

@@ -10,16 +10,17 @@
   // [lead, text] per item; only the newest version needs notes - an update
   // that skips versions shows the one it lands on
   const NOTES = {
-    '5.2.4': {
+    '5.2.5': {
       sk: {
         title: 'Čo je nové v BetterUis {version}',
         sub: 'Rozšírenie sa práve aktualizovalo. Tu je prehľad zmien.',
         ok: 'Rozumiem',
         all: 'Všetky zmeny',
         items: [
-          ['Vyhľadávanie aplikácií', 'pole a zoznam návrhov v dizajne BetterUis, v tmavom aj svetlom režime.'],
-          ['Na mobile', 'koniec stránky sa už neschová pod spodné záložky, nápovedy sú preč a tlačidlá „označiť ako prečítané“ sú vedľa seba.'],
-          ['Rozvrh do PDF', 'na mobile sa týždeň zmestí na jednu stranu.'],
+          ['Načítanie na mobile', 'medzi stránkami sa namiesto prázdnej obrazovky ukáže kostra stránky v jej rozložení (Domov, Rozvrh, Portál, Záznamník, Dokumenty).'],
+          ['Výveska', 'odstránený oznam z výveske naozaj zmizne.'],
+          ['Stiahnuť', 'v mobilnom prehliadači má tlačidlo Stiahnuť pri dokumentoch rovnaký vzhľad ako Zobraziť.'],
+          ['Prihlásenie', 'automatické vyplnenie hesla vo Firefoxe už neprepíše tlačidlo „Prihlásiť sa“ a vyplnené polia majú farby témy.'],
         ],
       },
       cz: {
@@ -28,9 +29,10 @@
         ok: 'Rozumím',
         all: 'Všechny změny',
         items: [
-          ['Vyhledávání aplikací', 'pole a seznam návrhů v designu BetterUis, v tmavém i světlém režimu.'],
-          ['Na mobilu', 'konec stránky se už neschová pod spodní záložky, nápovědy jsou pryč a tlačítka „označit jako přečtené“ jsou vedle sebe.'],
-          ['Rozvrh do PDF', 'na mobilu se týden vejde na jednu stranu.'],
+          ['Načítání na mobilu', 'mezi stránkami se místo prázdné obrazovky ukáže kostra stránky v jejím rozložení (Domů, Rozvrh, Portál, Záznamník, Dokumenty).'],
+          ['Nástěnka', 'odstraněný oznam z nástěnky opravdu zmizí.'],
+          ['Stáhnout', 'v mobilním prohlížeči má tlačítko Stáhnout u dokumentů stejný vzhled jako Zobrazit.'],
+          ['Přihlášení', 'automatické vyplnění hesla ve Firefoxu už nepřepíše tlačítko „Přihlásit se“ a vyplněná pole mají barvy motivu.'],
         ],
       },
       en: {
@@ -39,12 +41,14 @@
         ok: 'Got it',
         all: 'All changes',
         items: [
-          ['App search', 'the field and its suggestion list in the BetterUis look, dark and light.'],
-          ['On a phone', 'the end of a page no longer hides under the bottom tabs, help notes are gone and the "mark as read" buttons sit side by side.'],
-          ['Timetable PDF', 'on a phone the week fits on one page.'],
+          ['Loading on a phone', "between pages a skeleton in the page's own layout shows instead of an empty screen (Home, Timetable, Portal, Notes, Documents)."],
+          ['Notice board', 'a removed notice now actually disappears.'],
+          ['Download', "in a phone browser the documents' Download button matches View."],
+          ['Sign-in', "Firefox's password autofill no longer overwrites the sign-in button, and filled fields keep the theme's colours."],
         ],
       },
     },
+
 
   };
 

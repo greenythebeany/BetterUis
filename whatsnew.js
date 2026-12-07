@@ -18,6 +18,8 @@
         all: 'Všetky zmeny',
         items: [
           ['Načítanie na mobile', 'kostra stránky v jej rozložení funguje aj s odmietnutými cookies.'],
+          ['Harmonogram na mobile', 'akademický rok ako časová os: udalosti s dátumami, dnešok a čo práve prebieha.'],
+          ['Kontaktné centrum a Úložisko', 'ikony stavov, legenda a prepínače stĺpcov v dizajne BetterUis.'],
         ],
       },
       cz: {
@@ -27,6 +29,8 @@
         all: 'Všechny změny',
         items: [
           ['Načítání na mobilu', 'kostra stránky v jejím rozložení funguje i s odmítnutými cookies.'],
+          ['Harmonogram na mobilu', 'akademický rok jako časová osa: události s daty, dnešek a co právě probíhá.'],
+          ['Kontaktní centrum a Úložiště', 'ikony stavů, legenda a přepínače sloupců v designu BetterUis.'],
         ],
       },
       en: {
@@ -36,6 +40,8 @@
         all: 'All changes',
         items: [
           ['Loading on a phone', "the skeleton in the page's own layout also works with cookies declined."],
+          ['Term schedule on a phone', 'the academic year as a timeline: events with dates, today and what is ongoing.'],
+          ['Contact centre and Storage', 'status icons, legend and column switches in the BetterUis look.'],
         ],
       },
     },

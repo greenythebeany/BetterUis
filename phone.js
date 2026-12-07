@@ -18,9 +18,9 @@
   const PHONE = window.matchMedia('(max-width: 760px)');
 
   const TEXT = {
-    sk: { home: 'Domov', timetable: 'Rozvrh', portal: 'Portál', records: 'Záznamník', docs: 'Dokumenty', back: 'Späť', search: 'Hľadať', menu: 'Menu', close: 'Zavrieť', help: 'Nápoveda', where: 'Kde som', language: 'Jazyk', study: 'Štúdium', settings: 'BetterUis', view: 'Zobraziť', signin: 'Prihlásenie' },
-    cz: { home: 'Domů', timetable: 'Rozvrh', portal: 'Portál', records: 'Záznamník', docs: 'Dokumenty', back: 'Zpět', search: 'Hledat', menu: 'Menu', close: 'Zavřít', help: 'Nápověda', where: 'Kde jsem', language: 'Jazyk', study: 'Studium', settings: 'BetterUis', view: 'Zobrazit', signin: 'Přihlášení' },
-    en: { home: 'Home', timetable: 'Timetable', portal: 'Portal', records: 'Records', docs: 'Documents', back: 'Back', search: 'Search', menu: 'Menu', close: 'Close', help: 'Help', where: 'You are here', language: 'Language', study: 'Study', settings: 'BetterUis', view: 'View', signin: 'Sign in' },
+    sk: { home: 'Domov', timetable: 'Rozvrh', portal: 'Portál', records: 'Záznamník', docs: 'Dokumenty', back: 'Späť', search: 'Hľadať', menu: 'Menu', close: 'Zavrieť', help: 'Nápoveda', where: 'Kde som', language: 'Jazyk', study: 'Štúdium', settings: 'BetterUis', view: 'Zobraziť', signin: 'Prihlásenie', now: 'Prebieha', today: 'Dnes', logical: 'Patrí logicky', other: 'Iné obdobie' },
+    cz: { home: 'Domů', timetable: 'Rozvrh', portal: 'Portál', records: 'Záznamník', docs: 'Dokumenty', back: 'Zpět', search: 'Hledat', menu: 'Menu', close: 'Zavřít', help: 'Nápověda', where: 'Kde jsem', language: 'Jazyk', study: 'Studium', settings: 'BetterUis', view: 'Zobrazit', signin: 'Přihlášení', now: 'Probíhá', today: 'Dnes', logical: 'Patří logicky', other: 'Jiné období' },
+    en: { home: 'Home', timetable: 'Timetable', portal: 'Portal', records: 'Records', docs: 'Documents', back: 'Back', search: 'Search', menu: 'Menu', close: 'Close', help: 'Help', where: 'You are here', language: 'Language', study: 'Study', settings: 'BetterUis', view: 'View', signin: 'Sign in', now: 'Ongoing', today: 'Today', logical: 'Logically here', other: 'Other term' },
   };
 
   const SVG = {
@@ -132,6 +132,80 @@
     body.append(holder);
     if (submit) body.append(submit);
     fold.append(summary, body);
+  }
+
+  // ---- term schedule (Harmonogram akademického roka) -------------------------
+  // table.strom draws an axis: term start/end and today on its left, events
+  // (dates + name) on its right, in four fixed-width columns that a phone
+  // cuts off. Read into a list: date markers on a rail, each event a card
+  // (name, from - to, "ongoing" when today falls inside). Italic events
+  // (above the black line) belong to the term logically, grey ones to
+  // another term - the site's own legend text says so. style.css shows the
+  // list on a phone and the table on a wider window.
+  const DAY = /(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})(?:\s+(\d{1,2}:\d{2}))?/g;
+
+  function scheduleDates(text) {
+    return Array.from(text.matchAll(DAY)).map((m) => ({
+      day: `${m[1]}. ${m[2]}. ${m[3]}`,
+      time: m[4] || '',
+      at: new Date(+m[3], +m[2] - 1, +m[1], ...(m[4] ? m[4].split(':').map(Number) : [0, 0])),
+    }));
+  }
+
+  function buildSchedule(t) {
+    if (!/^\/auth\/student\/harmonogram\.pl/.test(location.pathname)) return;
+    const table = document.querySelector('.mainpage table.strom');
+    if (!table || table.classList.contains('ba-sched-src')) return;
+    const list = el('div', 'ba-sched');
+    const now = new Date();
+    table.querySelectorAll(':scope > tbody > tr').forEach((tr) => {
+      const cells = tr.cells;
+      if (tr.querySelector(':scope > td[bgcolor]')) {
+        list.append(el('div', 'ba-sched-sep'));
+        return;
+      }
+      if (cells.length < 4) return;
+      const mark = cells[0].querySelector('.flex-container');
+      if (mark) {
+        const today = Boolean(mark.querySelector('font[color]'));
+        const row = el('div', 'ba-sched-mark' + (today ? ' is-today' : ''));
+        const chip = el('span', 'ba-sched-chip');
+        if (today) chip.append(el('b', '', t.today + ' · '));
+        chip.append(clean(mark));
+        row.append(chip);
+        list.append(row);
+      }
+      const when = cells[2].querySelector('.flex-container');
+      const name = clean(cells[3]);
+      if (!when || !name) return;
+      const dates = scheduleDates(clean(when));
+      if (!dates.length) return;
+      const style = (cells[2].getAttribute('style') || '').toLowerCase();
+      const logical = /italic/.test(style);
+      const other = /color:\s*#727272/.test(style);
+      const end = dates[dates.length - 1];
+      const endAt = end.time ? end.at : new Date(end.at.getTime() + 864e5 - 1);
+      const live = dates.length > 1 && dates[0].at <= now && now <= endAt;
+      const past = endAt < now;
+      const card = el('div', 'ba-sched-ev' + (logical ? ' is-logical' : '') + (other ? ' is-other' : '') + (live ? ' is-live' : '') + (past ? ' is-past' : ''));
+      const top = el('div', 'ba-sched-top');
+      top.append(el('span', 'ba-sched-name', name));
+      if (live) top.append(el('span', 'ba-sched-tag is-live', t.now));
+      else if (other) top.append(el('span', 'ba-sched-tag', t.other));
+      else if (logical) top.append(el('span', 'ba-sched-tag', t.logical));
+      const range = el('div', 'ba-sched-date');
+      dates.forEach((d, i) => {
+        if (i) range.append(el('span', 'ba-sched-dash', '–'));
+        const part = el('span', 'ba-sched-day', d.day);
+        range.append(part);
+        if (d.time) range.append(el('span', 'ba-sched-time', d.time));
+      });
+      card.append(top, range);
+      list.append(card);
+    });
+    if (!list.querySelector('.ba-sched-ev')) return;
+    table.classList.add('ba-sched-src');
+    table.before(list);
   }
 
   // ---- compact cards ---------------------------------------------------------
@@ -727,6 +801,7 @@
     foldHelp(t);
     foldStudyPicker(t);
     compactCards(t);
+    buildSchedule(t);
     docRefresh();
     syncFolds();
     document.addEventListener('toggle', (e) => {

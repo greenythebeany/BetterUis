@@ -4951,9 +4951,10 @@ html.light-mode table.betterais-rowtable > tbody > tr.sudy:not(.betterais-card-h
   transition: transform .28s cubic-bezier(.2, .7, .15, 1);
 }
 
-/* phone: a slim line under the status bar instead of the full cover, so
-   the page slide stays visible and the page stays readable meanwhile */
+/* phone: no loader at all - the swipe and the skeleton show the page is
+   on its way (the slim line at the top was dropped) */
 #betterais-loader.is-slim {
+  display: none !important;
   inset: 0 0 auto;
   height: 3px;
   background: none;

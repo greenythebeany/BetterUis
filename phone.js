@@ -863,8 +863,9 @@
     try { localStorage.setItem(SNAP_KEY + location.pathname, JSON.stringify({ w: window.innerWidth, i: items })); } catch (_) { /* full: drawn layouts */ }
   }
 
-  // at document_start a phone still lays out ~980px wide (viewport meta not
-  // parsed yet): the screen says how wide the page will be
+  // at document_start the width can't be trusted yet (a phone still lays
+  // out ~980px, an emulator reports the desktop screen): the page that sent
+  // us here already checked it, so the snapshot is used as is
   function viewWidth() {
     return window.screen && screen.width ? Math.min(window.innerWidth, screen.width) : window.innerWidth;
   }
@@ -872,7 +873,7 @@
   function snapItems(skel, path) {
     let snap = null;
     try { snap = JSON.parse(localStorage.getItem(SNAP_KEY + path)); } catch (_) { snap = null; }
-    if (!snap || !Array.isArray(snap.i) || !snap.i.length || Math.abs(snap.w - viewWidth()) > 24) return false;
+    if (!snap || !Array.isArray(snap.i) || !snap.i.length || (document.readyState !== 'loading' && Math.abs(snap.w - viewWidth()) > 24)) return false;
     const kinds = { c: 'ba-skel-box', b: 'ba-skel-bar ba-skel-blk', t: 'ba-skel-bar ba-skel-txt', l: 'ba-skel-hr', a: 'ba-skel-hr' };
     skel.classList.add('ba-skel-snap');
     snap.i.forEach(([k, x, y, w, h, radius, color]) => {

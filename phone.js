@@ -765,7 +765,26 @@
   // replace this page.
   const SLIDE_KEY = 'ba-phone-slide';
   const PHONE_KEY = 'ba-phone-last';
-  const rememberPhone = () => { try { localStorage.setItem(PHONE_KEY, PHONE.matches ? '1' : '0'); } catch (_) { /* ignore */ } };
+  // UIS's cookie bar wipes localStorage on every page once cookies are
+  // declined (the Android app always declines): keep a copy in
+  // sessionStorage, which it leaves alone, and read whichever survived
+  function keep(key, value) {
+    [window.localStorage, window.sessionStorage].forEach((store) => {
+      try { store.setItem(key, value); } catch (_) { /* full or disabled */ }
+    });
+  }
+
+  function kept(key) {
+    for (const store of [window.localStorage, window.sessionStorage]) {
+      try {
+        const value = store.getItem(key);
+        if (value !== null) return value;
+      } catch (_) { /* disabled */ }
+    }
+    return null;
+  }
+
+  const rememberPhone = () => keep(PHONE_KEY, PHONE.matches ? '1' : '0');
   PHONE.addEventListener('change', rememberPhone);
   const DOWNLOAD = /[?;&](format|typ|vystup)=(pdf|xls|xlsx|csv|ics|doc|docx|zip|rtf)\b|download|stahnout|export|\.(pdf|zip|docx?|xlsx?|csv|ics|rar|7z)(\?|$)/i;
   let leaveTimer = null;
@@ -871,7 +890,7 @@
       },
     });
     while (walker.nextNode());
-    try { localStorage.setItem(SNAP_KEY + location.pathname, JSON.stringify({ w: window.innerWidth, i: items })); } catch (_) { /* full: drawn layouts */ }
+    keep(SNAP_KEY + location.pathname, JSON.stringify({ w: window.innerWidth, i: items }));
   }
 
   // at document_start the width can't be trusted yet (a phone still lays
@@ -883,7 +902,7 @@
 
   function snapItems(skel, path) {
     let snap = null;
-    try { snap = JSON.parse(localStorage.getItem(SNAP_KEY + path)); } catch (_) { snap = null; }
+    try { snap = JSON.parse(kept(SNAP_KEY + path)); } catch (_) { snap = null; }
     if (!snap || !Array.isArray(snap.i) || !snap.i.length || (document.readyState !== 'loading' && Math.abs(snap.w - viewWidth()) > 24)) return false;
     const kinds = { c: 'ba-skel-box', b: 'ba-skel-bar ba-skel-blk', t: 'ba-skel-bar ba-skel-txt', l: 'ba-skel-hr', a: 'ba-skel-hr' };
     skel.classList.add('ba-skel-snap');
@@ -975,7 +994,7 @@
       tabDir = null;
       // a page whose layout was never kept (shown prerendered, or left
       // before it settled) keeps it now, before it slides away
-      try { if (!localStorage.getItem(SNAP_KEY + location.pathname)) snapSkeleton(); } catch (_) { /* ignore */ }
+      if (!kept(SNAP_KEY + location.pathname)) snapSkeleton();
       skeleton(new URL(event.destination.url).pathname);
       document.documentElement.classList.add(back ? 'ba-leaving-back' : 'ba-leaving');
       try { sessionStorage.setItem(SLIDE_KEY, back ? 'back' : 'forward'); } catch (_) { /* ignore */ }
@@ -1021,7 +1040,7 @@
     // last page having been a phone page, says whether to hold the content
     // back (without a slide).
     let phone = false;
-    try { phone = localStorage.getItem(PHONE_KEY) === '1'; } catch (_) { /* ignore */ }
+    phone = kept(PHONE_KEY) === '1';
     if (!dir && !phone && !(window.screen && screen.width <= 760)) return;
     if (document.documentElement.getAttribute('data-motion') === 'off') dir = null;
     // the content stays hidden until the cards, folds and bars are built

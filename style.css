@@ -11802,6 +11802,16 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
     animation-name: ba-leave-right;
   }
 
+  /* top bar: the old title (or logo) and back arrow fade out with the
+     swipe, the new page's fade in as its bar is built */
+  html:is(.ba-leaving, .ba-leaving-back) #ba-pbar :is(.ba-pbar-title, .ba-pbar-brand, .ba-pbar-back) {
+    animation: ba-pbar-out .2s ease forwards;
+  }
+
+  html:is(.ba-arriving, .ba-arriving-back, .ba-arrive-plain) #ba-pbar :is(.ba-pbar-title, .ba-pbar-brand, .ba-pbar-back) {
+    animation: ba-pbar-in .32s ease both;
+  }
+
   /* the opened page's skeleton swipes in alongside the old content */
   html.ba-leaving:not(.ba-arrive-wait) #ba-skel {
     animation: ba-skel-from-right .3s cubic-bezier(.4, 0, .2, 1) both;
@@ -12044,6 +12054,14 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
 @keyframes ba-skel-shine {
   from { background-position: 100% 0; }
   to { background-position: 0 0; }
+}
+
+@keyframes ba-pbar-out {
+  to { opacity: 0; }
+}
+
+@keyframes ba-pbar-in {
+  from { opacity: 0; }
 }
 
 @keyframes ba-skel-from-right {

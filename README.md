@@ -12,9 +12,8 @@ site's functionality.
 > **[Chrome Web Store](https://chromewebstore.google.com/detail/lglhfnbkijbilfglhmmfinbommhcgcdc)**: one click
 > in Chrome, Brave, Edge, Opera or Vivaldi, and it keeps itself up to date.
 >
-> **Firefox is next.** The Firefox Add-ons listing is in Mozilla's review right now and will appear
-> [here](https://addons.mozilla.org/firefox/addon/betteruis/) as soon as it's approved. Until then, Firefox
-> users can [install it from this repository](#manual-install-from-this-repository).
+> **Firefox too.** BetterUis is now on **[Firefox Add-ons](https://addons.mozilla.org/firefox/addon/betteruis/)** - on the computer and in
+> Firefox for Android ([Android page](https://addons.mozilla.org/android/addon/betteruis/)), with automatic updates.
 >
 > Huge thanks to everyone who tested the early builds, reported broken pages and put up with the
 > unpacked-extension dance. 💚
@@ -22,7 +21,7 @@ site's functionality.
 **Version 5.2.5** · Website: **[betteruis.greenybeany.dev](https://betteruis.greenybeany.dev)**
 
 **[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/lglhfnbkijbilfglhmmfinbommhcgcdc)** - Chrome, Brave, Edge, Opera and Vivaldi, with automatic updates.  
-**Firefox Add-ons - coming soon** (in review); meanwhile [install manually](#manual-install-from-this-repository).
+**[Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/betteruis/)** - Firefox on the computer and [Firefox for Android](https://addons.mozilla.org/android/addon/betteruis/), with automatic updates.
 
 ---
 
@@ -180,13 +179,12 @@ the login page.
 ## Installation
 
 For Chromium browsers, install BetterUis from the [Chrome Web Store](https://chromewebstore.google.com/detail/lglhfnbkijbilfglhmmfinbommhcgcdc) - one click, and
-it updates itself. Firefox gets its own Add-ons listing as soon as Mozilla's review finishes; until then you
-install it from this repository.
+it updates itself. Firefox (computer and Android) installs it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/betteruis/) the same way.
 
 | Browser | Works | How to install |
 |---|---|---|
 | Chrome, Brave, Edge, Opera, Vivaldi (desktop) | ✅ | [Chrome Web Store](https://chromewebstore.google.com/detail/lglhfnbkijbilfglhmmfinbommhcgcdc), updates automatically |
-| Firefox (desktop and Android) | ✅ | Firefox Add-ons coming soon (in review); [manual install](#manual-install-from-this-repository) for now |
+| Firefox (desktop and Android) | ✅ | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/betteruis/) ([Android](https://addons.mozilla.org/android/addon/betteruis/)), updates automatically |
 | Brave / Chrome on Android, Safari, iOS | ❌ | These browsers can't run extensions at all |
 | Android app | 🧪 | [Download the APK](https://github.com/greenythebeany/BetterUis-App/releases/download/v0.3.4/BetterUis-v0.3.4.apk) (pre-release 0.3.4) - UIS with the BetterUis design in its own app, see [below](#android-app) |
 
@@ -211,12 +209,9 @@ Source and all versions: [BetterUis-App](https://github.com/greenythebeany/Bette
 
 The browser keeps it up to date on its own.
 
-### Firefox (desktop and Android) - Firefox Add-ons (coming soon)
+### Firefox (desktop and Android) - Firefox Add-ons
 
-The listing is in Mozilla's review. Once it's public:
-
-
-1. Open [BetterUis on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/betteruis/) (on Android: in Firefox, menu → Add-ons → search "BetterUis").
+1. Open [BetterUis on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/betteruis/) (on Android: open [this page](https://addons.mozilla.org/android/addon/betteruis/) in Firefox, or menu → Add-ons → search "BetterUis").
 2. Click **Add to Firefox** and confirm.
 3. Open [is.stuba.sk](https://is.stuba.sk) - done. Firefox keeps it up to date.
 

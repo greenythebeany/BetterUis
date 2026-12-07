@@ -8,10 +8,11 @@ export const RELEASE_URL = `${REPO_URL}/releases/latest`;
 export const ISSUES_URL = `${REPO_URL}/issues`;
 export const INSTALL_GUIDE_URL = `${REPO_URL}#installation`;
 
-// Firefox Add-ons listing: flip FIREFOX_LIVE to true once Mozilla's review
-// has made it public, and the Firefox card links straight to it.
+// Firefox Add-ons listing (live). Firefox for Android opens the Android
+// page of the same listing, where "Add to Firefox" works on the phone.
 export const FIREFOX_URL = 'https://addons.mozilla.org/firefox/addon/betteruis/';
-export const FIREFOX_LIVE = false;
+export const FIREFOX_ANDROID_URL = 'https://addons.mozilla.org/android/addon/betteruis/';
+export const FIREFOX_LIVE = true;
 
 // Android app prototype (Flutter WebView with the BetterUis design). No
 // public release yet - the section links the repository until there is one.

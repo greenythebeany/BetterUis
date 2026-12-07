@@ -852,6 +852,29 @@ input[type="button"]:active {
   font-size: 14px !important;
 }
 
+/* autofilled sign-in fields: Firefox runs them through a sepia filter
+   (maroon and white came out olive) and Chrome paints its own yellow;
+   both get the theme's field colours with an accent tint instead */
+html:is(.dark-mode, .light-mode) input:autofill {
+  filter: none !important;
+  background-image: none !important;
+  background-color: color-mix(in srgb, var(--link) 8%, var(--surface-2)) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  caret-color: var(--ink);
+  box-shadow: 0 0 0 1000px color-mix(in srgb, var(--link) 8%, var(--surface-2)) inset !important;
+}
+
+html:is(.dark-mode, .light-mode) input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink) !important;
+  box-shadow: 0 0 0 1000px color-mix(in srgb, var(--link) 8%, var(--surface-2)) inset !important;
+  transition: background-color 9999s;
+}
+
+html:is(.dark-mode, .light-mode) input:autofill:focus {
+  box-shadow: 0 0 0 1000px color-mix(in srgb, var(--link) 8%, var(--surface-2)) inset,
+              0 0 0 3px color-mix(in srgb, var(--link) 20%, transparent) !important;
+}
+
 input[type="checkbox"] {
   -webkit-appearance: none;
   appearance: none;
@@ -5807,6 +5830,16 @@ html.light-mode .zasadka.vyveska .vyveska_hide_item a:hover .betterais-icon {
    chip stays on one line and truncates instead. */
 .zasadka.vyveska ul > li {
   display: block !important;
+}
+
+/* removing a post: the site animates it out inside a jQuery UI
+   .ui-effects-wrapper (so the "::" text node lost its font-size:0 and
+   showed) and ends with an inline display:none, which the rule above
+   overrode - the post never left */
+.zasadka.vyveska ul > .ui-effects-wrapper,
+.zasadka.vyveska ul > li[style*="display: none"],
+.zasadka.vyveska ul > li[style*="display:none"] {
+  display: none !important;
 }
 
 .zasadka.vyveska ul > li > a:first-of-type {
@@ -11789,6 +11822,184 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
     visibility: hidden;
     animation: none !important;
   }
+
+  /* skeleton (phone.js) in the gap between pages: under the top bar,
+     behind the tab bar; after the old content has slid out */
+  html:is(.ba-leaving, .ba-leaving-back, .ba-arrive-wait) #ba-skel {
+    position: fixed;
+    inset: 54px 0 0;
+    z-index: 850;
+    display: block;
+    padding: 22px 16px;
+    overflow: hidden;
+    background: var(--bg);
+    pointer-events: none;
+    animation: ba-skel-in .16s ease both;
+  }
+
+  html:is(.ba-leaving, .ba-leaving-back) #ba-skel {
+    animation-delay: .24s;
+  }
+
+  #ba-skel .ba-skel-card {
+    margin-bottom: 12px;
+    padding: 18px 18px 6px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+  }
+
+  #ba-skel .ba-skel-bar {
+    flex: none;
+    height: 12px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--line) 25%, color-mix(in srgb, var(--line) 35%, var(--surface)) 50%, var(--line) 75%) 0 0 / 300% 100%;
+    animation: ba-skel-shine 1.3s linear infinite;
+  }
+
+  #ba-skel .ba-skel-title {
+    width: 52%;
+    height: 24px;
+    margin: 2px 0 22px;
+    border-radius: 8px;
+  }
+
+  #ba-skel .ba-skel-head { height: 16px; }
+
+  /* generic page: heading + plain cards */
+  #ba-skel .ba-skel-plain .ba-skel-bar:nth-child(1) { width: 68%; height: 16px; }
+  #ba-skel .ba-skel-plain .ba-skel-bar:nth-child(2) { width: 42%; }
+  #ba-skel .ba-skel-plain .ba-skel-bar:nth-child(3) { width: 26%; }
+
+  #ba-skel .ba-skel-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #ba-skel .ba-skel-row > .ba-skel-card { flex: 1 1 0; margin-bottom: 0; }
+
+  #ba-skel > .ba-skel-row { margin-bottom: 18px; }
+
+  /* dropdown bars (Moje štúdium, Nové dokumenty ...) */
+  #ba-skel .ba-skel-select {
+    height: 56px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    border-radius: 14px;
+  }
+
+  #ba-skel .ba-skel-select .ba-skel-bar,
+  #ba-skel .ba-skel-seg .ba-skel-bar,
+  #ba-skel .ba-skel-pager .ba-skel-bar { margin: 0; }
+
+  /* timetable: Kalendár / PDF / Tlač, day labels, cards with a left stripe */
+  #ba-skel .ba-skel-seg {
+    height: 76px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+  }
+
+  #ba-skel .ba-skel-day { width: 28px; height: 16px; margin: 6px 0 14px; }
+
+  #ba-skel .ba-skel-accent { border-left: 4px solid var(--line-2); }
+
+  #ba-skel .ba-skel-chip { width: 64px; height: 18px; border-radius: 999px; }
+
+  /* documents: paginator + refresh, cards with two pills on the right */
+  #ba-skel .ba-skel-pager {
+    height: 48px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    border-radius: 14px;
+  }
+
+  #ba-skel .ba-skel-row > .ba-skel-card.ba-skel-sq-box { flex: 0 0 56px; height: 48px; padding: 0; border-radius: 14px; }
+
+  #ba-skel .ba-skel-doc {
+    display: flex;
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+
+  #ba-skel .ba-skel-col { flex: 1 1 auto; min-width: 0; }
+
+  #ba-skel .ba-skel-end { flex: 0 0 104px; display: flex; flex-direction: column; gap: 12px; }
+
+  #ba-skel .ba-skel-pill { width: 100%; height: 36px; margin: 0; border-radius: 999px; }
+
+  #ba-skel .ba-skel-row > .ba-skel-pill { width: 132px; }
+
+  /* Záznamník: title + icon buttons, schedule lines, numbered week pills */
+  #ba-skel .ba-skel-icons { display: flex; gap: 8px; margin-left: auto; }
+
+  #ba-skel .ba-skel-sq { width: 44px; height: 44px; margin: 0 0 12px; border-radius: 12px; }
+
+  #ba-skel .ba-skel-rule { height: 1px; margin: 2px 0 16px; background: var(--line); }
+
+  #ba-skel .ba-skel-nums {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin: 4px 0 12px;
+  }
+
+  #ba-skel .ba-skel-num { height: 30px; margin: 0; border-radius: 8px; }
+
+  /* home: notice cards with an icon tile and items inside */
+  #ba-skel .ba-skel-icon { width: 56px; height: 56px; margin: 0 0 18px; border-radius: 14px; }
+
+  #ba-skel .ba-skel-item {
+    margin-bottom: 12px;
+    padding: 14px 14px 2px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-2);
+  }
+
+  #ba-skel .ba-skel-line { margin-bottom: 14px; }
+
+  #ba-skel .ba-skel-btn { height: 48px; justify-content: center; }
+
+  #ba-skel .ba-skel-bullet { height: 36px; }
+
+  #ba-skel .ba-skel-bullet .ba-skel-bar { margin: 0; }
+
+  #ba-skel .ba-skel-bullet:last-child { margin-bottom: 12px; }
+
+  #ba-skel .ba-skel-dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background: var(--line-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #ba-skel .ba-skel-bar { animation: none; }
+  }
+}
+
+#ba-skel {
+  display: none;
+}
+
+@keyframes ba-skel-in {
+  from { opacity: 0; }
+}
+
+@keyframes ba-skel-shine {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
 }
 
 @keyframes ba-leave-left {
@@ -12241,6 +12452,38 @@ html:is(.dark-mode, .light-mode) a.ba-refresh .uf-icon {
   :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr > td.ba-c-file :is(.uf-icon, img, svg) {
     width: 30px !important;
     height: 30px !important;
+  }
+
+  /* Android browsers get a "Stiahnuť" button (stahni_android) instead of
+     the file link: same capsule as Zobraziť, word + download arrow */
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.ba-c-action.ba-c-file.ba-c-android {
+    flex-direction: row !important;
+    gap: 8px !important;
+    padding: 0 16px !important;
+    cursor: pointer;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.ba-c-android > input[type="button"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--ink) !important;
+    font: 600 13px/1 var(--font-sans) !important;
+    cursor: pointer;
+  }
+
+  :root:is(.dark-mode, .light-mode) #base table.ba-compact-nopick > tbody > tr > td.ba-c-android .ba-c-dl svg {
+    width: 14px !important;
+    height: 14px !important;
   }
 }
 

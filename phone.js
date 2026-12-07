@@ -160,6 +160,7 @@
           if (td.classList.contains('betterais-cell-title') || td.classList.contains('betterais-cell-blank')) return;
           const iconLink = td.querySelector('a :is(img, svg, .uf-icon)') && clean(td).length <= 6;
           if (td.querySelector('input[type="checkbox"], input[type="radio"]') || (page.first && i === 0)) td.classList.add('ba-c-pick');
+          else if (td.querySelector('input[type="button"][onclick*="stahni_android"]')) td.classList.add('ba-c-action', 'ba-c-file', 'ba-c-android');
           else if (iconLink) {
             td.classList.add('ba-c-action');
             // the file's own icon is the download: shown bare and large;
@@ -182,6 +183,12 @@
   const DOWNLOAD_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5l5 -5M5 20h14"/></svg>';
 
   function docCell(td) {
+    if (td.classList.contains('ba-c-android')) {
+      const btn = td.querySelector('input[type="button"]');
+      if (!td.querySelector('.ba-c-dl')) btn.after(markup(el('span', 'ba-c-dl'), DOWNLOAD_SVG));
+      td.addEventListener('click', (e) => { if (e.target !== btn) btn.click(); });
+      return;
+    }
     if (td.classList.contains('ba-c-file')) {
       const link = td.querySelector('a');
       if (link && !link.querySelector('.ba-c-dl')) link.append(markup(el('span', 'ba-c-dl'), DOWNLOAD_SVG));
@@ -689,8 +696,31 @@
     document.documentElement.classList.add('ba-phone-login');
   }
 
+  // Firefox for Android's password autofill fills the "Prihlásiť sa" button
+  // (an <input type=submit>) with the password, so the label turns into
+  // dots. The button is marked as not a field to fill, and its label is put
+  // back whenever the form is filled, focused or sent, and twice a second
+  // while the sign-in page is open (autofill can run without an event).
+  function guardLoginButton() {
+    const btn = document.getElementById('login-btn');
+    if (!btn || btn.hasAttribute('data-ba-label')) return;
+    const label = btn.value;
+    btn.setAttribute('data-ba-label', label);
+    btn.setAttribute('autocomplete', 'off');
+    const fix = () => { if (btn.value !== label) btn.value = label; };
+    const later = () => { fix(); setTimeout(fix, 150); };
+    const form = btn.form || document;
+    ['input', 'change', 'focusin', 'focusout', 'submit'].forEach((type) => form.addEventListener(type, later, true));
+    btn.addEventListener('pointerdown', fix);
+    const timer = setInterval(() => {
+      if (!btn.isConnected) clearInterval(timer);
+      else fix();
+    }, 500);
+  }
+
   function start() {
     rememberPhone();
+    guardLoginButton();
     const t = TEXT[pageLang()];
     buildLogin(t);
     dropTableNote();
@@ -753,6 +783,62 @@
     setTimeout(() => { tabDir = null; }, 1000);
   }, true);
 
+  // Skeleton (style.css): a heading and a few cards in outline with a
+  // shimmer, shown under the bars while the content is gone - after the
+  // old page slid out and until the next one is built - instead of an
+  // empty screen. On <html>, so it can go in at document_start.
+  // The outline follows the page being opened (timetable, Portál,
+  // Záznamník, documents, home), so the real content lands where its
+  // placeholder was.
+  function skeleton(path = location.pathname) {
+    if (document.getElementById('ba-skel')) return;
+    const skel = el('div', '');
+    skel.id = 'ba-skel';
+    skel.setAttribute('aria-hidden', 'true');
+    const box = (cls, ...kids) => { const b = el('div', cls); b.append(...kids); return b; };
+    const bar = (width, cls) => {
+      const b = el('div', `ba-skel-bar${cls ? ` ${cls}` : ''}`);
+      if (width) b.style.width = width;
+      return b;
+    };
+    const card = (cls, ...kids) => box(`ba-skel-card${cls ? ` ${cls}` : ''}`, ...kids);
+    const row = (...kids) => box('ba-skel-row', ...kids);
+    const times = (n, make) => Array.from({ length: n }, (_, i) => make(i));
+    const select = () => card('ba-skel-select', bar('52%'));
+    if (/^\/auth\/katalog\/rozvrhy_view\.pl/.test(path)) {
+      skel.append(row(...times(3, () => card('ba-skel-seg', bar('48%')))));
+      times(2, (d) => skel.append(bar('', 'ba-skel-day'), ...times(2 - d % 2 + 1, () =>
+        card('ba-skel-accent', row(bar('34%'), bar('', 'ba-skel-chip')), bar('72%', 'ba-skel-head'), bar('54%')))));
+    } else if (/^\/auth\/dok_server\//.test(path)) {
+      skel.append(select(), row(card('ba-skel-pager', bar('64%')), card('ba-skel-sq-box')));
+      times(4, () => skel.append(card('ba-skel-doc',
+        box('ba-skel-col', bar('76%', 'ba-skel-head'), bar('58%'), bar('34%')),
+        box('ba-skel-end', bar('', 'ba-skel-pill'), bar('', 'ba-skel-pill')))));
+    } else if (/^\/auth\/student\/list\.pl/.test(path)) {
+      skel.append(select(), select());
+      times(2, () => skel.append(card('',
+        row(bar('50%', 'ba-skel-head'), box('ba-skel-icons', ...times(3, () => bar('', 'ba-skel-sq')))),
+        box('ba-skel-rule'), bar('82%', 'ba-skel-line'), bar('74%', 'ba-skel-line'),
+        box('ba-skel-nums', ...times(14, () => bar('', 'ba-skel-num'))))));
+    } else if (/^\/auth\/(student|studijni|elis\/student|ca)\//.test(path)) {
+      skel.append(bar('62%'), bar('46%', 'ba-skel-line'), select(),
+        card('', bar('48%', 'ba-skel-head'), bar('40%', 'ba-skel-head'), bar('36%', 'ba-skel-line'),
+          row(bar('', 'ba-skel-pill'), bar('', 'ba-skel-pill')), bar('', 'ba-skel-day')),
+        card('', bar('44%', 'ba-skel-head'), bar('38%', 'ba-skel-line'), row(bar('', 'ba-skel-pill')), bar('', 'ba-skel-day')));
+    } else if (/^\/auth\/(index\.pl)?$/.test(path)) {
+      const head = (w) => [row(bar('', 'ba-skel-icon'), bar(w, 'ba-skel-head')), box('ba-skel-rule')];
+      skel.append(
+        card('', ...head('30%'), ...times(2, () => box('ba-skel-item', bar('80%'), bar('34%', 'ba-skel-chip')))),
+        card('ba-skel-select ba-skel-btn', bar('34%')));
+      ['58%', '42%'].forEach((w) => skel.append(card('ba-skel-list', ...head(w),
+        ...times(5, (i) => box('ba-skel-row ba-skel-bullet', box('ba-skel-dot'), bar(`${[44, 58, 66, 38, 50][i]}%`))))));
+    } else {
+      skel.append(bar('', 'ba-skel-title'));
+      times(4, () => skel.append(card('ba-skel-plain', bar(), bar(), bar())));
+    }
+    document.documentElement.append(skel);
+  }
+
   function stay() {
     clearTimeout(leaveTimer);
     document.documentElement.classList.remove('ba-leaving', 'ba-leaving-back');
@@ -768,6 +854,7 @@
       const back = tabDir ? tabDir === 'back' : event.navigationType === 'traverse' && navigation.currentEntry &&
         event.destination.index > -1 && event.destination.index < navigation.currentEntry.index;
       tabDir = null;
+      skeleton(new URL(event.destination.url).pathname);
       document.documentElement.classList.add(back ? 'ba-leaving-back' : 'ba-leaving');
       try { sessionStorage.setItem(SLIDE_KEY, back ? 'back' : 'forward'); } catch (_) { /* ignore */ }
       clearTimeout(leaveTimer);
@@ -819,6 +906,7 @@
     const root = document.documentElement;
     const cls = dir === 'back' ? 'ba-arriving-back' : dir ? 'ba-arriving' : 'ba-arrive-plain';
     root.classList.add(cls, 'ba-arrive-wait');
+    skeleton();
     let shown = false;
     const show = () => {
       if (shown) return;

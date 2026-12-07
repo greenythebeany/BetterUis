@@ -10503,6 +10503,29 @@ html:is(.dark-mode, .light-mode) .ba-plan-group table tr:last-child td {
     display: none !important;
   }
 
+  /* the desktop page lays body out as flex/grid with padding: in print the
+     copy shrank to a narrow column and the padding pushed a blank 2nd page */
+  html:has(body > .ba-print),
+  html:has(body > .ba-print) body {
+    display: block !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  html body > .ba-print {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+    break-after: avoid;
+  }
+
   html .ba-print {
     --bg: #fff;
     --surface: #fff;

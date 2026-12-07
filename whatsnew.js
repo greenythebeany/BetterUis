@@ -10,7 +10,7 @@
   // [lead, text] per item; only the newest version needs notes - an update
   // that skips versions shows the one it lands on
   const NOTES = {
-    '5.2.5': {
+    '5.2.6': {
       sk: {
         title: 'Čo je nové v BetterUis {version}',
         sub: 'Rozšírenie sa práve aktualizovalo. Tu je prehľad zmien.',
@@ -20,6 +20,7 @@
           ['Načítanie na mobile', 'medzi stránkami sa namiesto prázdnej obrazovky ukáže kostra stránky v jej rozložení (Domov, Rozvrh, Portál, Záznamník, Dokumenty).'],
           ['Výveska', 'odstránený oznam z výveske naozaj zmizne.'],
           ['Stiahnuť', 'v mobilnom prehliadači má tlačidlo Stiahnuť pri dokumentoch rovnaký vzhľad ako Zobraziť.'],
+          ['Tlač rozvrhu', 'na počítači sa rozvrh vytlačí na celú šírku listu a na jednu stranu.'],
           ['Prihlásenie', 'automatické vyplnenie hesla vo Firefoxe už neprepíše tlačidlo „Prihlásiť sa“ a vyplnené polia majú farby témy.'],
         ],
       },
@@ -32,6 +33,7 @@
           ['Načítání na mobilu', 'mezi stránkami se místo prázdné obrazovky ukáže kostra stránky v jejím rozložení (Domů, Rozvrh, Portál, Záznamník, Dokumenty).'],
           ['Nástěnka', 'odstraněný oznam z nástěnky opravdu zmizí.'],
           ['Stáhnout', 'v mobilním prohlížeči má tlačítko Stáhnout u dokumentů stejný vzhled jako Zobrazit.'],
+          ['Tisk rozvrhu', 'na počítači se rozvrh vytiskne na celou šířku listu a na jednu stranu.'],
           ['Přihlášení', 'automatické vyplnění hesla ve Firefoxu už nepřepíše tlačítko „Přihlásit se“ a vyplněná pole mají barvy motivu.'],
         ],
       },
@@ -44,6 +46,7 @@
           ['Loading on a phone', "between pages a skeleton in the page's own layout shows instead of an empty screen (Home, Timetable, Portal, Notes, Documents)."],
           ['Notice board', 'a removed notice now actually disappears.'],
           ['Download', "in a phone browser the documents' Download button matches View."],
+          ['Timetable print', 'on a computer the timetable prints across the whole sheet, on one page.'],
           ['Sign-in', "Firefox's password autofill no longer overwrites the sign-in button, and filled fields keep the theme's colours."],
         ],
       },

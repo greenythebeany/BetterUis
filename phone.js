@@ -830,10 +830,8 @@
         card('', bar('44%', 'ba-skel-head'), bar('38%', 'ba-skel-line'), row(bar('', 'ba-skel-pill')), bar('', 'ba-skel-day')));
     } else if (/^\/auth\/(index\.pl)?$/.test(path)) {
       const head = (w) => [row(bar('', 'ba-skel-icon'), bar(w, 'ba-skel-head')), box('ba-skel-rule')];
-      skel.append(
-        card('', ...head('30%'), ...times(2, () => box('ba-skel-item', bar('80%'), bar('34%', 'ba-skel-chip')))),
-        card('ba-skel-select ba-skel-btn', bar('34%')));
-      ['58%', '42%'].forEach((w) => skel.append(card('ba-skel-list', ...head(w),
+      skel.append(card('ba-skel-select ba-skel-btn', bar('34%')));
+      ['58%', '42%', '50%'].forEach((w) => skel.append(card('ba-skel-list', ...head(w),
         ...times(5, (i) => box('ba-skel-row ba-skel-bullet', box('ba-skel-dot'), bar(`${[44, 58, 66, 38, 50][i]}%`))))));
     } else {
       skel.append(bar('', 'ba-skel-title'));
@@ -914,6 +912,12 @@
     const show = () => {
       if (shown) return;
       shown = true;
+      // the skeleton fades out over the built page instead of blinking off
+      const skel = document.getElementById('ba-skel');
+      if (skel) {
+        skel.classList.add('ba-skel-out');
+        setTimeout(() => skel.classList.remove('ba-skel-out'), 260);
+      }
       root.classList.remove('ba-arrive-wait');
       setTimeout(() => root.classList.remove(cls), 700);
     };

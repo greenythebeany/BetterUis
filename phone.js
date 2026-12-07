@@ -817,17 +817,31 @@
         const rect = node.getBoundingClientRect();
         if (rect.top + window.scrollY > bottom) return NodeFilter.FILTER_REJECT;
         if (rect.width < 2 || rect.height < 2) return NodeFilter.FILTER_SKIP;
-        const solid = /^(IMG|svg|INPUT|BUTTON|SELECT|TEXTAREA|CANVAS|VIDEO)$/.test(node.tagName) || node.classList.contains('uf-icon');
+        const icon = /^(IMG|svg|CANVAS|VIDEO)$/.test(node.tagName) || node.classList.contains('uf-icon');
+        const control = /^(INPUT|BUTTON|SELECT|TEXTAREA)$/.test(node.tagName);
         const bg = seen(cs.backgroundColor) && cs.backgroundColor !== pageBg ? cs.backgroundColor : '';
         const bw = ['Top', 'Right', 'Bottom', 'Left'].map((s) => (seen(cs[`border${s}Color`]) ? parseFloat(cs[`border${s}Width`]) || 0 : 0));
         const radius = parseFloat(cs.borderTopLeftRadius) || 0;
-        if (solid || (bg && rect.width <= 140 && rect.height <= 80)) {
-          add(rect.width > 140 ? 'c' : 'b', rect, [r(radius), rect.width > 140 ? (bg || 'transparent') : '']);
+        const sides = bw.filter(Boolean).length;
+        // an outlined button or field (Kalendár / PDF / Tlač, Zobraziť,
+        // the search box) is drawn as itself with its label; a filled chip,
+        // badge or small button as one shimmer block
+        const framed = (sides >= 3 || cs.boxShadow !== 'none') && rect.width >= 60 && rect.height >= 30;
+        if (icon || ((control || (bg && rect.width <= 140 && rect.height <= 80)) && !framed)) {
+          add('b', rect, [r(radius), '']);
           return NodeFilter.FILTER_REJECT;
         }
-        const sides = bw.filter(Boolean).length;
         if (bg || sides >= 3 || cs.boxShadow !== 'none') add('c', rect, [r(radius), bg || 'transparent']);
-        else if (sides) {
+        if (control && node.tagName !== 'BUTTON') {
+          const label = (node.value || node.placeholder || '').trim();
+          if (label) {
+            const w = Math.min(rect.width * 0.6, label.length * 7.5);
+            const centred = /^(submit|button|reset)$/.test(node.type);
+            add('t', { left: centred ? rect.left + (rect.width - w) / 2 : rect.left + 14, top: rect.top + rect.height / 2 - 5, width: w, height: 10, bottom: rect.bottom });
+          }
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (sides && sides < 3 && !bg && cs.boxShadow === 'none') {
           if (bw[0]) add('l', { left: rect.left, top: rect.top, width: rect.width, height: 1, bottom: rect.top + 1 });
           if (bw[2]) add('l', { left: rect.left, top: rect.bottom - 1, width: rect.width, height: 1, bottom: rect.bottom });
           if (bw[3] > 2) add('a', { left: rect.left, top: rect.top, width: bw[3], height: rect.height, bottom: rect.bottom }, [0, cs.borderLeftColor]);

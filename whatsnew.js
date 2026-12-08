@@ -10,6 +10,47 @@
   // [lead, text] per item; only the newest version needs notes - an update
   // that skips versions shows the one it lands on
   const NOTES = {
+    '6.0.0': {
+      sk: {
+        title: 'Čo je nové v BetterUis {version}',
+        sub: 'Rozšírenie sa práve aktualizovalo. Tu je prehľad zmien.',
+        ok: 'Rozumiem',
+        all: 'Všetky zmeny',
+        items: [
+          ['Viac škôl', 'BetterUis funguje na UIS všetkých deviatich škôl, každá so svojím logom a farbou.'],
+          ['Farba školy', 'prvá farba v nastaveniach je farba tvojej školy; vlastnú si vyberieš ako doteraz.'],
+          ['Stavy nielen farbou', 'zamietnuté, schválené či vypnuté upozornenia majú aj vlastnú ikonu.'],
+          ['iPhone a iPad', 'systémové písmo, jemnejšie tiene a lišta v štýle iOS; iPad dostane mobilné rozloženie.'],
+          ['Pôvodné ikony', 'ikony UIS sedia vo všetkých kartách, zoznamoch aj tlačidlách.'],
+        ],
+      },
+      cz: {
+        title: 'Co je nového v BetterUis {version}',
+        sub: 'Rozšíření se právě aktualizovalo. Tady je přehled změn.',
+        ok: 'Rozumím',
+        all: 'Všechny změny',
+        items: [
+          ['Více škol', 'BetterUis funguje na UIS všech devíti škol, každá se svým logem a barvou.'],
+          ['Barva školy', 'první barva v nastavení je barva tvé školy; vlastní si vybereš jako dosud.'],
+          ['Stavy nejen barvou', 'zamítnuté, schválené či vypnuté upozornění mají i vlastní ikonu.'],
+          ['iPhone a iPad', 'systémové písmo, jemnější stíny a lišta ve stylu iOS; iPad dostane mobilní rozložení.'],
+          ['Původní ikony', 'ikony UIS sedí ve všech kartách, seznamech i tlačítkách.'],
+        ],
+      },
+      en: {
+        title: "What's new in BetterUis {version}",
+        sub: 'BetterUis was just updated. Here is what changed.',
+        ok: 'Got it',
+        all: 'All changes',
+        items: [
+          ['More schools', 'BetterUis works on the UIS of all nine schools, each with its own logo and colour.'],
+          ['School colour', "the first colour in the settings is your school's; pick your own as before."],
+          ['States not by colour alone', 'rejected, approved or muted notifications get their own icon too.'],
+          ['iPhone and iPad', 'system font, softer shadows and an iOS-style tab bar; iPad gets the phone layout.'],
+          ['Original icons', 'UIS icons fit in every card, list and button.'],
+        ],
+      },
+    },
     '5.3.0': {
       sk: {
         title: 'Čo je nové v BetterUis {version}',

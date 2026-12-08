@@ -122,14 +122,19 @@
     return `${event.start}-${(hash >>> 0).toString(16)}@betterais`;
   }
 
+  function schoolShort() {
+    const school = window.BetterAisHosts && window.BetterAisHosts.school(location.hostname);
+    return school ? school.short : 'UIS';
+  }
+
   function buildIcs(events) {
     const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//BetterUis//STU timetable//SK',
+      'PRODID:-//BetterUis//UIS timetable//SK',
       'CALSCALE:GREGORIAN',
-      `X-WR-CALNAME:${escapeText(t('icsCalendarName'))}`,
+      `X-WR-CALNAME:${escapeText(t('icsCalendarName').replace('UIS', schoolShort()))}`,
       `X-WR-TIMEZONE:${TZID}`,
       'BEGIN:VTIMEZONE',
       `TZID:${TZID}`,
@@ -264,7 +269,7 @@
     // desktop window.
     function widenForPrint() {
       const meta = document.querySelector('meta[name="viewport"]');
-      if (!meta || !matchMedia('(max-width: 760px)').matches) return;
+      if (!meta || !matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px)').matches) return;
       const previous = meta.content;
       meta.content = 'width=1100';
       const restore = () => {

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BetterUis",
-  "version": "5.3.0",
+  "version": "6.0.0",
   "description": "__MSG_extDescription__",
   "default_locale": "sk",
   "permissions": [
@@ -9,7 +9,15 @@
     "activeTab"
   ],
   "host_permissions": [
-    "*://is.stuba.sk/*"
+    "*://is.stuba.sk/*",
+    "*://is.mendelu.cz/*",
+    "*://is.czu.cz/*",
+    "*://insis.vse.cz/*",
+    "*://is.uniag.sk/*",
+    "*://is.tuzvo.sk/*",
+    "*://is.euba.sk/*",
+    "*://is.paneurouni.com/*",
+    "*://is.vskk.cz/*"
   ],
   "icons": {
     "16": "icons/icon16.png",
@@ -29,9 +37,19 @@
   "content_scripts": [
     {
       "matches": [
-        "*://is.stuba.sk/*"
+        "*://is.stuba.sk/*",
+        "*://is.mendelu.cz/*",
+        "*://is.czu.cz/*",
+        "*://insis.vse.cz/*",
+        "*://is.uniag.sk/*",
+        "*://is.tuzvo.sk/*",
+        "*://is.euba.sk/*",
+        "*://is.paneurouni.com/*",
+        "*://is.vskk.cz/*"
       ],
       "js": [
+        "hosts.js",
+        "logos.js",
         "layout.js",
         "dom.js",
         "content.js",
@@ -56,7 +74,23 @@
     {
       "matches": [
         "*://is.stuba.sk/auth/*",
-        "*://is.stuba.sk/system/login.pl*"
+        "*://is.mendelu.cz/auth/*",
+        "*://is.czu.cz/auth/*",
+        "*://insis.vse.cz/auth/*",
+        "*://is.uniag.sk/auth/*",
+        "*://is.tuzvo.sk/auth/*",
+        "*://is.euba.sk/auth/*",
+        "*://is.paneurouni.com/auth/*",
+        "*://is.vskk.cz/auth/*",
+        "*://is.stuba.sk/system/login.pl*",
+        "*://is.mendelu.cz/system/login.pl*",
+        "*://is.czu.cz/system/login.pl*",
+        "*://insis.vse.cz/system/login.pl*",
+        "*://is.uniag.sk/system/login.pl*",
+        "*://is.tuzvo.sk/system/login.pl*",
+        "*://is.euba.sk/system/login.pl*",
+        "*://is.paneurouni.com/system/login.pl*",
+        "*://is.vskk.cz/system/login.pl*"
       ],
       "css": [
         "login.css"
@@ -67,7 +101,32 @@
     {
       "matches": [
         "*://is.stuba.sk/auth/student/pruchod_studiem.pl*",
-        "*://is.stuba.sk/auth/studijni/studijni_povinnosti.pl*"
+        "*://is.mendelu.cz/auth/student/pruchod_studiem.pl*",
+        "*://is.czu.cz/auth/student/pruchod_studiem.pl*",
+        "*://insis.vse.cz/auth/student/pruchod_studiem.pl*",
+        "*://is.uniag.sk/auth/student/pruchod_studiem.pl*",
+        "*://is.tuzvo.sk/auth/student/pruchod_studiem.pl*",
+        "*://is.euba.sk/auth/student/pruchod_studiem.pl*",
+        "*://is.paneurouni.com/auth/student/pruchod_studiem.pl*",
+        "*://is.vskk.cz/auth/student/pruchod_studiem.pl*",
+        "*://is.stuba.sk/auth/studijni/studijni_povinnosti.pl*",
+        "*://is.mendelu.cz/auth/studijni/studijni_povinnosti.pl*",
+        "*://is.czu.cz/auth/studijni/studijni_povinnosti.pl*",
+        "*://insis.vse.cz/auth/studijni/studijni_povinnosti.pl*",
+        "*://is.uniag.sk/auth/studijni/studijni_povinnosti.pl*",
+        "*://is.tuzvo.sk/auth/studijni/studijni_povinnosti.pl*",
+        "*://is.euba.sk/auth/studijni/studijni_povinnosti.pl*",
+        "*://is.paneurouni.com/auth/studijni/studijni_povinnosti.pl*",
+        "*://is.vskk.cz/auth/studijni/studijni_povinnosti.pl*",
+        "*://is.stuba.sk/auth/student/registrace.pl*",
+        "*://is.mendelu.cz/auth/student/registrace.pl*",
+        "*://is.czu.cz/auth/student/registrace.pl*",
+        "*://insis.vse.cz/auth/student/registrace.pl*",
+        "*://is.uniag.sk/auth/student/registrace.pl*",
+        "*://is.tuzvo.sk/auth/student/registrace.pl*",
+        "*://is.euba.sk/auth/student/registrace.pl*",
+        "*://is.paneurouni.com/auth/student/registrace.pl*",
+        "*://is.vskk.cz/auth/student/registrace.pl*"
       ],
       "js": [
         "studies.js"
@@ -78,7 +137,23 @@
     {
       "matches": [
         "*://is.stuba.sk/auth/lide/*",
-        "*://is.stuba.sk/lide/*"
+        "*://is.mendelu.cz/auth/lide/*",
+        "*://is.czu.cz/auth/lide/*",
+        "*://insis.vse.cz/auth/lide/*",
+        "*://is.uniag.sk/auth/lide/*",
+        "*://is.tuzvo.sk/auth/lide/*",
+        "*://is.euba.sk/auth/lide/*",
+        "*://is.paneurouni.com/auth/lide/*",
+        "*://is.vskk.cz/auth/lide/*",
+        "*://is.stuba.sk/lide/*",
+        "*://is.mendelu.cz/lide/*",
+        "*://is.czu.cz/lide/*",
+        "*://insis.vse.cz/lide/*",
+        "*://is.uniag.sk/lide/*",
+        "*://is.tuzvo.sk/lide/*",
+        "*://is.euba.sk/lide/*",
+        "*://is.paneurouni.com/lide/*",
+        "*://is.vskk.cz/lide/*"
       ],
       "js": [
         "people.js"
@@ -88,7 +163,15 @@
     },
     {
       "matches": [
-        "*://is.stuba.sk/auth/*"
+        "*://is.stuba.sk/auth/*",
+        "*://is.mendelu.cz/auth/*",
+        "*://is.czu.cz/auth/*",
+        "*://insis.vse.cz/auth/*",
+        "*://is.uniag.sk/auth/*",
+        "*://is.tuzvo.sk/auth/*",
+        "*://is.euba.sk/auth/*",
+        "*://is.paneurouni.com/auth/*",
+        "*://is.vskk.cz/auth/*"
       ],
       "js": [
         "whatsnew.js"
@@ -98,7 +181,15 @@
     },
     {
       "matches": [
-        "*://is.stuba.sk/auth/dok_server/dokumenty_cteni.pl*"
+        "*://is.stuba.sk/auth/dok_server/dokumenty_cteni.pl*",
+        "*://is.mendelu.cz/auth/dok_server/dokumenty_cteni.pl*",
+        "*://is.czu.cz/auth/dok_server/dokumenty_cteni.pl*",
+        "*://insis.vse.cz/auth/dok_server/dokumenty_cteni.pl*",
+        "*://is.uniag.sk/auth/dok_server/dokumenty_cteni.pl*",
+        "*://is.tuzvo.sk/auth/dok_server/dokumenty_cteni.pl*",
+        "*://is.euba.sk/auth/dok_server/dokumenty_cteni.pl*",
+        "*://is.paneurouni.com/auth/dok_server/dokumenty_cteni.pl*",
+        "*://is.vskk.cz/auth/dok_server/dokumenty_cteni.pl*"
       ],
       "js": [
         "documents.js"
@@ -108,7 +199,15 @@
     },
     {
       "matches": [
-        "*://is.stuba.sk/auth/katalog/rozvrhy_view.pl*"
+        "*://is.stuba.sk/auth/katalog/rozvrhy_view.pl*",
+        "*://is.mendelu.cz/auth/katalog/rozvrhy_view.pl*",
+        "*://is.czu.cz/auth/katalog/rozvrhy_view.pl*",
+        "*://insis.vse.cz/auth/katalog/rozvrhy_view.pl*",
+        "*://is.uniag.sk/auth/katalog/rozvrhy_view.pl*",
+        "*://is.tuzvo.sk/auth/katalog/rozvrhy_view.pl*",
+        "*://is.euba.sk/auth/katalog/rozvrhy_view.pl*",
+        "*://is.paneurouni.com/auth/katalog/rozvrhy_view.pl*",
+        "*://is.vskk.cz/auth/katalog/rozvrhy_view.pl*"
       ],
       "js": [
         "i18n.js",
@@ -140,7 +239,15 @@
         "icons/icon32.png"
       ],
       "matches": [
-        "*://is.stuba.sk/*"
+        "*://is.stuba.sk/*",
+        "*://is.mendelu.cz/*",
+        "*://is.czu.cz/*",
+        "*://insis.vse.cz/*",
+        "*://is.uniag.sk/*",
+        "*://is.tuzvo.sk/*",
+        "*://is.euba.sk/*",
+        "*://is.paneurouni.com/*",
+        "*://is.vskk.cz/*"
       ]
     }
   ],

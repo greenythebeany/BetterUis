@@ -595,7 +595,7 @@
         sort.append(submit);
         // phone hides the "Zoradiť" button: picking an order applies it
         select.addEventListener('change', () => {
-          if (window.matchMedia('(max-width: 760px)').matches) submit.click();
+          if (window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px)').matches) submit.click();
         });
       }
       bar.append(sort);
@@ -705,7 +705,7 @@
   // (a short folder) and on a phone, where the sidebar stacks above.
   function fitMailList(list, card) {
     if (!card || !list.tBodies[0]) return;
-    const desktop = window.matchMedia('(min-width: 761px)');
+    const desktop = window.matchMedia('(min-width: 761px) and (hover: hover), (min-width: 761px) and (pointer: fine), (min-width: 1181px)');
     const fit = () => {
       list.style.removeProperty('height');
       if (!desktop.matches) return;

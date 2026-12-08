@@ -208,11 +208,26 @@ h3 {
   padding: 96px 0 32px;
 }
 
+/* the screenshot is centred on the headline, lead and buttons; the small
+   print under them (hero-foot) runs below */
 .hero-inner {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-areas: "text shot" "foot .";
   align-items: center;
-  gap: 64px;
+  column-gap: 64px;
+}
+
+.hero-text {
+  grid-area: text;
+}
+
+.hero-shot {
+  grid-area: shot;
+}
+
+.hero-foot {
+  grid-area: foot;
 }
 
 /* signature: the two squares from the UIS mark */
@@ -839,7 +854,12 @@ details p {
 @media (max-width: 900px) {
   .hero-inner {
     grid-template-columns: 1fr;
-    gap: 36px;
+    grid-template-areas: "text" "foot" "shot";
+    gap: 0;
+  }
+
+  .hero-shot {
+    margin-top: 36px;
   }
 
   .features,
@@ -948,4 +968,17 @@ html.still *::after {
 
 .theme-ripple::view-transition-new(root) {
   z-index: 1;
+}
+
+/* App.jsx Steady: both languages stacked, the hidden one only holds the height */
+.steady {
+  display: grid;
+}
+
+.steady > span {
+  grid-area: 1 / 1;
+}
+
+.steady-ghost {
+  visibility: hidden;
 }

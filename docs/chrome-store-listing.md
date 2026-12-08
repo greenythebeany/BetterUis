@@ -15,17 +15,17 @@ Texty na skopírovanie do Chrome Web Store Developer Dashboard. Slovenčina ako 
 ### Krátky popis (max. 132 znakov)
 
 SK:
-> Moderný vzhľad pre UIS (STU, MENDELU, ČZU, VŠE, EUBA a ďalšie školy): tmavý režim, vlastná farba, prehľadný rozvrh aj mobil.
+> Moderný vzhľad pre UIS na STU a ďalších školách: tmavý režim, farba vašej školy, prehľadný rozvrh aj mobil.
 
 EN:
-> A modern look for UIS (STU, MENDELU, CZU, VSE, EUBA and more): dark mode, your own colour, a clear timetable, phone layout.
+> A modern look for UIS at STU and other universities: dark mode, your school's colour, a clear timetable, phone layout.
 
 ### Podrobný popis (SK)
 
-Bez vymenúvania názvov tém – zoznam názvov obchod hodnotí ako nadbytočné kľúčové slová (zamietnutie „Yellow Argon“, 26. 11. 2026).
+Bez vymenúvania názvov tém ani škôl (6.0.0 zamietnutá 8. 12. 2026 za zoznam škôl, tiež „Yellow Argon“) – zoznam názvov obchod hodnotí ako nadbytočné kľúčové slová (zamietnutie „Yellow Argon“, 26. 11. 2026).
 
 ```
-BetterUis dáva univerzitnému informačnému systému UIS čistý, súčasný vzhľad – na STU (is.stuba.sk) aj na ďalších školách, ktoré UIS používajú: MENDELU, ČZU, VŠE, SPU, TUZVO, EUBA, Paneurópska vysoká škola a VŠKK. Mení len to, ako stránky vyzerajú: všetko funguje presne tak ako doteraz, len sa v tom ľahšie vyznáte.
+BetterUis dáva univerzitnému informačnému systému UIS čistý, súčasný vzhľad – na STU (is.stuba.sk) aj na ďalších univerzitách, ktoré UIS používajú. Zoznam podporovaných škôl je na webe. Mení len to, ako stránky vyzerajú: všetko funguje presne tak ako doteraz, len sa v tom ľahšie vyznáte.
 
 ČO DOSTANETE
 • Tmavý a svetlý režim – aj automaticky podľa času
@@ -53,7 +53,7 @@ Zdrojový kód a hlásenie chýb: https://github.com/greenythebeany/BetterUis
 ### Podrobný popis (EN)
 
 ```
-BetterUis gives the UIS university information system a clean, current look – at STU (is.stuba.sk) and at the other schools that run UIS: MENDELU, CZU, VSE, SPU, TUZVO, EUBA, Pan-European University and VSKK. It only changes how the pages look: everything works exactly as before, it's just easier to find your way around.
+BetterUis gives the UIS university information system a clean, current look – at STU (is.stuba.sk) and at the other universities that run UIS. The list of supported schools is on the website. It only changes how the pages look: everything works exactly as before, it's just easier to find your way around.
 
 WHAT YOU GET
 • Dark and light mode – or automatic by time of day
@@ -81,7 +81,7 @@ Source code and bug reports: https://github.com/greenythebeany/BetterUis
 ### Podrobný popis (CS)
 
 ```
-BetterUis dává univerzitnímu informačnímu systému UIS čistý, současný vzhled – na STU (is.stuba.sk) i na dalších školách, které UIS používají: MENDELU, ČZU, VŠE, SPU, TUZVO, EUBA, Panevropská vysoká škola a VŠKK. Mění jen to, jak stránky vypadají: všechno funguje přesně jako dosud, jen se v tom snáz vyznáte.
+BetterUis dává univerzitnímu informačnímu systému UIS čistý, současný vzhled – na STU (is.stuba.sk) i na dalších univerzitách, které UIS používají. Seznam podporovaných škol je na webu. Mění jen to, jak stránky vypadají: všechno funguje přesně jako dosud, jen se v tom snáz vyznáte.
 
 CO DOSTANETE
 • Tmavý a světlý režim – i automaticky podle času

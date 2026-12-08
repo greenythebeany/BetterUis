@@ -877,56 +877,6 @@ function Footer() {
   );
 }
 
-// Language switch: the visible text decodes into the new language, Matrix
-// style - every letter runs through random glyphs and settles left to right.
-// Only text on screen is animated; the rest is already final.
-const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%&*+<>/=';
-let scrambleRun = 0;
-
-function scrambleText() {
-  const run = ++scrambleRun;
-  const nodes = [];
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-    acceptNode(node) {
-      if (!node.data.trim()) return NodeFilter.FILTER_REJECT;
-      const parent = node.parentElement;
-      if (!parent || parent.closest('script, style, svg, [aria-hidden="true"]')) return NodeFilter.FILTER_REJECT;
-      const box = parent.getBoundingClientRect();
-      if (box.bottom < 0 || box.top > innerHeight || box.width === 0) return NodeFilter.FILTER_REJECT;
-      return NodeFilter.FILTER_ACCEPT;
-    },
-  });
-  while (walker.nextNode() && nodes.length < 400) {
-    const node = walker.currentNode;
-    nodes.push({ node, text: node.data, delay: Math.random() * 120 });
-  }
-  const duration = 520;
-  const start = performance.now();
-  const frame = (now) => {
-    if (run !== scrambleRun) return;
-    let busy = false;
-    for (const item of nodes) {
-      const { node, text } = item;
-      if (!node.isConnected) continue;
-      const t = Math.max(0, Math.min(1, (now - start - item.delay) / duration));
-      if (t >= 1) {
-        if (node.data !== text) node.data = text;
-        continue;
-      }
-      busy = true;
-      const settled = Math.floor(text.length * t);
-      let out = text.slice(0, settled);
-      for (let i = settled; i < text.length; i++) {
-        const ch = text[i];
-        out += /\s/.test(ch) ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
-      }
-      node.data = out;
-    }
-    if (busy) requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
-}
-
 export default function App() {
   const [lang, setLangState] = useState(initialLang);
   const [theme, setThemeState] = useState(() => document.documentElement.dataset.theme || 'light');
@@ -979,10 +929,20 @@ export default function App() {
     };
   }, []);
 
+  // the page cross-fades into the other language (View Transitions);
+  // instant with Pohyb off or where unsupported
   const setLang = (next) => {
-    flushSync(() => setLangState(next));
-    writeStored('bu-lang', next);
-    if (!document.documentElement.classList.contains('still')) scrambleText();
+    const apply = () => {
+      flushSync(() => setLangState(next));
+      writeStored('bu-lang', next);
+    };
+    const root = document.documentElement;
+    if (!document.startViewTransition || root.classList.contains('still')) {
+      apply();
+      return;
+    }
+    root.classList.add('lang-fade');
+    document.startViewTransition(apply).finished.finally(() => root.classList.remove('lang-fade'));
   };
   // our own switch, like triptych.greenybeany.dev: animations run by default
   // (the system's reduce-motion setting is not consulted) and can be

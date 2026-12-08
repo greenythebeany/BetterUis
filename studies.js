@@ -1,4 +1,5 @@
-// Study overview pages (E-index and percentile pruchod_studiem.pl, Kontrola plánu
+// Study overview pages (E-index and percentile pruchod_studiem.pl, Registrácie
+// registrace.pl, Kontrola plánu
 // studijni_povinnosti.pl). Runs after the site's own table script (tm) and
 // mobile.js have tagged the tables. Everything is read from the page's
 // markup, never from its wording, so it works in every UIS language:

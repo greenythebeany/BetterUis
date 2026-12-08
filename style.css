@@ -5,15 +5,15 @@
    exists (see content.js) so there is no flash of the original unstyled site.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&display=swap');
-
 :root {
   /* the user's exact chosen accent, unmodified (set by content.js).
      STU's own heritage maroon is the default. --link (used everywhere else
      in this file) is derived from this per-theme, below. */
   --link-raw: #7a1030;
 
-  --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  /* the device's own UI font: San Francisco on Apple, Roboto on Android,
+     Segoe UI on Windows - nothing fetched from Google */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-sans); /* no monospace/terminal look anywhere */
 
   /* radius scale mirrors my.harvard.edu's portal tokens - generous rounding
@@ -107,7 +107,7 @@ html.dark-mode {
      that much white desaturated it into pastel/candy territory) - 18% is
      just enough lift to read against near-black while staying a clearly
      dark wine/maroon, not pink. */
-  --link: color-mix(in srgb, var(--link-raw) 82%, white);
+  --link: var(--link-dark, color-mix(in srgb, var(--link-raw) 82%, white));
 }
 
 html.light-mode {
@@ -699,7 +699,7 @@ html.light-mode #titulek .ba-subtitle-line + .ba-subtitle-line::before {
   color: var(--line-2);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html.dark-mode #titulek > div:has(> .ba-subtitle-line),
   html.light-mode #titulek > div:has(> .ba-subtitle-line) {
     flex-direction: column;
@@ -961,6 +961,7 @@ html:is(.dark-mode, .light-mode) #vyhledavani-aplikaci #podminka {
 html:is(.dark-mode, .light-mode) body:is(*, :has(#uisFixedBox > .obsah > #vyhledavani-aplikaci)) ul.ui-autocomplete {
   box-sizing: border-box;
   max-height: min(340px, 50vh);
+  max-height: min(340px, 50dvh);
   margin: 6px 0 0 !important;
   padding: 6px !important;
   overflow-y: auto;
@@ -2137,8 +2138,11 @@ html.light-mode .lbn .odsazena span[style*="color: blue"] {
 
    Matching on the absence of the custom property means this covers every
    such icon at once, instead of patching them one page at a time. */
-html.dark-mode .uf-icon svg:not([style*="--uc-fill-inner"]),
-html.light-mode .uf-icon svg:not([style*="--uc-fill-inner"]) {
+/* Single-layer sprites only: in a layered one (base glyph + white overlay,
+   e.g. the staff pages' status icons) a layer without the property is part
+   of the artwork, and recolouring it merged every layer into one blob. */
+html.dark-mode .uf-icon:not(:has(> svg ~ svg)) > svg:not([style*="--uc-fill-inner"]),
+html.light-mode .uf-icon:not(:has(> svg ~ svg)) > svg:not([style*="--uc-fill-inner"]) {
   --uc-fill-inner: currentColor !important;
   fill: currentColor !important;
 }
@@ -2216,13 +2220,25 @@ html.light-mode span.small,
 html.dark-mode div.small,
 html.light-mode div.small {
   width: auto !important;
-  max-width: 78ch !important;
+  max-width: none !important;
   text-align: left !important;
   font-size: 13.5px !important;
   /* --ink-2, not --mute - this is real explanatory body copy people are
      expected to actually read, not a caption/label */
   color: var(--ink-2) !important;
   line-height: 1.65;
+}
+
+/* a help paragraph sat flush on the table under it (on a phone the
+   folded help has its own spacing) */
+html:is(.dark-mode, .light-mode) div.small:not(:last-child) {
+  margin-bottom: 16px !important;
+}
+
+@media (min-width: 761px) and (hover: hover), (min-width: 761px) and (pointer: fine), (min-width: 1181px) {
+  html:is(.dark-mode, .light-mode) details.ba-help:not(:last-child) {
+    margin-bottom: 16px !important;
+  }
 }
 
 html.dark-mode hr.uisseparator,
@@ -2823,10 +2839,17 @@ html.light-mode a.app-ikona:hover {
    to inherit .app-ikona's own ink-2 instead, so the icon set reads as one
    unified accent-on-neutral system like everywhere else in the redesign.
    Same technique already used for the section-card close/gear icons. */
-html.dark-mode .app-ikona .uf-icon svg,
-html.light-mode .app-ikona .uf-icon svg {
+html.dark-mode:not([data-icons="original"]) .app-ikona .uf-icon svg:not([style*="--uc-fill-inner:#FFFFFF" i]),
+html.light-mode:not([data-icons="original"]) .app-ikona .uf-icon svg:not([style*="--uc-fill-inner:#FFFFFF" i]) {
   --uc-fill-inner: currentColor !important;
   color: var(--ink-2) !important;
+}
+
+/* the white overlay layer of a layered app icon (the symbol cut into the
+   base glyph) stays a cut-out in the card's colour - painted the same ink
+   as the base, it vanished and left a plain blob */
+html:is(.dark-mode, .light-mode):not([data-icons="original"]) .app-ikona .uf-icon svg[style*="--uc-fill-inner:#FFFFFF" i] {
+  --uc-fill-inner: var(--surface) !important;
 }
 
 html.dark-mode a.app-ikona:hover .uf-icon svg,
@@ -3198,7 +3221,7 @@ html.light-mode tr[bgcolor][height="1"] {
    hover lifts) dropped.
    ========================================================================== */
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root {
     --logo-h: 30px;
     --header-inset: 12px;
@@ -3663,7 +3686,7 @@ html.light-mode a:hover .uf-icon > .betterais-icon-file {
   display: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   /* ---- bar ---- */
   .ba-mbar-home {
     display: flex;
@@ -3981,7 +4004,7 @@ html.light-mode a:hover .uf-icon > .betterais-icon-file {
    padding (12-14px on every cell) is what made it tall and squashed - here
    empty cells get no padding at all, hour headers stay on one line, and the
    day column sticks to the left edge while the grid scrolls sideways. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root.dark-mode #base table:has(> tbody > tr > td[class^="rozvrh-"]):has(> thead),
   :root.light-mode #base table:has(> tbody > tr > td[class^="rozvrh-"]):has(> thead) {
     display: block !important;
@@ -4089,7 +4112,7 @@ html.light-mode a:hover .uf-icon > .betterais-icon-file {
    blur, the drawer slides in on a soft spring, and its rows follow one
    after another (--ba-i is each row's index, set by mobile.js). Closing
    runs quicker and all at once, so it never feels like waiting. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   .ba-mbar-burger > span {
     transition: transform .35s cubic-bezier(.5, 1.6, .4, 1), opacity .2s ease, width .25s ease;
     transform-origin: center;
@@ -4195,7 +4218,7 @@ html.light-mode a:hover .uf-icon > .betterais-icon-file {
    explains where it came from - but on a plain curve, without the bounce,
    the row-by-row cascade or the spinning close button. Needs id-level
    !important to beat the sitewide reduced-motion rule near the top. */
-@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 760px) and (prefers-reduced-motion: reduce), (hover: none) and (pointer: coarse) and (max-width: 1180px) and (prefers-reduced-motion: reduce) {
   html.dark-mode:not([data-motion="on"]) #betterais-drawer,
   html.light-mode:not([data-motion="on"]) #betterais-drawer {
     transition: transform .22s ease-in, visibility 0s linear .22s !important;
@@ -4225,7 +4248,7 @@ html.light-mode a:hover .uf-icon > .betterais-icon-file {
    letter and the button ran off screen. Each row becomes a wrapping flex
    line instead: a text-only first cell is the label on its own line, the
    control fills the width, and a button sits next to it or wraps below. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root.dark-mode #base table:not(.portal_menu):not(.betterais-cards):not(:has(> thead)):has(> tbody > tr > td :is(select, textarea, input:not([type="hidden"]))),
   :root.light-mode #base table:not(.portal_menu):not(.betterais-cards):not(:has(> thead)):has(> tbody > tr > td :is(select, textarea, input:not([type="hidden"]))),
   :root.dark-mode #base table:not(.portal_menu):not(.betterais-cards):not(:has(> thead)):has(> tbody > tr > td :is(select, textarea, input:not([type="hidden"]))) > tbody,
@@ -4306,7 +4329,7 @@ html.light-mode a:hover .uf-icon > .betterais-icon-file {
    On a phone they're replaced by plain indentation with one light guide
    line per level, 40px rows, and a chevron (open / closed) or a dot (leaf)
    in place of the +/- images. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root.dark-mode #base .tree :is(.border-top, .border-bottom, .clear),
   :root.light-mode #base .tree :is(.border-top, .border-bottom, .clear) {
     display: none !important;
@@ -4432,7 +4455,7 @@ html.light-mode a:hover .uf-icon > .betterais-icon-file {
    single character - which is exactly what squashed headers like "Predmet"
    into a vertical stack. break-word still wraps long URLs but doesn't
    shrink anything's minimum width. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root.dark-mode #base .mainpage,
   :root.light-mode #base .mainpage {
     overflow-wrap: break-word !important;
@@ -4449,7 +4472,7 @@ html.light-mode a:hover .uf-icon > .betterais-icon-file {
    table that scrolls sideways - compact cells, the subject column pinned on
    the left, the long "Kedy" (time + room) text wrapped to a narrow column
    so the week marks start right after it. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root.dark-mode #base table:has(tr.zahlavi-main),
   :root.light-mode #base table:has(tr.zahlavi-main) {
     display: block !important;
@@ -4606,7 +4629,7 @@ html.light-mode table.betterais-rowtable > tbody > tr:not(.betterais-card-head):
 
 /* phone: these are cards too - the in-body header rows go away (their
    text is on every card as labels), section headings stay as headings */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root.dark-mode #base table.betterais-rowtable,
   :root.light-mode #base table.betterais-rowtable {
     border: none !important;
@@ -4632,7 +4655,7 @@ html.light-mode table.betterais-rowtable > tbody > tr:not(.betterais-card-head):
 }
 
 /* phone: non-data rows inside card tables */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root.dark-mode #base table.betterais-cards > tbody > tr.betterais-row-empty.betterais-card-span:not(.betterais-row-title),
   :root.light-mode #base table.betterais-cards > tbody > tr.betterais-row-empty.betterais-card-span:not(.betterais-row-title) {
     display: none !important;
@@ -4681,7 +4704,7 @@ html.light-mode table.betterais-rowtable > tbody > tr.sudy:not(.betterais-card-h
 /* ...and with id-level specificity, because the site's own zebra rule for
    these rows still won on desktop (light row under light theme text).
    Desktop only - on a phone these rows are cards with their own surface. */
-@media (min-width: 761px) {
+@media (min-width: 761px) and (hover: hover), (min-width: 761px) and (pointer: fine), (min-width: 1181px) {
 :root.dark-mode #base table.betterais-rowtable > tbody > tr,
 :root.light-mode #base table.betterais-rowtable > tbody > tr {
   background: none !important;
@@ -4765,7 +4788,7 @@ html.light-mode table.betterais-rowtable > tbody > tr.sudy:not(.betterais-card-h
   display: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html:is(.dark-mode, .light-mode) .betterais-ics {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -5179,7 +5202,7 @@ html:is(.dark-mode, .light-mode) #header a.betterais-usermenu-name {
 /* desktop: name-day and date lines share one right-hand column, so both
    run exactly as wide as the wider of the two; the hairline and the icon
    row span the whole block */
-@media (min-width: 761px) {
+@media (min-width: 761px) and (hover: hover), (min-width: 761px) and (pointer: fine), (min-width: 1181px) {
   html:is(.dark-mode, .light-mode) #header.betterais-has-usermenu .right .info {
     display: grid !important;
     grid-template-columns: 1fr max-content;
@@ -5368,6 +5391,24 @@ html.light-mode #header .left::after {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11.23 10.85 207.24 20.53'%3E%3Cg%3E%3Cpath d='M13.06,22.65a1.53,1.53,0,1,0-1.53-1.53,1.53,1.53,0,0,0,1.53,1.53'/%3E%3Cpath d='M13.06,31.08a1.54,1.54,0,1,0-1.53-1.54,1.54,1.54,0,0,0,1.53,1.54'/%3E%3Cpath d='M21.48,22.65A1.53,1.53,0,1,0,20,21.12a1.53,1.53,0,0,0,1.53,1.53'/%3E%3Cpath d='M21.48,31.08A1.54,1.54,0,1,0,20,29.54a1.54,1.54,0,0,0,1.53,1.54'/%3E%3Cpath d='M29.9,22.65a1.53,1.53,0,1,0-1.52-1.53,1.53,1.53,0,0,0,1.52,1.53'/%3E%3Cpath d='M13.06,14.23a1.54,1.54,0,1,0-1.53-1.53,1.54,1.54,0,0,0,1.53,1.53'/%3E%3Cpath d='M21.48,14.23A1.54,1.54,0,1,0,20,12.7a1.54,1.54,0,0,0,1.53,1.53'/%3E%3Cpath d='M29.9,14.23a1.54,1.54,0,1,0-1.52-1.53,1.54,1.54,0,0,0,1.52,1.53'/%3E%3Cpath d='M29.9,31.08a1.54,1.54,0,1,0-1.52-1.54,1.54,1.54,0,0,0,1.52,1.54'/%3E%3Cpath d='M38.33,22.65a1.53,1.53,0,1,0-1.53-1.53,1.52,1.52,0,0,0,1.53,1.53'/%3E%3Cpath d='M38.33,31.08a1.54,1.54,0,1,0-1.53-1.54,1.53,1.53,0,0,0,1.53,1.54'/%3E%3Cpath d='M38.33,14.23a1.54,1.54,0,1,0-1.53-1.54,1.53,1.53,0,0,0,1.53,1.54'/%3E%3C/g%3E%3Cg transform='translate%2847.880 11.15%29 scale%282.3867%29 translate%28-47.06 -11.199%29'%3E%3Cpath d='M72.12,11.43c0-.1-.05-.14-.13-.14H70.46c-.09,0-.13,0-.13.14v5.46c0,.81-.44,1.21-1.34,1.21s-1.32-.4-1.32-1.21V11.43c0-.1,0-.14-.13-.14H66c-.1,0-.15,0-.15.14v5.51c0,1.6.9,2.61,3.12,2.61s3.13-1,3.13-2.61Zm-12.33,8a.13.13,0,0,0,.15-.15V12.83c0-.06,0-.09.08-.09h1.92c.09,0,.14-.05.14-.15V11.43a.12.12,0,0,0-.14-.14H56.16c-.1,0-.15,0-.15.14v1.16a.13.13,0,0,0,.15.15h1.89c.06,0,.1,0,.1.09v6.49q0,.15.12.15Zm-12.55-.4a5,5,0,0,0,2.45.48c1.75,0,2.87-.88,2.87-2.46,0-1.16-.55-1.86-2-2.46-1.22-.49-1.39-.7-1.39-1.16s.32-.78,1-.78a3.72,3.72,0,0,1,1.43.27.13.13,0,0,0,.2-.08l.53-1c0-.08,0-.16-.07-.19a5,5,0,0,0-2.4-.44c-1.69,0-2.68,1-2.68,2.31s.61,2,2,2.56c1.1.49,1.33.72,1.33,1.19s-.41.79-1.09.79a3.5,3.5,0,0,1-1.65-.37.14.14,0,0,0-.2.08l-.51,1.16c0,.05,0,.1.07.14'/%3E%3C/g%3E%3Cg transform='translate%28131.690 11.85%29 scale%280.8533%29 translate%28-100.429 -10.02%29'%3E%3Cpath d='M100.43,15l.25-.59a.07.07,0,0,1,.1,0,1.83,1.83,0,0,0,.83.18c.33,0,.54-.15.54-.39s-.11-.36-.66-.6c-.71-.3-1-.67-1-1.28a1.18,1.18,0,0,1,1.34-1.15,2.55,2.55,0,0,1,1.21.22s0,.05,0,.09l-.27.52a.06.06,0,0,1-.1,0,1.83,1.83,0,0,0-.71-.13c-.36,0-.52.16-.52.39s.08.33.69.58,1,.65,1,1.22c0,.8-.56,1.23-1.44,1.23a2.59,2.59,0,0,1-1.22-.23S100.42,15,100.43,15Z'/%3E%3Cpath d='M106.05,14.5a0,0,0,0,0,0,.05h1.49s.07,0,.07.07v.58c0,.05,0,.07-.07.07h-2.35s-.07,0-.07-.07V11.26s0-.07.07-.07H106s.06,0,.06.07Z'/%3E%3Cpath d='M110.89,15.31c-1.36,0-1.76-.74-1.76-2.08s.4-2.08,1.76-2.08,1.77.73,1.77,2.07S112.25,15.31,110.89,15.31Zm0-3.44c-.55,0-.84.44-.84,1.35s.29,1.37.83,1.37.83-.44.83-1.36S111.42,11.87,110.9,11.87Z'/%3E%3Cpath d='M115.6,15.27s0,0,0,0l-1.16-3.94a.06.06,0,0,1,.06-.09h.82s0,0,.07.05l.8,3.14.8-3.14s0-.05.07-.05h.74s.07,0,.06.08l-1.16,4s0,0-.07,0Z'/%3E%3Cpath d='M120.6,12.87h1.26s.08,0,.08.07v.58a.07.07,0,0,1-.08.07H120.6v.91s0,.05,0,.05h1.59s.07,0,.07.07v.58c0,.05,0,.07-.07.07h-2.45s-.07,0-.07-.07V11.26s0-.07.07-.07h2.45s.07,0,.07.07v.58c0,.05,0,.07-.07.07h-1.59s0,0,0,.05Z'/%3E%3Cpath d='M126.54,13.94V11.26s0-.07.06-.07h.73s.07,0,.07.07V15.2c0,.05,0,.07-.07.07h-.79c-.05,0-.07,0-.08,0l-1.32-2.71V15.2c0,.05,0,.07-.06.07h-.72s-.07,0-.07-.07V11.26s0-.07.07-.07h.78c.06,0,.07,0,.08,0Z'/%3E%3Cpath d='M129.44,15l.26-.59a.06.06,0,0,1,.09,0,1.86,1.86,0,0,0,.83.18c.34,0,.54-.15.54-.39s-.11-.36-.66-.6c-.71-.3-1-.67-1-1.28a1.18,1.18,0,0,1,1.34-1.15,2.48,2.48,0,0,1,1.2.22c.05,0,.05.05,0,.09l-.26.52a.07.07,0,0,1-.11,0,1.8,1.8,0,0,0-.71-.13c-.36,0-.52.16-.52.39s.08.33.69.58,1,.65,1,1.22c0,.8-.56,1.23-1.43,1.23a2.63,2.63,0,0,1-1.23-.23S129.43,15,129.44,15Z'/%3E%3Cpath d='M135.82,13.25l1.4,1.92a.06.06,0,0,1,0,.1h-1l-.05,0-1.09-1.71V15.2a.06.06,0,0,1-.07.07h-.75c-.05,0-.08,0-.08-.07V11.26s0-.07.08-.07H135a.06.06,0,0,1,.07.07v1.79l1.08-1.84,0,0h.87c.06,0,.08.05.05.1Z'/%3E%3Cpath d='M139.88,14.41l-.22.81a.07.07,0,0,1-.08,0h-.73s-.07,0,0-.07l1.24-4s0,0,.05,0h1s0,0,0,0l1.24,4s0,.07-.05.07h-.82a.07.07,0,0,1-.08,0l-.22-.81Zm1.11-.72-.45-1.56-.45,1.56ZM140.31,11a.06.06,0,0,1-.08,0l-.11-.23s0-.05,0-.07l1.08-.68a0,0,0,0,1,.08,0l.23.47a0,0,0,0,1,0,.07Z'/%3E%3Cpath d='M148.26,15.27s-.06,0-.06-.07V12a0,0,0,0,0,0-.05h-.94c-.05,0-.08,0-.08-.07v-.58s0-.07.08-.07h2.88s.07,0,.07.07v.58c0,.05,0,.07-.07.07h-1s0,0,0,.05V15.2c0,.05,0,.07-.07.07Z'/%3E%3Cpath d='M153,12.87h1.26c.05,0,.08,0,.08.07v.58a.07.07,0,0,1-.08.07H153v.91s0,.05,0,.05h1.59s.07,0,.07.07v.58c0,.05,0,.07-.07.07h-2.45c-.06,0-.08,0-.08-.07V11.26s0-.07.08-.07h2.45s.07,0,.07.07v.58c0,.05,0,.07-.07.07H153s0,0,0,.05Z'/%3E%3Cpath d='M158.41,15.31a1.83,1.83,0,0,1-1.88-2.08,1.84,1.84,0,0,1,1.88-2.08,2,2,0,0,1,1.09.23.07.07,0,0,1,0,.06.21.21,0,0,1,0,.06l-.26.51s0,0,0,0h-.06a1.4,1.4,0,0,0-.67-.15c-.47,0-1,.39-1,1.34s.51,1.33,1,1.33a1.46,1.46,0,0,0,.67-.15.06.06,0,0,1,.09,0l.28.53s0,.08,0,.11A2,2,0,0,1,158.41,15.31Z'/%3E%3Cpath d='M162.41,13.59a0,0,0,0,0,0,0V15.2c0,.05,0,.07-.06.07h-.76c-.05,0-.08,0-.08-.07V11.26s0-.07.08-.07h.76s.06,0,.06.07v1.56a0,0,0,0,0,0,0h1.23a0,0,0,0,0,.05,0V11.26s0-.07.07-.07h.75c.05,0,.07,0,.07.07V15.2c0,.05,0,.07-.07.07h-.75s-.07,0-.07-.07V13.63s0,0-.05,0Z'/%3E%3Cpath d='M169.07,13.94V11.26s0-.07.06-.07h.73a.06.06,0,0,1,.07.07V15.2a.06.06,0,0,1-.07.07h-.79s-.07,0-.08,0l-1.32-2.71V15.2c0,.05,0,.07-.06.07h-.72s-.07,0-.07-.07V11.26s0-.07.07-.07h.78c.05,0,.07,0,.08,0Z'/%3E%3Cpath d='M173,11.19s.06,0,.06.07V15.2c0,.05,0,.07-.06.07h-.76c-.05,0-.08,0-.08-.07V11.26s0-.07.08-.07Z'/%3E%3Cpath d='M177,15.31a1.83,1.83,0,0,1-1.87-2.08A1.83,1.83,0,0,1,177,11.15a2,2,0,0,1,1.09.23.07.07,0,0,1,0,.06.15.15,0,0,1,0,.06l-.27.51s0,0,0,0h-.05a1.47,1.47,0,0,0-.68-.15c-.47,0-1,.39-1,1.34s.52,1.33,1,1.33a1.41,1.41,0,0,0,.67-.15s.08,0,.09,0l.28.53s0,.08,0,.11A2,2,0,0,1,177,15.31Z'/%3E%3Cpath d='M181.72,13.25l1.4,1.92a.06.06,0,0,1-.05.1h-1l-.06,0L181,13.54V15.2c0,.05,0,.07-.06.07h-.76s-.07,0-.07-.07V11.26s0-.07.07-.07h.76s.06,0,.06.07v1.79L182,11.21l.05,0H183c.06,0,.08.05.05.1Z'/%3E%3Cpath d='M185.78,14.41l-.23.81a.06.06,0,0,1-.07,0h-.74a.05.05,0,0,1-.05-.07l1.25-4s0,0,0,0h1s0,0,0,0l1.23,4s0,.07,0,.07h-.82s0,0-.07,0l-.23-.81Zm1.11-.72-.45-1.56L186,13.69ZM186.2,11s0,0-.07,0l-.11-.23s0-.05,0-.07l1.09-.68a0,0,0,0,1,.08,0l.22.47a0,0,0,0,1,0,.07Z'/%3E%3Cpath d='M103.71,21.88c0,.79-.45,1.3-1.56,1.3s-1.56-.51-1.56-1.3V19.13c0-.06,0-.08.08-.08h.75s.07,0,.07.08v2.72c0,.41.22.6.66.6s.67-.19.67-.6V19.13c0-.06,0-.08.06-.08h.77s.06,0,.06.08Z'/%3E%3Cpath d='M108.17,21.8V19.13c0-.06,0-.08.06-.08H109s.07,0,.07.08v3.94a.06.06,0,0,1-.07.07h-.79s-.07,0-.08-.05l-1.32-2.7v2.68c0,.05,0,.07-.06.07H106s-.07,0-.07-.07V19.13c0-.06,0-.08.07-.08h.78s.07,0,.08.05Z'/%3E%3Cpath d='M112.07,19.05s.06,0,.06.08v3.94c0,.05,0,.07-.06.07h-.76s-.07,0-.07-.07V19.13c0-.06,0-.08.07-.08Z'/%3E%3Cpath d='M115.25,23.14s0,0-.06-.05L114,19.14a.06.06,0,0,1,.06-.09h.82s0,0,.07.06l.8,3.13.8-3.13a.07.07,0,0,1,.07-.06h.74s.07,0,.06.08l-1.16,4a.08.08,0,0,1-.07.05Z'/%3E%3Cpath d='M120.25,20.73h1.26a.07.07,0,0,1,.08.07v.59s0,.06-.08.06h-1.26v.92s0,0,0,0h1.59a.06.06,0,0,1,.07.07v.59c0,.05,0,.07-.07.07h-2.45c-.05,0-.08,0-.08-.07V19.13c0-.06,0-.08.08-.08h2.45c.05,0,.07,0,.07.08v.57c0,.05,0,.08-.07.08h-1.59s0,0,0,0Z'/%3E%3Cpath d='M124.83,21.52v1.55c0,.05,0,.07-.06.07H124c-.05,0-.07,0-.07-.07V19.13c0-.06,0-.08.07-.08h1.31c1,0,1.46.45,1.46,1.24a1.09,1.09,0,0,1-.82,1.15L127,23c0,.06,0,.11,0,.11H126a.05.05,0,0,1-.05,0l-.92-1.59Zm0-.64h.35c.41,0,.67-.18.67-.57s-.22-.53-.65-.53h-.32s0,0,0,0Z'/%3E%3Cpath d='M131.57,19.05c.05,0,.07,0,.07.08v.57a.12.12,0,0,1,0,.08l-1.8,2.63h1.75a.06.06,0,0,1,.07.07v.59c0,.05,0,.07-.07.07h-2.7c-.05,0-.08,0-.08-.07v-.58l0-.07,1.79-2.64h-1.74a.07.07,0,0,1-.08-.07v-.58c0-.06,0-.08.08-.08Z'/%3E%3Cpath d='M134.46,19.05s.06,0,.06.08v3.94c0,.05,0,.07-.06.07h-.76s-.07,0-.07-.07V19.13c0-.06,0-.08.07-.08Z'/%3E%3Cpath d='M137.56,23.14s-.06,0-.06-.07V19.82s0,0-.05,0h-.94a.07.07,0,0,1-.08-.08v-.57c0-.06,0-.08.08-.08h2.89s.06,0,.06.08v.57c0,.05,0,.08-.06.08h-1s0,0,0,0v3.25c0,.05,0,.07-.07.07Z'/%3E%3Cpath d='M141.8,22.28l-.23.81a.08.08,0,0,1-.07.05h-.74a.05.05,0,0,1,0-.07l1.25-4s0,0,0,0h1s0,0,0,0l1.24,4a.06.06,0,0,1-.06.07h-.82s0,0-.07-.05l-.23-.81Zm1.11-.72L142.46,20,142,21.56Z'/%3E%3Cpath d='M150.27,23.14a.06.06,0,0,1-.06-.05l-1.16-3.95a.07.07,0,0,1,.06-.09h.83s.05,0,.07.06l.79,3.13.8-3.13a.08.08,0,0,1,.08-.06h.73c.05,0,.08,0,.06.08l-1.16,4a.06.06,0,0,1-.06.05Z'/%3E%3Cpath d='M158.78,19.05c1.13,0,1.64.33,1.64,1.11,0,.36-.24.73-.83.91a1,1,0,0,1,.9,1.07c0,.73-.49,1-1.67,1h-1.2c-.05,0-.07,0-.07-.07V19.13c0-.06,0-.08.07-.08Zm-.29.73s-.05,0-.05,0v.95h.34c.47,0,.7-.14.7-.52s-.22-.47-.6-.47Zm-.05,1.63v1s0,0,0,0H159c.31,0,.59-.11.59-.47s-.25-.53-.8-.53Z'/%3E%3Cpath d='M163.59,21.52v1.55c0,.05,0,.07-.06.07h-.76c-.05,0-.08,0-.08-.07V19.13c0-.06,0-.08.08-.08h1.3c1,0,1.47.45,1.47,1.24a1.08,1.08,0,0,1-.83,1.15l1,1.59c0,.06,0,.11,0,.11h-.9s-.05,0-.05,0l-.92-1.59Zm0-.64h.34c.42,0,.67-.18.67-.57s-.21-.53-.64-.53h-.33s0,0,0,0Z'/%3E%3Cpath d='M168.57,22.28l-.23.81a.08.08,0,0,1-.07.05h-.74a.05.05,0,0,1-.05-.07l1.25-4s0,0,0,0h1s0,0,0,0l1.23,4s0,.07-.05.07h-.82s-.05,0-.07-.05l-.23-.81Zm1.11-.72L169.23,20l-.46,1.57Z'/%3E%3Cpath d='M173.43,23.14a.06.06,0,0,1-.07-.07V19.82s0,0,0,0h-.95c-.05,0-.07,0-.07-.08v-.57c0-.06,0-.08.07-.08h2.89s.07,0,.07.08v.57a.07.07,0,0,1-.07.08h-1s0,0,0,0v3.25c0,.05,0,.07-.08.07Z'/%3E%3Cpath d='M178.06,19.05s.06,0,.06.08v3.94c0,.05,0,.07-.06.07h-.76c-.05,0-.07,0-.07-.07V19.13c0-.06,0-.08.07-.08Z'/%3E%3Cpath d='M180.17,22.87l.25-.58a.07.07,0,0,1,.1,0,1.72,1.72,0,0,0,.83.19c.34,0,.54-.15.54-.4s-.11-.35-.66-.59c-.71-.3-1-.68-1-1.28A1.19,1.19,0,0,1,181.56,19a2.5,2.5,0,0,1,1.2.22c.05,0,.05.06,0,.1l-.27.52a.07.07,0,0,1-.1,0,1.8,1.8,0,0,0-.71-.14c-.36,0-.52.16-.52.39s.08.34.69.58,1,.65,1,1.23c0,.79-.56,1.23-1.43,1.23a2.51,2.51,0,0,1-1.23-.24S180.16,22.9,180.17,22.87Z'/%3E%3Cpath d='M185.79,22.37s0,0,0,0h1.49a.07.07,0,0,1,.07.08v.58a.06.06,0,0,1-.07.07H185c-.05,0-.07,0-.07-.07V19.13c0-.06,0-.08.07-.08h.76s.06,0,.06.08Z'/%3E%3Cpath d='M190,22.28l-.23.81a.08.08,0,0,1-.07.05H189a.05.05,0,0,1-.05-.07l1.25-4s0,0,0,0h1s0,0,0,0l1.24,4a.06.06,0,0,1-.06.07h-.82s-.05,0-.07-.05l-.23-.81Zm1.11-.72L190.7,20l-.46,1.57Z'/%3E%3Cpath d='M195.1,23.14a.06.06,0,0,1-.06-.05l-1.15-3.95a.06.06,0,0,1,.06-.09h.82s0,0,.07.06l.8,3.13.8-3.13a.07.07,0,0,1,.07-.06h.74c.05,0,.07,0,.06.08l-1.16,4a.08.08,0,0,1-.07.05Z'/%3E%3Cpath d='M200.1,20.73h1.27a.07.07,0,0,1,.08.07v.59s0,.06-.08.06H200.1v.92a0,0,0,0,0,0,0h1.59c.06,0,.08,0,.08.07v.59c0,.05,0,.07-.08.07h-2.45c-.05,0-.07,0-.07-.07V19.13c0-.06,0-.08.07-.08h2.45c.06,0,.08,0,.08.08v.57c0,.05,0,.08-.08.08h-1.59a0,0,0,0,0,0,0Z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+/* the marks give way before they reach the date / icons on the right: a
+   gap the left block keeps, and the STU tagline / school logo shrink (kept
+   in proportion, pinned left) instead of running under them */
+html:is(.dark-mode, .light-mode) #header {
+  column-gap: 32px;
+}
+
+html:is(.dark-mode, .light-mode) #header .left {
+  min-width: 0;
+}
+
+html:is(.dark-mode, .light-mode) #header .left::after {
+  flex: 0 1 auto;
+  min-width: 0;
+  -webkit-mask-position: left center;
+  mask-position: left center;
+}
+
 @media (max-width: 900px) {
   html.dark-mode #header,
   html.light-mode #header {
@@ -5385,7 +5426,7 @@ html.light-mode #header .left::after {
 }
 
 /* phones: header + breadcrumb go back to full width, like #base does */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html.dark-mode .wholepage > #header,
   html.light-mode .wholepage > #header,
   html.dark-mode .wholepage > [aria-label="breadcrumb"],
@@ -5477,7 +5518,7 @@ html.light-mode #header ~ nav[aria-label="breadcrumb"] {
   margin-bottom: 40px !important;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html.dark-mode #header ~ nav[aria-label="breadcrumb"],
   html.light-mode #header ~ nav[aria-label="breadcrumb"] {
     padding: 4px 4px 4px 12px !important;
@@ -5517,7 +5558,7 @@ nav[aria-label="breadcrumb"] a.ba-login-btn svg {
   height: 18px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html.dark-mode nav[aria-label="breadcrumb"] a.ba-login-btn,
   html.light-mode nav[aria-label="breadcrumb"] a.ba-login-btn {
     height: 40px;
@@ -5545,7 +5586,7 @@ html.light-mode .wholepage > #header {
   padding-left: calc(var(--crumb-pad-l) + 3px) !important;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html.dark-mode .wholepage > #header,
   html.light-mode .wholepage > #header {
     padding-left: 15px !important;
@@ -6056,7 +6097,7 @@ html.light-mode .mainpage table.form-edit input.hasDatepicker {
   vertical-align: middle;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html.dark-mode .mainpage table.form-edit,
   html.light-mode .mainpage table.form-edit {
     padding: 4px 16px !important;
@@ -6981,7 +7022,7 @@ html.light-mode :is(.mainpage table:has(> tbody > tr.zahlavi), .uisLegendContent
 
 
 /* phone: drop Ukončenie and Zapísané - code, name, credits and status fit */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html.dark-mode .mainpage table:has(> tbody > tr.zahlavi) td.odsazena,
   html.light-mode .mainpage table:has(> tbody > tr.zahlavi) td.odsazena {
     padding: 10px !important;
@@ -7056,7 +7097,7 @@ html.light-mode table:has(> thead > tr.zahlavi) td.odsazena:has(> input[type="ra
 
 /* phone: a choice grid card = the item as its title, then its options side
    by side in one row (Nikde | Po prihlásení | Verejnosti) */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root.dark-mode #base table.betterais-cards:has(td > input[type="radio"]) > tbody > tr:not(.betterais-card-span),
   :root.light-mode #base table.betterais-cards:has(td > input[type="radio"]) > tbody > tr:not(.betterais-card-span) {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -7090,7 +7131,7 @@ html.light-mode table:has(> thead > tr.zahlavi) td.odsazena:has(> input[type="ra
 }
 
 /* ---- phone header + gutters (last, to win over the header rules above) */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   /* phone header: UIS | STU on the first row; under it one compact block -
      name day + flags left, date right, then the icon row spread across the
      full width under a hairline */
@@ -7230,7 +7271,7 @@ html.light-mode table:has(> thead > tr.zahlavi) td.odsazena:has(> input[type="ra
 
 /* phone: the study / period picker under the page title - each label sits
    above its full-width dropdown, the button full width under them */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html.dark-mode #titulek > div:has(select),
   html.light-mode #titulek > div:has(select) {
     display: flex !important;
@@ -7503,7 +7544,7 @@ html.light-mode table:has(> thead > tr.zahlavi) td.odsazena:has(> input[type="ra
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html.dark-mode #otevrit-vse a,
   html.light-mode #otevrit-vse a,
   html.dark-mode #zavrit-vse a,
@@ -7529,7 +7570,7 @@ html.light-mode table:has(> thead > tr.zahlavi) td.odsazena:has(> input[type="ra
 /* attendance cards on wider screens: one full-width card per subject, each
    class on a single line - time on the left, count + the 14-week strip on
    the right */
-@media (min-width: 761px) {
+@media (min-width: 761px) and (hover: hover), (min-width: 761px) and (pointer: fine), (min-width: 1181px) {
   html.dark-mode .betterais-att,
   html.light-mode .betterais-att {
     gap: 14px;
@@ -7564,7 +7605,7 @@ html.light-mode table:has(> thead > tr.zahlavi) td.odsazena:has(> input[type="ra
 /* phone cards: UIS's own row-number cell (.UISTMNumberCellHidden - hidden
    by the site on purpose) was forced visible by the card layout, showing a
    stray "1." in the corner of every card */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root.dark-mode #base table.betterais-cards > tbody > tr > td.UISTMNumberCellHidden,
   :root.light-mode #base table.betterais-cards > tbody > tr > td.UISTMNumberCellHidden {
     display: none !important;
@@ -7826,7 +7867,7 @@ html.light-mode :is(.ba-tt-subject, .ba-tt-where) a:hover {
   display: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html.dark-mode .ba-tt-week,
   html.light-mode .ba-tt-week {
     display: none;
@@ -8113,7 +8154,7 @@ html.light-mode form.ba-opts > input[type="submit"] {
   padding: 10px 22px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html.dark-mode form.ba-opts > table,
   html.light-mode form.ba-opts > table {
     padding: 4px 16px !important;
@@ -8482,7 +8523,7 @@ html.light-mode #navig-footer a:hover {
   color: var(--link) !important;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html.dark-mode .betterais-sections,
   html.light-mode .betterais-sections {
     grid-template-columns: minmax(0, 1fr);
@@ -8637,7 +8678,7 @@ html.light-mode .zasadka:not(.vyveska) td:last-child .toast {
   box-shadow: none !important;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html.dark-mode .zasadky-container,
   html.light-mode .zasadky-container {
     grid-template-columns: minmax(0, 1fr);
@@ -8735,7 +8776,7 @@ html.light-mode .zasadky-container > .zasadka:not(.vyveska) {
   box-sizing: border-box;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html.dark-mode .zasadky-container,
   html.light-mode .zasadky-container {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -8770,7 +8811,7 @@ html.light-mode .zasadky-container > .zasadka:not(.vyveska) {
    floated above its line, and the items sat far apart. Each item is now a
    centred row (dot + link), tighter; the section title reads as a title;
    "Otvoriť všetko" is a full-width quiet button instead of a heavy pill. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root.dark-mode #base #menitko .polozky-obal ul > li,
   :root.light-mode #base #menitko .polozky-obal ul > li {
     display: flex;
@@ -9219,7 +9260,7 @@ html.light-mode .zasadky-container > .zasadka:not(.vyveska) {
   margin-right: 10px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root:is(.dark-mode, .light-mode) #base .ba-mail-bar > .ba-mail-refresh {
     width: auto;
     margin-right: 0;
@@ -9317,7 +9358,7 @@ html.light-mode .zasadky-container > .zasadka:not(.vyveska) {
 }
 
 /* phone: sidebar stacks above the list */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root:is(.dark-mode, .light-mode) #base form.ba-mail > table,
   :root:is(.dark-mode, .light-mode) #base form.ba-mail > table > tbody,
   :root:is(.dark-mode, .light-mode) #base form.ba-mail > table > tbody > tr,
@@ -9509,7 +9550,7 @@ html.light-mode .zasadky-container > .zasadka:not(.vyveska) {
    stats on two short lines, legend hidden (the icons say it). Messages: one
    card per row - sender and date, subject, then size / tags / actions -
    instead of an eight-column table. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root:is(.dark-mode, .light-mode) #base .ba-mail-side > table:has(.tree) {
     padding: 8px !important;
   }
@@ -9831,7 +9872,7 @@ html.light-mode #menitko .polozky-obal > .ramecek-boky > div > .polozky-obr {
   margin-bottom: 0 !important;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root.dark-mode #base #menitko .polozky-obal .polozky.prostor-ikona > ul,
   :root.light-mode #base #menitko .polozky-obal .polozky.prostor-ikona > ul {
     margin-top: 34px !important;
@@ -9842,7 +9883,7 @@ html.light-mode #menitko .polozky-obal > .ramecek-boky > div > .polozky-obr {
    Columns with no value anywhere are dropped (mobile.js tags them); cells
    the site marks nowrap (dates) stay on one line, so the table stops
    wrapping "Zadanie 1" and dates over two lines. */
-@media (min-width: 761px) {
+@media (min-width: 761px) and (hover: hover), (min-width: 761px) and (pointer: fine), (min-width: 1181px) {
   :root:is(.dark-mode, .light-mode) #base table.betterais-cards .betterais-col-empty {
     display: none !important;
   }
@@ -9894,7 +9935,7 @@ html.light-mode #menitko .polozky-obal > .ramecek-boky > div > .polozky-obr {
   display: none !important;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   /* the desktop checkbox-slot padding (optical spacing in the table) must
      not leak into the card: the box sits flush with the card's text edge,
      level with the sender line */
@@ -9918,7 +9959,7 @@ html.light-mode #menitko .polozky-obal > .ramecek-boky > div > .polozky-obr {
    Refresh is an icon button, the order applies on pick (mobile.js), the
    forwarding note is one quiet line, the filter link stays in Nastavenie.
    The sidebar keeps only the folder chips - no card, stats or legend. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root:is(.dark-mode, .light-mode) #base .ba-mail-bar {
     flex-wrap: wrap;
     gap: 8px;
@@ -10009,7 +10050,7 @@ html.light-mode #menitko .polozky-obal > .ramecek-boky > div > .polozky-obr {
    page ranges ("11–20") stay on one line; breadcrumb: the trail shrinks and
    the current page ellipsizes instead of sliding under the search/help
    icons; "Aktualizovať dokumenty": icon and label as one compact row. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   /* one row: the jump-to-first/last arrows go (the page ranges already
      reach both ends), the rest share the width evenly, and a very long
      paginator scrolls sideways instead of wrapping one arrow onto a line */
@@ -10107,7 +10148,7 @@ html.light-mode #menitko .polozky-obal > .ramecek-boky > div > .polozky-obr {
   display: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root:is(.dark-mode, .light-mode) #base table.portal_menu[data-ba-tabmenu] {
     display: none !important;
   }
@@ -10185,6 +10226,7 @@ html.light-mode #menitko .polozky-obal > .ramecek-boky > div > .polozky-obr {
     background: var(--surface);
     box-shadow: var(--elev-lift);
     max-height: 60vh;
+    max-height: 60dvh;
     overflow-y: auto;
   }
 
@@ -10249,6 +10291,20 @@ html:is(.dark-mode, .light-mode) .ba-pill {
   color: var(--ink-2);
   font: 600 11.5px/1 var(--font-sans);
   white-space: nowrap;
+}
+
+/* phone cards: a long label ("Povinne voliteľný") wraps inside its cell
+   instead of running into the next column */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
+  html:is(.dark-mode, .light-mode) table.betterais-cards .ba-pill {
+    height: auto;
+    min-height: 22px;
+    max-width: 100%;
+    padding: 4px 10px;
+    box-sizing: border-box;
+    line-height: 1.2;
+    white-space: normal;
+  }
 }
 
 html:is(.dark-mode, .light-mode) .ba-pill small {
@@ -10470,7 +10526,7 @@ html:is(.dark-mode, .light-mode) .ba-plan-group table tr:last-child td {
 .ba-plan-group td.odsazena:nth-child(6) { width: 10%; }
 .ba-plan-group td.odsazena:nth-child(7) { width: 16%; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html:is(.dark-mode, .light-mode) .ba-plan-group table {
     table-layout: auto;
   }
@@ -10849,7 +10905,7 @@ html:is(.dark-mode, .light-mode) .ba-person-notes {
   margin: 8px 0 20px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html:is(.dark-mode, .light-mode) .ba-search-bar {
     margin-bottom: 16px;
   }
@@ -10884,7 +10940,7 @@ html:is(.dark-mode, .light-mode) .ba-person-photo {
   align-self: center;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html:is(.dark-mode, .light-mode) .ba-person-photo {
     align-self: start;
   }
@@ -10909,7 +10965,7 @@ html:is(.dark-mode, .light-mode) .ba-person-photo img {
   object-position: center 30%;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html:is(.dark-mode, .light-mode) .ba-person-photo {
     width: 150px;
     min-height: 180px;
@@ -10965,7 +11021,7 @@ html:is(.dark-mode, .light-mode) a.ba-person-action .uf-icon > svg {
 
 /* phone: small photo with the name and buttons beside it, the details full
    width underneath */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html:is(.dark-mode, .light-mode) .ba-person {
     grid-template-columns: 96px minmax(0, 1fr);
     justify-items: stretch;
@@ -11138,7 +11194,7 @@ html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl
   flex: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl"] > table {
     padding: 4px 16px;
   }
@@ -11155,7 +11211,7 @@ html:is(.dark-mode, .light-mode) #base #stranka form[action$="dokumenty_cteni.pl
 
 /* header divider above the icon row: reaches as far past the icons on the
    left as it does past the sign-out arrow on the right */
-@media (min-width: 761px) {
+@media (min-width: 761px) and (hover: hover), (min-width: 761px) and (pointer: fine), (min-width: 1181px) {
   html:is(.dark-mode, .light-mode) #header.betterais-has-usermenu .right .info > .dvdr {
     left: 0 !important;
     width: auto !important;
@@ -11179,7 +11235,7 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
 /* phones: UIS's #stranka grid keeps a second (empty) column next to its
    one-column areas, so pages with narrow content took only part of the
    width - one full-width column */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html:is(.dark-mode, .light-mode) #base #stranka {
     grid-template-columns: minmax(0, 1fr) !important;
   }
@@ -11205,13 +11261,13 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
   display: none;
 }
 
-@media (min-width: 761px) {
+@media (min-width: 761px) and (hover: hover), (min-width: 761px) and (pointer: fine), (min-width: 1181px) {
   html:is(.dark-mode, .light-mode) details:is(.ba-help, .ba-study) > summary {
     display: none;
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html:is(.dark-mode, .light-mode).ba-phone-chrome #header,
   html:is(.dark-mode, .light-mode).ba-phone-chrome .wholepage > nav:has(> ol.breadcrumb),
   html:is(.dark-mode, .light-mode).ba-phone-chrome #titulek > h1 {
@@ -11740,7 +11796,7 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
 /* phones: denser cards - short fields (codes, dates, flags) three to a row,
    other fields two columns wide, long text full width, packed without
    holes; a 6-field e-index card went from ~170px to ~110px */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root:is(.dark-mode, .light-mode) #base table.betterais-cards > tbody > tr {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-auto-flow: row dense;
@@ -11765,7 +11821,7 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
 
 /* phones: page-to-page slide (phone.js tags the direction). The bars keep
    their own snapshot, so only the content moves. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   /* page slides off for now: the skeleton alone covers the wait */
   @view-transition {
     navigation: none;
@@ -12122,7 +12178,7 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
 }
 
 /* phones: BetterUis settings as the drawer's second page (phone.js) */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html:is(.dark-mode, .light-mode) button.ba-pd-row {
     width: 100%;
     border: 0;
@@ -12254,7 +12310,7 @@ html:is(.dark-mode, .light-mode) a.ba-refresh .uf-icon {
   color: var(--mute);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html:is(.dark-mode, .light-mode) .ba-pagerow > ul.paginator {
     flex: 1 1 0;
     min-width: 0;
@@ -12273,7 +12329,7 @@ html:is(.dark-mode, .light-mode) a.ba-refresh .uf-icon {
 
 /* timetable shown: its options form ("Spôsob zobrazenia rozvrhu") is
    hidden on a phone (phone.js marks it) */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html:is(.dark-mode, .light-mode) .ba-tt-opts {
     display: none !important;
   }
@@ -12289,7 +12345,7 @@ html:is(.dark-mode, .light-mode) a.ba-refresh .uf-icon {
    documents) - title with the select box / dot in its corner, one muted
    meta line, then the row's actions as small buttons (labelled pills in
    .ba-compact-labels, icons otherwise). A card went from ~300px to ~110px. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root:is(.dark-mode, .light-mode) #base table.ba-compact > tbody > tr {
     position: relative;
     display: flex !important;
@@ -12582,7 +12638,7 @@ html:is(.dark-mode, .light-mode) a.ba-refresh .uf-icon {
 }
 
 /* phones: BetterUis settings as the drawer's second page (phone.js) */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html:is(.dark-mode, .light-mode) button.ba-pd-row {
     width: 100%;
     border: 0;
@@ -12653,7 +12709,7 @@ html:is(.dark-mode, .light-mode) a.ba-refresh .uf-icon {
 
 /* phones: Moje štúdium study cards (phone.js .ba-studies) - title, one
    meta line, a row of small action buttons; ~300px -> ~130px a card */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root:is(.dark-mode, .light-mode) #base table.ba-studies > tbody > tr {
     position: relative;
     display: flex !important;
@@ -12753,7 +12809,7 @@ html:is(.dark-mode, .light-mode) a.ba-refresh .uf-icon {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html:is(.dark-mode, .light-mode) .ba-pd-logo {
     width: 22px;
     height: 22px;
@@ -12764,7 +12820,7 @@ html:is(.dark-mode, .light-mode) a.ba-refresh .uf-icon {
 /* Pošta, wider screens: every message on one line - the subject takes all
    the room left and ends in "…" at the column's edge; date and size keep
    to their content at the right */
-@media (min-width: 761px) {
+@media (min-width: 761px) and (hover: hover), (min-width: 761px) and (pointer: fine), (min-width: 1181px) {
   :root:is(.dark-mode, .light-mode) #base table.ba-mail-list td.ba-m-subject {
     max-width: 0;
     white-space: nowrap !important;
@@ -12835,7 +12891,7 @@ details.ba-login-help {
   display: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   html:is(.dark-mode, .light-mode).ba-phone-login #header,
   html:is(.dark-mode, .light-mode).ba-phone-login .wholepage > nav:has(> ol.breadcrumb),
   html:is(.dark-mode, .light-mode).ba-phone-login #titulek,
@@ -12945,6 +13001,7 @@ html:is(.dark-mode, .light-mode) .ba-whatsnew-card {
   position: relative;
   width: min(520px, 100%);
   max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
   overflow-y: auto;
   box-sizing: border-box;
   padding: 30px 30px 24px;
@@ -13047,7 +13104,7 @@ html:is(.dark-mode, .light-mode) .ba-whatsnew-ok:hover {
   filter: brightness(1.08);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   /* phones: a sheet from the bottom edge */
   html:is(.dark-mode, .light-mode) .ba-whatsnew {
     place-items: end stretch;
@@ -13057,6 +13114,7 @@ html:is(.dark-mode, .light-mode) .ba-whatsnew-ok:hover {
   html:is(.dark-mode, .light-mode) .ba-whatsnew-card {
     width: 100%;
     max-height: 88vh;
+    max-height: 88dvh;
     padding: 26px 20px calc(20px + env(safe-area-inset-bottom));
     border-radius: 22px 22px 0 0;
     border-bottom: 0;
@@ -13253,7 +13311,7 @@ html:is(.dark-mode, .light-mode) .ba-whatsnew-ok:hover {
   display: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root:is(.dark-mode, .light-mode) #base .uisLegendContent:not(:has(td[class^="rozvrh-"])) tr {
     grid-template-columns: 26px minmax(0, 1fr);
   }
@@ -13444,4 +13502,396 @@ html:is(.dark-mode, .light-mode) .ba-whatsnew-ok:hover {
     margin: 14px 0 14px -24px;
     border-top: 1px dashed var(--line);
   }
+}
+
+/* ---- other UIS schools (hosts.js, html[data-school] from content.js) -------
+   The vector STU mark is STU's alone. Every other school keeps the name the
+   site already prints in the header (#header .left > [role=heading]), set
+   in the same place and size the STU mark takes. */
+html:is(.dark-mode, .light-mode):not([data-school="stuba"]) #header .left::after,
+html:is(.dark-mode, .light-mode):not([data-school="stuba"]) #ie1::before,
+html:is(.dark-mode, .light-mode):not([data-school="stuba"]) #ie2::before,
+html:is(.dark-mode, .light-mode):not([data-school="stuba"]) .ba-mbar-logo {
+  display: none !important;
+}
+
+html:is(.dark-mode, .light-mode):not([data-school="stuba"]):not([data-logo]) #header .left > [role="heading"] {
+  display: block !important;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 34ch;
+  margin: 0 0 0 24px !important;
+  padding: 0 !important;
+  color: var(--ink) !important;
+  font: 700 17px/1.2 var(--font-sans) !important;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+html:is(.dark-mode, .light-mode):not([data-school="stuba"]) #header .left > [role="heading"] a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+@media (max-width: 900px) {
+  html:is(.dark-mode, .light-mode):not([data-school="stuba"]) #header .left > [role="heading"] {
+    margin-left: 14px !important;
+    font-size: 14px !important;
+  }
+}
+
+/* schools that let BetterUis draw their logo (hosts.js `logo`, logos.js,
+   header.js): the school's own colours by default, the user's accent once
+   they pick one; dark and white parts follow the text colour where they
+   would vanish */
+html:is(.dark-mode, .light-mode) .ba-school-logo {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  align-items: center;
+  /* as tall as the UIS mark (.betterais-wordmark); logos.js viewBoxes are
+     cropped to the drawing, so every logo fills the same height */
+  height: calc(var(--brand-h) * .8);
+  margin-left: 24px;
+}
+
+html:is(.dark-mode, .light-mode) .ba-school-logo svg {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: min(340px, 100%);
+}
+
+/* the colour part is the page accent itself (the school's colour made
+   readable, or the user's pick), so logo, UIS mark and bars match */
+html:is(.dark-mode, .light-mode) .ba-school-logo .lg-c {
+  fill: var(--link);
+}
+
+html:is(.dark-mode, .light-mode) .ba-school-logo .lg-d {
+  fill: var(--o);
+}
+
+html:is(.dark-mode, .light-mode) .ba-school-logo .lg-n,
+html.dark-mode .ba-school-logo .lg-d {
+  fill: var(--ink);
+}
+
+html[data-accent-custom].light-mode .ba-school-logo .lg-d {
+  fill: var(--link);
+}
+
+@media (max-width: 900px) {
+  html:is(.dark-mode, .light-mode) .ba-school-logo {
+    margin-left: 14px;
+  }
+}
+
+/* EUBA's heavy block letters read oversized at the full height */
+html:is(.dark-mode, .light-mode)[data-school="euba"] #header .ba-school-logo {
+  height: calc(var(--brand-h) * .62);
+}
+
+/* phone bar: the same logo at the bar's height */
+html:is(.dark-mode, .light-mode) .ba-pbar-brand .ba-school-logo {
+  height: 30px;
+  margin-left: 10px;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pbar-brand .ba-school-logo svg {
+  max-width: 170px;
+}
+
+/* phone bar: the short name (MENDELU, ČZU, ...) instead of the STU mark */
+html:is(.dark-mode, .light-mode) .ba-pbar-school {
+  padding-left: 10px;
+  border-left: 1px solid var(--line-2);
+  color: var(--ink);
+  font: 700 15px/20px var(--font-sans);
+  white-space: nowrap;
+}
+
+/* ---- notched phones, every platform ------------------------------------------
+   viewport-fit=cover (mobile.js) lets the page run under the notch and the
+   home indicator, so the phone bars keep their content inside the safe area. */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
+  html:is(.dark-mode, .light-mode) #ba-pbar {
+    height: calc(54px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) calc(6px + env(safe-area-inset-right)) 0 calc(6px + env(safe-area-inset-left));
+  }
+
+  html:is(.dark-mode, .light-mode) #ba-ptabs {
+    padding-left: calc(4px + env(safe-area-inset-left));
+    padding-right: calc(4px + env(safe-area-inset-right));
+  }
+
+  html:is(.ba-leaving, .ba-leaving-back, .ba-arrive-wait) #ba-skel,
+  #ba-skel.ba-skel-out {
+    top: calc(54px + env(safe-area-inset-top));
+  }
+
+  /* overflow:hidden on <body> doesn't stop iOS from scrolling the page
+     under an open menu */
+  html:is(.ba-pdrawer-open, .betterais-drawer-open) {
+    overscroll-behavior: none;
+  }
+
+  #ba-pscrim,
+  #betterais-scrim {
+    touch-action: none;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-pbar-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-ptab:active .ba-ptab-icon {
+    transform: scale(.92);
+  }
+}
+
+/* ---- Apple variant: html[data-platform="apple"] (content.js) ---------------
+   Android keeps the Material look (tab pill, layered shadows, overline
+   labels). On iPhone, iPad and Mac the same screens follow Apple's idiom:
+   hairlines instead of shadows, no pill behind the active tab - just its
+   colour and a filled glyph - and labels in sentence case. */
+html.dark-mode[data-platform="apple"],
+html.light-mode[data-platform="apple"] {
+  --elev: 0 0 0 1px var(--line);
+  --elev-lift: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .08);
+}
+
+html[data-platform="apple"]:is(.dark-mode, .light-mode) #hlavicka {
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+}
+
+html[data-platform="apple"]:is(.dark-mode, .light-mode) #base table.betterais-cards > tbody > tr > td::before,
+html[data-platform="apple"]:is(.dark-mode, .light-mode) .ba-drawer-heading,
+html[data-platform="apple"]:is(.dark-mode, .light-mode) .mainpage table.form-edit > tbody > tr:has(> td + td):not(:has(input, select, textarea, a, b, span)) > td:first-child,
+html[data-platform="apple"]:is(.dark-mode, .light-mode) #ui-datepicker-div table.ui-datepicker-calendar th,
+html[data-platform="apple"]:is(.dark-mode, .light-mode) .mainpage table:has(> tbody > tr.zahlavi) > tbody > tr.zahlavi > td.odsazena {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
+  html[data-platform="apple"]:is(.dark-mode, .light-mode) #betterais-mbar {
+    border-bottom: 1px solid var(--line);
+    box-shadow: none;
+  }
+
+  html[data-platform="apple"]:is(.dark-mode, .light-mode) .ba-ptab-icon {
+    width: 32px;
+    background: none !important;
+  }
+
+
+  /* iOS navigation bar: title centred over the bar, back and actions in
+     the accent colour (tinted bar buttons) */
+  html[data-platform="apple"]:is(.dark-mode, .light-mode) .ba-pbar-title:not(.is-home) {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    padding: 0 !important;
+    text-align: center;
+    font-weight: 600 !important;
+    pointer-events: none;
+  }
+
+  html[data-platform="apple"]:is(.dark-mode, .light-mode) .ba-pbar-title + .ba-pbar-btn {
+    margin-left: auto;
+  }
+
+  html[data-platform="apple"]:is(.dark-mode, .light-mode) .ba-pbar-btn {
+    color: var(--link);
+  }
+
+  /* grouped-list grey behind white cards, no outline (iOS inset groups) */
+  html.light-mode[data-platform="apple"] {
+    --bg: #f2f2f7;
+  }
+
+  html.dark-mode[data-platform="apple"] {
+    --bg: #000;
+    --surface: #1c1c1e;
+  }
+
+  html.dark-mode[data-platform="apple"],
+  html.light-mode[data-platform="apple"] {
+    --elev: none;
+  }
+
+  /* tab bar: small labels, grey until chosen */
+  html[data-platform="apple"]:is(.dark-mode, .light-mode) .ba-ptab {
+    gap: 1px;
+    font-size: 10px;
+    font-weight: 500;
+    color: #8e8e93 !important;
+  }
+
+  html[data-platform="apple"]:is(.dark-mode, .light-mode) .ba-ptab.is-on {
+    color: var(--link) !important;
+  }
+
+  html[data-platform="apple"]:is(.dark-mode, .light-mode) .ba-ptab-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  html[data-platform="apple"].ba-leaving .wholepage > :not(#ba-pbar, #menu-popup),
+  html[data-platform="apple"].ba-leaving-back .wholepage > :not(#ba-pbar, #menu-popup) {
+    animation-timing-function: var(--ease-out);
+  }
+}
+
+/* macOS: on a Mac the desktop layout follows the system idiom - tighter
+   corner radii (10/8 px like macOS windows and controls), the Apple grey
+   behind white panels, flat hairline panels instead of floating cards, a
+   thin scrollbar and the accent as the text-selection colour */
+@media (min-width: 761px) and (hover: hover), (min-width: 761px) and (pointer: fine), (min-width: 1181px) {
+  html.light-mode[data-platform="apple"],
+  html.dark-mode[data-platform="apple"] {
+    --radius: 10px;
+    --radius-sm: 7px;
+    --radius-lg: 12px;
+  }
+
+  html.light-mode[data-platform="apple"] {
+    --bg: #f5f5f7;
+  }
+
+  html.dark-mode[data-platform="apple"] {
+    --bg: #1e1e1e;
+    --surface: #2a2a2c;
+    --surface-2: #323234;
+  }
+
+  html[data-platform="apple"]:is(.dark-mode, .light-mode) {
+    scrollbar-width: thin;
+  }
+
+  html[data-platform="apple"]:is(.dark-mode, .light-mode) ::selection {
+    background: color-mix(in srgb, var(--link) 28%, transparent);
+  }
+}
+
+/* tablets (iPad) in the phone layout: the site's own two-column grid
+   (portlet-left | mainpage) still applies at their width and pushed the
+   page into the right-hand column - one column, as on a phone; the tab bar
+   keeps its items together in the middle instead of across 1000 px */
+@media (min-width: 761px) and (max-width: 1180px) and (hover: none) and (pointer: coarse) {
+  html:is(.dark-mode, .light-mode) #stranka {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: "portlet-top" "portlet-left" "mainpage" "portlet-bottom" !important;
+  }
+
+  html:is(.dark-mode, .light-mode) #base {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  html:is(.dark-mode, .light-mode) #ba-ptabs {
+    padding-left: max(0px, calc((100% - 600px) / 2));
+    padding-right: max(0px, calc((100% - 600px) / 2));
+  }
+}
+
+/* dual-screen / folding phones (Surface Duo, a Fold opened across its
+   hinge): with the viewport split into two side-by-side segments, the page
+   keeps to the first screen instead of running under the hinge */
+@media (horizontal-viewport-segments: 2) {
+  html:is(.dark-mode, .light-mode) .wholepage {
+    max-width: env(viewport-segment-width 0 0, 100%);
+  }
+
+  html:is(.dark-mode, .light-mode) #ba-ptabs {
+    right: auto;
+    width: env(viewport-segment-width 0 0, 100%);
+  }
+}
+
+/* ---- section-card icons drawn in outline (Tabler has no filled glyph) ----- */
+.polozky-obr svg[fill="none"],
+.polozky-obr svg[fill="none"] *,
+.closed-section > a:first-child svg[fill="none"],
+.closed-section > a:first-child svg[fill="none"] * {
+  fill: none !important;
+  stroke: currentColor !important;
+}
+
+/* ---- "Pôvodné ikony UIS" (popup, html[data-icons="original"]) --------------
+   The site's own multicolour artwork stays, so the solid accent tile behind
+   section icons and the single-ink recolouring of app icons step aside. */
+html[data-icons="original"]:is(.dark-mode, .light-mode) .polozky-obr,
+html[data-icons="original"]:is(.dark-mode, .light-mode) .closed-section > a:first-child,
+html[data-icons="original"]:is(.dark-mode, .light-mode) .ba-sec-icon {
+  background: transparent !important;
+  border-color: transparent !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+/* the site draws its artwork at 4rem - fit it into the 56px badge whole */
+html[data-icons="original"]:is(.dark-mode, .light-mode) .polozky-obr {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+  max-width: 56px !important;
+  max-height: 56px !important;
+}
+
+html[data-icons="original"]:is(.dark-mode, .light-mode) :is(.polozky-obr, .closed-section > a:first-child, .ba-sec-icon) svg {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  overflow: visible;
+}
+
+/* public homepage rows (mobile.js): the badge box itself is the 44px frame */
+html[data-icons="original"]:is(.dark-mode, .light-mode) .ba-sec-icon .polozky-obr {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  max-width: 44px !important;
+  max-height: 44px !important;
+}
+
+/* site sprites keep their own layer geometry (univergo.css), scaled by the
+   --_multiplier icons.js takes from the box BetterUis gives the icon - the
+   pill, tile and card rules size the box and the svg alike, which tore the
+   layers apart. :is(#a#b, *) only lifts the specificity over those rules. */
+html[data-icons="original"] :is(#ba-orig#ba-orig, *) .uf-icon:has(> svg:not(.betterais-icon)) {
+  position: relative !important;
+  flex: none;
+  overflow: visible !important;
+}
+
+html[data-icons="original"] :is(#ba-orig#ba-orig, *) .uf-icon > svg:not(.betterais-icon) {
+  position: absolute !important;
+  left: calc(var(--_left) * var(--_multiplier)) !important;
+  top: calc(var(--_top) * var(--_multiplier)) !important;
+  width: calc(var(--_width) * var(--_multiplier)) !important;
+  height: calc(var(--_height) * var(--_multiplier)) !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+
+html[data-icons="original"] :is(#ba-orig#ba-orig, *) .uf-icon > svg[data-size-sysid="decorator"]:not(.betterais-icon) {
+  left: calc(var(--_dec_left) * var(--_multiplier)) !important;
+  top: calc(var(--_dec_top) * var(--_multiplier)) !important;
+  width: calc(var(--_dec_width) * var(--_multiplier)) !important;
+  height: calc(var(--_dec_height) * var(--_multiplier)) !important;
+}
+
+/* an all-white sprite (drawn for a dark tile) gets a dark outline */
+html[data-icons="original"].light-mode .uf-icon.ba-icon-light {
+  filter: drop-shadow(0 0 .6px rgba(0, 0, 0, .75)) drop-shadow(0 0 .6px rgba(0, 0, 0, .75));
 }

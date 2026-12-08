@@ -247,14 +247,14 @@ function Hero() {
           <p className="eyebrow">
             <span className="eyebrow-mark" aria-hidden="true"><i /><i /></span>
             <a className="eyebrow-link" href={BROWSER === 'firefox' ? FIREFOX_LINK : STORE_URL}>
-              <T sk="Nové: v Chrome Web Store aj na Firefox Add-ons" en="New: on the Chrome Web Store and Firefox Add-ons" />
+              <T sk="Nové v 6.0: BetterUis pre UIS deviatich škôl" en="New in 6.0: BetterUis for the UIS of nine schools" />
             </a>
           </p>
-          <h1><T sk="Informačný systém STU, konečne moderný" en="The STU information system, finally modern" /></h1>
+          <h1><T sk="Informačný systém UIS, konečne moderný" en="The UIS information system, finally modern" /></h1>
           <p className="lead">
             <T
-              sk="BetterUis prekreslí UIS do čistého, súčasného dizajnu – svetlá a tmavá téma, vlastná farba, prehľadné tabuľky a rozloženie, ktoré funguje aj na mobile. Mení len to, ako stránky vyzerajú."
-              en="BetterUis redraws UIS in a clean, current design – light and dark themes, your own accent colour, readable tables and a layout that works on a phone. It only changes how the pages look."
+              sk="BetterUis prekreslí UIS do čistého, súčasného dizajnu – na STU, MENDELU, ČZU, VŠE, SPU, TUZVO, EUBA, Paneurópskej VŠ aj VŠKK. Svetlá a tmavá téma, logo a farba tvojej školy, prehľadné tabuľky a rozloženie, ktoré funguje aj na mobile. Mení len to, ako stránky vyzerajú."
+              en="BetterUis redraws UIS in a clean, current design – at STU, MENDELU, CZU, VSE, SPU, TUZVO, EUBA, Pan-European University and VSKK. Light and dark themes, your school's logo and colour, readable tables and a layout that works on a phone. It only changes how the pages look."
             />
           </p>
           <div className="cta">
@@ -485,10 +485,10 @@ function Features({ accent, setAccent }) {
   const lang = useLang();
   const items = [
     { icon: 'moon', sk: ['Svetlá aj tmavá', 'Vyber si tému, alebo nech sa tmavý režim zapne večer sám.'], en: ['Light and dark', 'Pick a theme, or let dark mode switch on in the evening by itself.'] },
-    { icon: 'palette', sk: ['Tvoja farba', 'Farba zvýraznenia podľa teba a viac ako desať hotových farebných tém. Vyskúšaj:'], en: ['Your colour', 'An accent colour of your choice and over ten ready-made colour themes. Try it:'], swatches: true },
+    { icon: 'palette', sk: ['Tvoja farba', 'Predvolene farba tvojej školy, alebo vlastná farba zvýraznenia a viac ako desať hotových farebných tém. Vyskúšaj:'], en: ['Your colour', "Your school's colour by default, or an accent of your choice and over ten ready-made colour themes. Try it:"], swatches: true },
     { icon: 'calendar', sk: ['Čitateľný rozvrh', 'Skutočný týždenný prehľad s každou hodinou na svojom mieste – a na mobile po dňoch.'], en: ['Readable timetable', 'A real week view with every class at its time – and a day-by-day agenda on the phone.'] },
     { icon: 'grid', sk: ['Prehľadné tabuľky', 'Dochádzka ako karty, upratanejšia pošta, štúdium a odovzdávanie prác, ktoré dávajú zmysel.'], en: ['Clear tables', 'Attendance as cards, a tidier mailbox, study and submission pages that make sense.'] },
-    { icon: 'phone', sk: ['Funguje na mobile', 'Karty namiesto širokých tabuliek, menu so záložkami, nič nepreteká mimo obrazovky.'], en: ['Works on a phone', 'Cards instead of wide tables, a tab menu, nothing running off the screen.'] },
+    { icon: 'phone', sk: ['Funguje na mobile', 'Karty namiesto širokých tabuliek, menu so záložkami, nič nepreteká mimo obrazovky – na iPhone a iPade v štýle iOS, na Androide aj na skladacích telefónoch.'], en: ['Works on a phone', 'Cards instead of wide tables, a tab menu, nothing running off the screen – iOS-style on iPhone and iPad, on Android and on foldables too.'] },
     { icon: 'shield', sk: ['Súkromné', 'Žiadne sledovanie, žiadne zbieranie údajov. Nastavenia ostávajú v tvojom prehliadači.'], en: ['Private', 'No tracking, no data collected. Settings stay in your browser.'] },
   ];
   return (
@@ -521,6 +521,44 @@ function Features({ accent, setAccent }) {
               </article>
             );
           })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const SCHOOLS = [
+  ['is.stuba.sk', 'Slovenská technická univerzita v Bratislave', 'Slovak University of Technology in Bratislava'],
+  ['is.mendelu.cz', 'Mendelova univerzita v Brne', 'Mendel University in Brno'],
+  ['is.czu.cz', 'Česká zemědělská univerzita v Praze', 'Czech University of Life Sciences Prague'],
+  ['insis.vse.cz', 'Vysoká škola ekonomická v Praze', 'Prague University of Economics and Business'],
+  ['is.uniag.sk', 'Slovenská poľnohospodárska univerzita v Nitre', 'Slovak University of Agriculture in Nitra'],
+  ['is.tuzvo.sk', 'Technická univerzita vo Zvolene', 'Technical University in Zvolen'],
+  ['is.euba.sk', 'Ekonomická univerzita v Bratislave', 'University of Economics in Bratislava'],
+  ['is.paneurouni.com', 'Paneurópska vysoká škola', 'Pan-European University'],
+  ['is.vskk.cz', 'Vysoká škola kreativní komunikace', 'Prague School of Creative Communication'],
+];
+
+// Supported schools: every UIS by IS4U that BetterUis runs on (hosts.js)
+function Schools() {
+  const lang = useLang();
+  return (
+    <section className="section" id="skoly">
+      <div className="wrap">
+        <h2><T sk="Podporované školy" en="Supported schools" /></h2>
+        <p className="section-lead">
+          <T
+            sk="BetterUis funguje na UIS týchto škôl – každá má v hlavičke svoje logo (so súhlasom školy) a svoju farbu."
+            en="BetterUis works on the UIS of these schools – each shows its own logo in the header (with the school's permission) and its own colour."
+          />
+        </p>
+        <div className="features">
+          {SCHOOLS.map(([host, sk, en]) => (
+            <article className="feature" key={host}>
+              <h3>{lang === 'en' ? en : sk}</h3>
+              <p><a className="text-link" href={`https://${host}`}>{host}</a></p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -588,7 +626,7 @@ function Install() {
             <ol>
               <li><T sk="Otvor BetterUis v Chrome Web Store." en="Open BetterUis in the Chrome Web Store." /></li>
               <li><T sk="Klikni na „Pridať do prehliadača Chrome“." en="Click “Add to Chrome”." /></li>
-              <li><T sk="Pripni si ho na lištu a otvor is.stuba.sk." en="Pin it in the toolbar and open is.stuba.sk." /></li>
+              <li><T sk="Pripni si ho na lištu a otvor UIS svojej školy, napr. is.stuba.sk." en="Pin it in the toolbar and open your school's UIS, e.g. is.stuba.sk." /></li>
             </ol>
             {STORE_LIVE ? (
               <a className="text-link" href={STORE_URL}><T sk="Otvoriť v Chrome Web Store →" en="Open in the Chrome Web Store →" /></a>
@@ -641,8 +679,12 @@ function Install() {
 
 const FAQ = [
   {
-    sk: ['Je to oficiálny produkt STU?', 'Nie. BetterUis je neoficiálny, nezávislý projekt študenta. Nevytvorila ho STU ani dodávateľ informačného systému a nie je s nimi spojený.'],
-    en: ['Is this an official STU product?', "No. BetterUis is an unofficial, independent project by a student. It is not made by or affiliated with STU or the information system's vendor."],
+    sk: ['Je to oficiálny produkt STU?', 'Nie. BetterUis je neoficiálny, nezávislý projekt študenta. Nevytvorila ho STU, iná škola ani dodávateľ informačného systému a nie je s nimi spojený.'],
+    en: ['Is this an official STU product?', "No. BetterUis is an unofficial, independent project by a student. It is not made by or affiliated with STU, any other school or the information system's vendor."],
+  },
+  {
+    sk: ['Funguje aj na mojej škole?', 'Áno, ak tvoja škola používa UIS od IS4U. BetterUis funguje na is.stuba.sk, is.mendelu.cz, is.czu.cz, insis.vse.cz, is.uniag.sk, is.tuzvo.sk, is.euba.sk, is.paneurouni.com a is.vskk.cz. Každá škola má svoje logo (so súhlasom školy) aj svoju farbu zvýraznenia.'],
+    en: ['Does it work at my school?', "Yes, if your school uses UIS by IS4U. BetterUis works on is.stuba.sk, is.mendelu.cz, is.czu.cz, insis.vse.cz, is.uniag.sk, is.tuzvo.sk, is.euba.sk, is.paneurouni.com and is.vskk.cz. Every school shows its own logo (with its permission) and gets its own accent colour."],
   },
   {
     sk: ['Vidí moje známky alebo správy?', 'Stránky upravuje priamo v tvojom prehliadači, ale nič neukladá ani nikam neposiela. Žiadne sledovanie, žiadne zbieranie údajov.'],
@@ -726,7 +768,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = lang === 'en' ? 'BetterUis – a modern look and dark mode for STU UIS (is.stuba.sk)' : 'BetterUis – moderný vzhľad a tmavý režim pre UIS STU (is.stuba.sk)';
+    document.title = lang === 'en' ? 'BetterUis – a modern look and dark mode for UIS (STU and other schools)' : 'BetterUis – moderný vzhľad a tmavý režim pre UIS (STU a ďalšie školy)';
   }, [lang]);
 
   useEffect(() => {
@@ -795,6 +837,7 @@ export default function App() {
         <Hero />
         <BeforeAfter />
         <Features accent={accent} setAccent={setAccent} />
+        <Schools />
         <Install />
         <MobileApp />
         <Faq />

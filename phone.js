@@ -1,4 +1,4 @@
-// Phone layout (max-width 760px in style.css). The UIS header (logo, name
+// Phone layout (max-width 760px, touch tablets up to 1180px, in style.css). The UIS header (logo, name
 // day, date, icon row, user name) and the breadcrumb bar took ~230px before
 // any content; here they become:
 //   - a slim sticky bar: back, the page's own name, search, menu
@@ -15,7 +15,7 @@
 (function () {
   'use strict';
 
-  const PHONE = window.matchMedia('(max-width: 760px)');
+  const PHONE = window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px)');
 
   const TEXT = {
     sk: { home: 'Domov', timetable: 'Rozvrh', portal: 'Portál', records: 'Záznamník', docs: 'Dokumenty', back: 'Späť', search: 'Hľadať', menu: 'Menu', close: 'Zavrieť', help: 'Nápoveda', where: 'Kde som', language: 'Jazyk', study: 'Štúdium', settings: 'BetterUis', view: 'Zobraziť', signin: 'Prihlásenie', now: 'Prebieha', today: 'Dnes', logical: 'Patrí logicky', other: 'Iné obdobie' },
@@ -29,6 +29,15 @@
     portal: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 13.431v2.569c0 2.398 -3.205 4 -7 4s-7 -1.602 -7 -4v-2.569l5.886 2.354a3 3 0 0 0 2.011 .078l.217 -.078zm2 -2.955l-8.629 3.452a1 1 0 0 1 -.742 0l-10 -4c-.839 -.335 -.839 -1.521 0 -1.856l10 -4a1 1 0 0 1 .245 -.064l.126 -.008l.126 .008a1 1 0 0 1 .245 .064l10.032 4.013l.108 .055l.099 .068l.088 .076l.075 .082l.035 .044l.073 .115l.052 .115l.034 .102l.025 .135l.006 .058l.002 6.065a1 1 0 0 1 -2 0z"/></svg>',
     help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
     chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg>',
+  };
+
+  // Apple tab bar: inactive tabs in outline, the active one filled (Tabler)
+  const TAB_OUTLINE = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg>',
+    portal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></svg>',
+    notes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -14"/><path d="M9 7l6 0"/><path d="M9 11l6 0"/><path d="M9 15l4 0"/></svg>',
+    'file-description': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M9 17h6"/><path d="M9 13h6"/></svg>',
   };
 
   // usermenu ids -> icons.js glyph (window.BetterAisIcons)
@@ -626,12 +635,13 @@
     const docs = popup.querySelector('a.item[href*="/dok_server/"]');
     const path = location.pathname;
     const items = [
-      { label: t.home, href: home, icon: icon('home'), on: /^\/auth\/(index\.pl)?$/.test(path) },
-      { label: t.timetable, href: timetableHref(popup, lang), icon: icon('calendar'), on: /^\/auth\/katalog\/rozvrhy_view\.pl/.test(path) },
-      { label: t.portal, href: `/auth/student/moje_studium.pl?lang=${lang}`, icon: SVG.portal, on: /^\/auth\/(student|studijni|elis\/student|ca)\//.test(path) && !/^\/auth\/student\/list\.pl/.test(path) },
-      { label: t.records, href: `/auth/student/list.pl?lang=${lang}`, icon: icon('notes'), on: /^\/auth\/student\/list\.pl/.test(path) },
-      { label: t.docs, href: docs ? docs.href : `/auth/dok_server/?lang=${lang}`, icon: icon('file-description'), on: /^\/auth\/dok_server\//.test(path), badge: docs && clean(docs.querySelector('.badge')) },
+      { label: t.home, href: home, icon: icon('home'), glyph: 'home', on: /^\/auth\/(index\.pl)?$/.test(path) },
+      { label: t.timetable, href: timetableHref(popup, lang), icon: icon('calendar'), glyph: 'calendar', on: /^\/auth\/katalog\/rozvrhy_view\.pl/.test(path) },
+      { label: t.portal, href: `/auth/student/moje_studium.pl?lang=${lang}`, icon: SVG.portal, glyph: 'portal', on: /^\/auth\/(student|studijni|elis\/student|ca)\//.test(path) && !/^\/auth\/student\/list\.pl/.test(path) },
+      { label: t.records, href: `/auth/student/list.pl?lang=${lang}`, icon: icon('notes'), glyph: 'notes', on: /^\/auth\/student\/list\.pl/.test(path) },
+      { label: t.docs, href: docs ? docs.href : `/auth/dok_server/?lang=${lang}`, icon: icon('file-description'), glyph: 'file-description', on: /^\/auth\/dok_server\//.test(path), badge: docs && clean(docs.querySelector('.badge')) },
     ];
+    const apple = document.documentElement.getAttribute('data-platform') === 'apple';
     const bar = el('nav', '');
     bar.id = 'ba-ptabs';
     bar.setAttribute('aria-label', t.menu);
@@ -639,7 +649,7 @@
       const a = el('a', 'ba-ptab' + (item.on ? ' is-on' : ''));
       a.href = item.href;
       if (item.on) a.setAttribute('aria-current', 'page');
-      const ico = markup(el('span', 'ba-ptab-icon'), item.icon);
+      const ico = markup(el('span', 'ba-ptab-icon'), apple && !item.on ? TAB_OUTLINE[item.glyph] : item.icon);
       if (item.badge && item.badge !== '0') ico.append(el('span', 'ba-ptab-badge', item.badge));
       a.append(ico, el('span', 'ba-ptab-label', item.label));
       bar.append(a);
@@ -719,12 +729,18 @@
       return logo;
     }
     logo.append(mark.cloneNode(true));
+    const schoolLogo = left.querySelector('.ba-school-logo');
     const mask = getComputedStyle(left, '::after').maskImage || getComputedStyle(left, '::after').webkitMaskImage;
-    if (mask && mask !== 'none') {
+    if (schoolLogo) {
+      logo.append(schoolLogo.cloneNode(true));
+    } else if (mask && mask !== 'none') {
       const stu = el('span', 'ba-pbar-stu');
       stu.style.setProperty('-webkit-mask-image', mask);
       stu.style.setProperty('mask-image', mask);
       logo.append(stu);
+    } else {
+      const school = window.BetterAisHosts && window.BetterAisHosts.school(location.hostname);
+      if (school) logo.append(el('span', 'ba-pbar-school', school.short));
     }
     return logo;
   }
@@ -892,7 +908,7 @@
   const BAR_TOP = 54;
 
   function snapSkeleton() {
-    if (window.innerWidth > 760 || document.documentElement.classList.contains('ba-arrive-wait')) return;
+    if (!PHONE.matches || document.documentElement.classList.contains('ba-arrive-wait')) return;
     const items = [];
     const bottom = BAR_TOP + window.innerHeight;
     const pageBg = getComputedStyle(document.body).backgroundColor;
@@ -1116,7 +1132,7 @@
     // back (without a slide).
     let phone = false;
     phone = kept(PHONE_KEY) === '1';
-    if (!dir && !phone && !(window.screen && screen.width <= 760)) return;
+    if (!dir && !phone && !(window.screen && (screen.width <= 760 || (screen.width <= 1180 && matchMedia('(hover: none) and (pointer: coarse)').matches)))) return;
     if (document.documentElement.getAttribute('data-motion') === 'off') dir = null;
     // the content stays hidden until the cards, folds and bars are built
     // (no half-styled first paint), then slides in

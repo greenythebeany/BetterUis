@@ -1,7 +1,8 @@
-# BetterUis - STU UIS Visual Redesign
+# BetterUis - UIS Visual Redesign
 
-BetterUis is a browser extension that rebuilds the interface of the STU University Information System, UIS
-([is.stuba.sk](https://is.stuba.sk)). The site's own layout dates from the mid-2000s: fixed-width banner
+BetterUis is a browser extension that rebuilds the interface of UIS, the university information system by
+IS4U that runs at STU ([is.stuba.sk](https://is.stuba.sk)) and other Slovak and Czech universities (see
+[Supported schools](#supported-schools)). The site's own layout dates from the mid-2000s: fixed-width banner
 tables, hardcoded pixel widths, inline `font-size: 10px` cells and a maroon header graphic. This extension
 replaces that with a flat, modern intranet design in light and dark themes, without breaking any of the
 site's functionality.
@@ -73,14 +74,35 @@ Attendance as one card per subject with a 14-week strip instead of green ticks i
 ## Design direction
 
 The visual language is "flat modern intranet": real 1px borders instead of shadows, tight corner radii,
-generous whitespace, and restrained use of color. Roboto throughout, no monospace.
+generous whitespace, and restrained use of color. The device's own system font throughout, no monospace.
 
 The single most important rule is how the accent color is used. Almost every piece of content on UIS is a
 link, so coloring all links with the accent turns entire pages into a wall of one color. Instead, body links
 use normal text color, and the accent is reserved for items the site itself marks as important (wrapped in
 `<b>`), primary buttons, active tabs, and hover feedback.
 
-STU's own heritage maroon (`#7a1030`) is the default accent, and light mode is the default theme.
+At STU the default accent is STU's heritage maroon (`#7a1030`); at other schools it is the school's own
+UIS accent colour, darkened where needed so links stay readable. Light mode is the default theme.
+
+### Supported schools
+
+BetterUis runs on every UIS below. All of them share the same markup, so every feature works everywhere;
+Every school shows its own logo (used with its permission) next to the UIS logo; its colour parts follow
+the accent colour.
+
+| School | Address |
+|---|---|
+| Slovak University of Technology in Bratislava (STU) | [is.stuba.sk](https://is.stuba.sk) |
+| Mendel University in Brno (MENDELU) | [is.mendelu.cz](https://is.mendelu.cz) |
+| Czech University of Life Sciences Prague (ČZU) | [is.czu.cz](https://is.czu.cz) |
+| Prague University of Economics and Business (VŠE) | [insis.vse.cz](https://insis.vse.cz) |
+| Slovak University of Agriculture in Nitra (SPU) | [is.uniag.sk](https://is.uniag.sk) |
+| Technical University in Zvolen (TUZVO) | [is.tuzvo.sk](https://is.tuzvo.sk) |
+| Bratislava University of Economics and Business (EUBA) | [is.euba.sk](https://is.euba.sk) |
+| Pan-European University (PEVŠ) | [is.paneurouni.com](https://is.paneurouni.com) |
+| Prague School of Creative Communication (VŠKK) | [is.vskk.cz](https://is.vskk.cz) |
+
+The list lives in `hosts.js`; `node tools/expand-hosts.js` writes it into `manifest.json`.
 
 ---
 
@@ -211,7 +233,7 @@ Source and all versions: [BetterUis-App](https://github.com/greenythebeany/Bette
 2. Click **Add to Chrome** (Brave, Opera and Vivaldi show the same button; Edge first asks to
    **Allow extensions from other stores**).
 3. Click the puzzle-piece icon in the toolbar and pin **BetterUis**, so its settings are one click away.
-4. Open [is.stuba.sk](https://is.stuba.sk) - done.
+4. Open your school's UIS (e.g. [is.stuba.sk](https://is.stuba.sk)) - done.
 
 The browser keeps it up to date on its own.
 
@@ -219,7 +241,7 @@ The browser keeps it up to date on its own.
 
 1. Open [BetterUis on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/betteruis/) (on Android: open [this page](https://addons.mozilla.org/android/addon/betteruis/) in Firefox, or menu → Add-ons → search "BetterUis").
 2. Click **Add to Firefox** and confirm.
-3. Open [is.stuba.sk](https://is.stuba.sk) - done. Firefox keeps it up to date.
+3. Open your school's UIS (e.g. [is.stuba.sk](https://is.stuba.sk)) - done. Firefox keeps it up to date.
 
 ### Manual install from this repository
 
@@ -248,7 +270,7 @@ You should now have a folder with `manifest.json` directly inside it.
 2. Turn on **Developer mode** (switch in the top-right corner; in Edge it's on the left).
 3. Click **Load unpacked** and select the BetterUis folder (the one containing `manifest.json`).
 4. Click the puzzle-piece icon in the toolbar and pin **BetterUis**, so its settings are one click away.
-5. Open [is.stuba.sk](https://is.stuba.sk) - done.
+5. Open your school's UIS (e.g. [is.stuba.sk](https://is.stuba.sk)) - done.
 
 It stays installed across restarts. The browser may occasionally show a "developer mode extensions" warning
 on startup - that's normal for anything not from the store; just close it.
@@ -375,7 +397,7 @@ BetterUis/
 ├── popup.html        Popup interface (also the phone menu's settings page)
 ├── popup.js          Popup logic and messaging
 ├── licenses.html     Credits & licenses page
-├── fonts/            Roboto, Doto and Space Mono
+├── fonts/            Doto and Space Mono
 ├── icons/            Extension icons (16/32/48/128)
 └── tools/            Firefox autoload tool for manual installs
 ```
@@ -386,8 +408,9 @@ BetterUis/
 
 ## Notes and limitations
 
-- Runs only on `is.stuba.sk`, as declared in `manifest.json`.
-- Phones (up to 760px wide) get their own layout; the desktop layout starts above that.
+- Runs only on the UIS addresses in [Supported schools](#supported-schools), as declared in `manifest.json`.
+- Phones (up to 760px wide) and touch tablets without a mouse (iPad, iPad mini, up to 1180px) get the phone
+  layout; the desktop layout starts above that.
 - Slovak pages wrap the header row in `#ie1`, English pages use `#ie2`. Every header rule covers both,
   otherwise the English header loses its layout entirely.
 - Brave Shields blocks the site's `cookiebar.min.js`, since its URL carries `tracking=1&thirdparty=1`. The
@@ -398,8 +421,9 @@ BetterUis/
 
 ## Credits and licenses
 
-BetterUis is an independent, unofficial project and is not affiliated with or endorsed by STU. All
-third-party material it uses (Tabler Icons, the Roboto, Doto and Space Mono fonts, and the preset theme palettes) is free and
+BetterUis is an independent, unofficial project and is not affiliated with or endorsed by STU, IS4U or any other
+university. All
+third-party material it uses (Tabler Icons, the Doto and Space Mono fonts, and the preset theme palettes) is free and
 openly licensed. Sources, licenses and full license texts are in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and in the extension itself under **Credits & licenses**
 at the bottom of the popup (`licenses.html`).

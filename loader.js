@@ -32,7 +32,7 @@
   // Phone: the page slides (phone.js + style.css view transitions), so a
   // full cover would hide the slide. There the old page shows a slim
   // progress line at the top and the new page arrives uncovered.
-  const PHONE = window.matchMedia('(max-width: 760px)');
+  const PHONE = window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px)');
 
   let cover = null;
   let giveUpTimer = null;

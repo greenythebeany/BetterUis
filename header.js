@@ -156,7 +156,23 @@
     const left = header.querySelector('.left');
     if (!left || left.querySelector('.betterais-wordmark')) return;
     left.prepend(window.BetterAisDom.parseMarkup(wordmarkMarkup()));
+    addSchoolLogo(left);
     linkHome(left);
+  }
+
+  // a school that allowed its logo (hosts.js `logo`, logos.js) gets it where
+  // the STU mark sits; its colours follow the theme in style.css
+  function addSchoolLogo(left) {
+    const hosts = window.BetterAisHosts;
+    const school = hosts && hosts.school(location.hostname);
+    const svg = school && school.logo && window.BetterAisLogos && window.BetterAisLogos[school.id];
+    if (!svg || left.querySelector('.ba-school-logo')) return;
+    const logo = document.createElement('span');
+    logo.className = 'ba-school-logo';
+    logo.setAttribute('role', 'img');
+    logo.setAttribute('aria-label', (left.querySelector('[role="heading"]') || {}).textContent || school.short);
+    window.BetterAisDom.setMarkup(logo, svg);
+    left.append(logo);
   }
 
   // The UIS | STU logo goes home, like the house in the breadcrumb bar

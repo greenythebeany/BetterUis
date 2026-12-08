@@ -23,6 +23,7 @@ html.light-mode body {
   gap: clamp(16px, 4vw, 28px);
   padding: clamp(20px, 5vw, 40px) 16px;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 /* ---- header --------------------------------------------------------- */

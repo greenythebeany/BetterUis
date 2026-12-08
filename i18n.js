@@ -11,7 +11,7 @@
 
   const STRINGS = {
     en: {
-      brandSub: 'for is.stuba.sk',
+      brandSub: 'for UIS',
       theme: 'Theme',
       dark: 'Dark',
       light: 'Light',
@@ -21,12 +21,17 @@
       scheduleHint: 'Dark from {start} to {end}, light otherwise. Now: {now}.',
       scheduleSame: 'Start and end are the same - dark mode never turns on.',
       accent: 'Accent color',
+      accentSchool: "The school's own colour",
       presets: 'Preset themes',
       presetNone: 'None',
       language: 'Language',
       languageAuto: 'Auto',
       reload: 'Apply & reload page',
       footer: 'applies instantly — no flash on reload',
+      iconReport: 'Copy missing icons (for the developer)',
+      iconReportCopied: 'Copied – icon names and page path only, no personal data',
+      iconReportNone: 'All icons on this page are already redrawn',
+      iconReportNoPage: 'Open a UIS page first',
       icsButton: 'Export to calendar (.ics)',
       icsLoading: 'Loading timetable…',
       icsEmpty: 'No events found in the timetable.',
@@ -39,7 +44,7 @@
       printShort: 'Print',
       pdfHint: 'Choose "Save as PDF" as the destination.',
       pdfFileName: 'Timetable',
-      icsCalendarName: 'STU timetable',
+      icsCalendarName: 'UIS timetable',
       credits: 'Credits & licenses',
       uiStyle: 'Style',
       uiStyleDefault: 'Default',
@@ -49,6 +54,8 @@
       pfpShort: 'Profile photo',
       brandAisLabel: 'Back to AIS',
       brandAisHint: 'Shows the old AIS name in the header logo instead of UIS.',
+      originalIconsLabel: 'Original UIS icons',
+      originalIconsHint: 'Keeps the site\'s own coloured icons instead of the BetterUis set. The page reloads.',
       nothingUnlocked: 'Nothing style unlocked',
       nothingLocked: 'Nothing style hidden',
       accentLocked: 'The Nothing style always uses its own red accent.',
@@ -64,7 +71,7 @@
       peopleGroups: 'Who to search',
     },
     sk: {
-      brandSub: 'pre is.stuba.sk',
+      brandSub: 'pre UIS',
       theme: 'Téma',
       dark: 'Tmavá',
       light: 'Svetlá',
@@ -74,12 +81,17 @@
       scheduleHint: 'Tmavá od {start} do {end}, inak svetlá. Teraz: {now}.',
       scheduleSame: 'Začiatok a koniec sú rovnaké – tmavý režim sa nezapne.',
       accent: 'Farba zvýraznenia',
+      accentSchool: 'Farba školy',
       presets: 'Prednastavené témy',
       presetNone: 'Žiadna',
       language: 'Jazyk',
       languageAuto: 'Auto',
       reload: 'Použiť a obnoviť stránku',
       footer: 'prejaví sa okamžite — bez blikania pri načítaní',
+      iconReport: 'Skopírovať chýbajúce ikony (pre vývojára)',
+      iconReportCopied: 'Skopírované – iba názvy ikon a cesta stránky, žiadne osobné údaje',
+      iconReportNone: 'Všetky ikony na tejto stránke sú už prekreslené',
+      iconReportNoPage: 'Najprv otvor stránku UIS',
       icsButton: 'Exportovať do kalendára (.ics)',
       icsLoading: 'Načítavam rozvrh…',
       icsEmpty: 'V rozvrhu sa nenašli žiadne akcie.',
@@ -92,7 +104,7 @@
       printShort: 'Tlač',
       pdfHint: 'Ako cieľ zvoľte „Uložiť ako PDF“.',
       pdfFileName: 'Rozvrh',
-      icsCalendarName: 'Rozvrh STU',
+      icsCalendarName: 'Rozvrh UIS',
       credits: 'Zdroje a licencie',
       uiStyle: 'Štýl',
       uiStyleDefault: 'Predvolený',
@@ -102,6 +114,8 @@
       pfpShort: 'Profilová fotka',
       brandAisLabel: 'Späť na AIS',
       brandAisHint: 'V logu v hlavičke ukáže starý názov AIS namiesto UIS.',
+      originalIconsLabel: 'Pôvodné ikony UIS',
+      originalIconsHint: 'Ponechá farebné ikony stránky namiesto sady BetterUis. Stránka sa obnoví.',
       nothingUnlocked: 'Štýl Nothing odomknutý',
       nothingLocked: 'Štýl Nothing skrytý',
       accentLocked: 'Štýl Nothing používa vždy vlastnú červenú farbu.',
@@ -117,7 +131,7 @@
       peopleGroups: 'Koho hľadať',
     },
     cs: {
-      brandSub: 'pro is.stuba.sk',
+      brandSub: 'pro UIS',
       theme: 'Motiv',
       dark: 'Tmavý',
       light: 'Světlý',
@@ -127,12 +141,17 @@
       scheduleHint: 'Tmavý od {start} do {end}, jinak světlý. Teď: {now}.',
       scheduleSame: 'Začátek a konec jsou stejné – tmavý režim se nezapne.',
       accent: 'Barva zvýraznění',
+      accentSchool: 'Barva školy',
       presets: 'Přednastavené motivy',
       presetNone: 'Žádný',
       language: 'Jazyk',
       languageAuto: 'Auto',
       reload: 'Použít a obnovit stránku',
       footer: 'projeví se okamžitě — bez blikání při načítání',
+      iconReport: 'Zkopírovat chybějící ikony (pro vývojáře)',
+      iconReportCopied: 'Zkopírováno – jen názvy ikon a cesta stránky, žádné osobní údaje',
+      iconReportNone: 'Všechny ikony na této stránce jsou už překreslené',
+      iconReportNoPage: 'Nejdřív otevři stránku UIS',
       icsButton: 'Exportovat do kalendáře (.ics)',
       icsLoading: 'Načítám rozvrh…',
       icsEmpty: 'V rozvrhu nebyly nalezeny žádné akce.',
@@ -145,7 +164,7 @@
       printShort: 'Tisk',
       pdfHint: 'Jako cíl zvolte „Uložit jako PDF“.',
       pdfFileName: 'Rozvrh',
-      icsCalendarName: 'Rozvrh STU',
+      icsCalendarName: 'Rozvrh UIS',
       credits: 'Zdroje a licence',
       uiStyle: 'Styl',
       uiStyleDefault: 'Výchozí',
@@ -155,6 +174,8 @@
       pfpShort: 'Profilová fotka',
       brandAisLabel: 'Zpět na AIS',
       brandAisHint: 'V logu v záhlaví zobrazí starý název AIS místo UIS.',
+      originalIconsLabel: 'Původní ikony UIS',
+      originalIconsHint: 'Ponechá barevné ikony stránky místo sady BetterUis. Stránka se obnoví.',
       nothingUnlocked: 'Styl Nothing odemčen',
       nothingLocked: 'Styl Nothing skryt',
       accentLocked: 'Styl Nothing používá vždy vlastní červenou barvu.',
@@ -175,10 +196,14 @@
   // The URL usually says (UIS separates params with ';'); otherwise UIS only
   // shows flags for the languages you're NOT in, so the missing one is it.
   function pageLanguage() {
-    if (typeof document === 'undefined' || !/(^|\.)stuba\.sk$/.test(location.hostname)) return null;
+    if (typeof document === 'undefined') return null;
+    const hosts = window.BetterAisHosts;
+    if (hosts ? !hosts.isUis(location.hostname) : !/(^|\.)stuba\.sk$/.test(location.hostname)) return null;
     const pattern = /[?;&]lang=(sk|en|cz)\b/;
     const fromUrl = pattern.exec(location.href);
     if (fromUrl) return fromUrl[1];
+    const tag = { sk: 'sk', cs: 'cz', en: 'en' }[(document.documentElement.lang || '').slice(0, 2)];
+    if (tag) return tag;
     const offered = new Set(Array.from(document.querySelectorAll('#vlajky a'))
       .map((a) => (pattern.exec(a.getAttribute('href') || '') || [])[1])
       .filter(Boolean));

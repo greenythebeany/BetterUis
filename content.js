@@ -6,7 +6,35 @@
 
   const root = document.documentElement;
   const DEFAULT_THEME = 'light';
-  const DEFAULT_LINK = '#7a1030'; // STU's own heritage maroon
+  const hosts = window.BetterAisHosts;
+  const school = hosts && hosts.school(location.hostname);
+  // STU keeps its heritage maroon; other schools start from their own accent,
+  // which UIS puts on <html style="--accent-color: ...">, or a neutral blue
+  const siteAccent = (root.style.getPropertyValue('--accent-color') || '').trim();
+  const DEFAULT_LINK = !hosts ? '#7a1030'
+    : school && school.link ? readableLink(school.link)
+      : /^#[0-9a-f]{6}$/i.test(siteAccent) ? readableLink(siteAccent) : hosts.defaultLink(location.hostname);
+  // a school accent is a brand colour, not always a text colour (MENDELU's
+  // light green reads 2:1 on white): darkened until links reach 4.5:1
+  function readableLink(hex) {
+    let rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    const lum = (c) => c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); })
+      .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+    for (let i = 0; i < 20 && 1.05 / (lum(rgb) + 0.05) < 4.5; i++) rgb = rgb.map((v) => Math.round(v * 0.9));
+    return '#' + rgb.map((v) => v.toString(16).padStart(2, '0')).join('');
+  }
+  // no hosts.js (an older Android app build injects a fixed file list): STU
+  root.setAttribute('data-school', school ? school.id : hosts ? 'other' : 'stuba');
+  if (school && school.logo && window.BetterAisLogos && window.BetterAisLogos[school.id]) root.setAttribute('data-logo', '');
+  // Apple devices get the iOS-flavoured variant (hairlines, no tab pill),
+  // Android keeps the Material one - see [data-platform] in style.css
+  (function () {
+    const ua = navigator.userAgent || '';
+    const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    const platform = /android/i.test(ua) ? 'android'
+      : /iphone|ipad|ipod|mac/i.test(ua + ' ' + p) ? 'apple' : 'other';
+    root.setAttribute('data-platform', platform);
+  })();
   const DEFAULT_FORCED = ''; // empty = no preset, use theme+linkColor below
   // Dark-mode schedule: off by default, 22:00 -> 06:00 when switched on.
   const DEFAULT_SCHEDULE = { enabled: false, start: '22:00', end: '06:00' };
@@ -74,6 +102,25 @@
   }
   applyBrand();
 
+  // Icons: BetterUis's own set (default) or the site's original artwork
+  // (html[data-icons="original"]; icons.js then leaves every icon alone).
+  const CACHE_ICONS_KEY = 'betterais:originalIcons';
+  let originalIcons = false;
+  try {
+    originalIcons = localStorage.getItem(CACHE_ICONS_KEY) === 'true';
+  } catch (_) {
+    // keep the default
+  }
+  function applyIcons() {
+    root.setAttribute('data-icons', originalIcons ? 'original' : 'betteruis');
+    try {
+      localStorage.setItem(CACHE_ICONS_KEY, String(originalIcons));
+    } catch (_) {
+      // not fatal
+    }
+  }
+  applyIcons();
+
   // Profilová fotka switch (popup): the header photo, shown by default.
   // Lands on <html> at document_start so the photo never flashes either way.
   const CACHE_PFP_KEY = 'betterais:showPfp';
@@ -138,6 +185,13 @@
     // as-is in light mode) so accent text stays legible against a dark
     // surface without needing every individual rule touched.
     root.style.setProperty('--link-raw', linkColor);
+    // a school whose accent is too dark on a dark page (EUBA navy) names a
+    // lighter one of its own colours for dark mode (hosts.js darkLink)
+    if (school && school.darkLink && !forcedTheme && linkColor.toLowerCase() === DEFAULT_LINK.toLowerCase()) root.style.setProperty('--link-dark', school.darkLink);
+    else root.style.removeProperty('--link-dark');
+    // school logos (logos.js) keep the school's colours until the user picks
+    // an accent or a preset of their own
+    root.toggleAttribute('data-accent-custom', !!forcedTheme || linkColor.toLowerCase() !== DEFAULT_LINK.toLowerCase());
     // A preset theme (themes.css) overrides --bg/--surface/--ink/--link/etc
     // via html[data-theme="<slug>"] - setting or clearing this attribute is
     // the only thing needed to switch a preset on/off, since that file's
@@ -199,6 +253,9 @@
   }
 
   let theme = DEFAULT_THEME;
+  // no stored pick, or the old default maroon (saved by anyone who clicked
+  // it): the school's own colour
+  const pickedLink = (c) => (c && c.toLowerCase() !== '#7a1030' ? c : DEFAULT_LINK);
   let linkColor = DEFAULT_LINK;
   let forcedTheme = DEFAULT_FORCED;
   let schedule = DEFAULT_SCHEDULE;
@@ -206,7 +263,7 @@
   try {
     uiStyle = localStorage.getItem(CACHE_STYLE_KEY) || DEFAULT_STYLE;
     theme = localStorage.getItem(CACHE_THEME_KEY) || DEFAULT_THEME;
-    linkColor = localStorage.getItem(CACHE_LINK_KEY) || DEFAULT_LINK;
+    linkColor = pickedLink(localStorage.getItem(CACHE_LINK_KEY));
     forcedTheme = localStorage.getItem(CACHE_FORCED_KEY) || DEFAULT_FORCED;
     schedule = normalizeSchedule(JSON.parse(localStorage.getItem(CACHE_SCHEDULE_KEY)));
   } catch (_) {
@@ -248,17 +305,19 @@
   render();
   syncScheduleTimer();
 
-  chrome.storage.local.get(['theme', 'linkColor', 'forcedTheme', 'schedule', 'uiStyle', 'animations', 'showPfp', 'ttAccent', 'brandAis'], (data) => {
+  chrome.storage.local.get(['theme', 'linkColor', 'forcedTheme', 'schedule', 'uiStyle', 'animations', 'showPfp', 'ttAccent', 'brandAis', 'originalIcons'], (data) => {
     animations = data.animations !== false;
     applyMotion();
     ttAccent = data.ttAccent === true;
     applyTtAccent();
     brandAis = data.brandAis === true;
     applyBrand();
+    originalIcons = data.originalIcons === true;
+    applyIcons();
     showPfp = data.showPfp !== false;
     applyPfp();
     theme = data.theme || DEFAULT_THEME;
-    linkColor = data.linkColor || DEFAULT_LINK;
+    linkColor = pickedLink(data.linkColor);
     forcedTheme = data.forcedTheme || DEFAULT_FORCED;
     schedule = normalizeSchedule(data.schedule);
     uiStyle = data.uiStyle || DEFAULT_STYLE;
@@ -267,9 +326,15 @@
     cache(theme, linkColor, forcedTheme, schedule, uiStyle);
   });
 
-  chrome.runtime.onMessage.addListener((message) => {
+  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    // popup: the colour its "school colour" swatch stands for
+    if (message && message.type === 'betteruis:default-link') {
+      sendResponse({ link: DEFAULT_LINK });
+      return undefined;
+    }
+    if (!message || message.type) return undefined;
     theme = message.theme || theme;
-    linkColor = message.linkColor || linkColor;
+    if (typeof message.linkColor === 'string') linkColor = pickedLink(message.linkColor);
     forcedTheme = message.forcedTheme === undefined ? forcedTheme : message.forcedTheme;
     if (message.schedule) schedule = normalizeSchedule(message.schedule);
     if (message.uiStyle) uiStyle = message.uiStyle;
@@ -284,6 +349,10 @@
     if (typeof message.brandAis === 'boolean') {
       brandAis = message.brandAis;
       applyBrand();
+    }
+    if (typeof message.originalIcons === 'boolean') {
+      originalIcons = message.originalIcons;
+      applyIcons();
     }
     if (typeof message.showPfp === 'boolean') {
       showPfp = message.showPfp;

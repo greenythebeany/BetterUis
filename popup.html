@@ -2,14 +2,11 @@
 <html>
 <head>
 <meta charset="UTF-8" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="themes.css">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --link: #7a1030;
-    --font-sans: 'Roboto', -apple-system, "Segoe UI", system-ui, Arial, sans-serif;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-mono: var(--font-sans); /* no monospace/terminal look anywhere */
     --radius: 8px;
     --radius-sm: 6px;
@@ -784,7 +781,7 @@
   <div class="brand">
     <span class="brand-dot"></span>
     <span class="brand-name">BetterUis</span>
-    <span class="brand-sub" data-i18n="brandSub">for is.stuba.sk</span>
+    <span class="brand-sub" data-i18n="brandSub">for UIS</span>
     <div class="lang-pick">
       <button type="button" id="langButton" class="reload-icon lang-button" data-i18n-title="language" title="Language" aria-haspopup="true" aria-expanded="false"></button>
       <div class="lang-menu" id="languageSwitch" hidden>
@@ -843,7 +840,7 @@
   <div class="card">
     <p class="card-title" data-i18n="accent">Accent color</p>
     <div class="color-grid" id="colorGrid">
-      <span class="color-option" style="background-color: #7a1030; color: #7a1030;" data-color="#7a1030"></span>
+      <span class="color-option is-school" style="background-color: #7a1030; color: #7a1030;" data-color="" data-i18n-title="accentSchool" title="School colour"></span>
       <span class="color-option" style="background-color: #dc2626; color: #dc2626;" data-color="#dc2626"></span>
       <span class="color-option" style="background-color: #f97316; color: #f97316;" data-color="#f97316"></span>
       <span class="color-option" style="background-color: #ca8a04; color: #ca8a04;" data-color="#ca8a04"></span>
@@ -903,6 +900,15 @@
       </label>
       <p class="schedule-hint" data-i18n="brandAisHint">Shows the old AIS name in the header logo instead of UIS.</p>
     </div>
+
+    <div class="schedule">
+      <label class="schedule-toggle">
+        <span class="schedule-label" data-i18n="originalIconsLabel">Original UIS icons</span>
+        <input type="checkbox" id="originalIconsEnabled" />
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <p class="schedule-hint" data-i18n="originalIconsHint">Keeps the site's own coloured icons instead of the BetterUis set. Applies after the page reloads.</p>
+    </div>
   </div>
 
   <div class="card">
@@ -912,7 +918,9 @@
 
   <div class="footer"><span data-i18n="footer">applies instantly — no flash on reload</span> · <span id="versionLabel"></span></div>
   <button type="button" class="credits-link" id="creditsLink" data-i18n="credits">Credits &amp; licenses</button>
+  <button type="button" class="credits-link" id="iconReport" data-i18n="iconReport">Copy missing icons (for the developer)</button>
 
+  <script src="hosts.js"></script>
   <script src="dom.js"></script>
   <script src="i18n.js"></script>
   <script src="update.js"></script>

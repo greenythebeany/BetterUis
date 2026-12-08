@@ -43,16 +43,23 @@ document.addEventListener('DOMContentLoaded', function () {
     const pfpEnabled = document.getElementById('pfpEnabled');
     const ttAccentEnabled = document.getElementById('ttAccentEnabled');
     const brandAisEnabled = document.getElementById('brandAisEnabled');
+    const originalIconsEnabled = document.getElementById('originalIconsEnabled');
     const accentHint = document.getElementById('accentHint');
     // Nothing style always uses Nothing red - must match nothing.css
     const NOTHING_RED = '#d71921';
-    let savedLink = '#7a1030';
+    // '' = the school's own colour (no stored pick): STU maroon, elsewhere
+    // the school's UIS accent - asked from the open tab (content.js)
+    let savedLink = '';
+    let schoolLink = '#7a1030';
+    // the old default, saved by anyone who clicked it: the school colour now
+    const LEGACY_DEFAULT = '#7a1030';
+    const schoolSwatch = document.querySelector('.color-option.is-school');
     let currentStyle = 'default';
 
     // The popup's own accent: Nothing red while that style is on, otherwise
     // the user's pick.
     function paintAccent() {
-        document.documentElement.style.setProperty('--link', currentStyle === 'nothing' ? NOTHING_RED : savedLink);
+        document.documentElement.style.setProperty('--link', currentStyle === 'nothing' ? NOTHING_RED : (savedLink || schoolLink));
     }
     const themeGrid = document.getElementById('themeGrid');
     const themeSwitch = document.getElementById('themeSwitch');
@@ -67,10 +74,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const langMenu = document.getElementById('languageSwitch');
 
     // flags for the language picker (top-right): the same flag images UIS
-    // shows in its own header, loaded from is.stuba.sk (not bundled - the
+    // shows in its own header, loaded from the UIS the popup was opened over
+    // (is.stuba.sk anywhere else; not bundled - the
     // site's artwork stays the site's). "auto" is a globe in the menu, while
     // the button shows the language auto resolved to + an A badge.
-    const flagImg = code => '<img class="flag" alt="" src="https://is.stuba.sk/img/flags/' + code + '.svg">';
+    const flagImg = code => '<img class="flag" alt="" data-flag-code="' + code + '" src="https://is.stuba.sk/img/flags/' + code + '.svg">';
     const FLAGS = {
         sk: flagImg('sk'),
         cs: flagImg('cz'),
@@ -344,10 +352,26 @@ document.addEventListener('DOMContentLoaded', function () {
     chrome.tabs.query({ active: true, lastFocusedWindow: true }, function (tabs) {
         const tab = (tabs || [])[0];
         tabLanguage = BetterAisI18n.languageFromUrl(tab && tab.url);
+        let tabHost = '';
+        try { tabHost = new URL(tab && tab.url).hostname; } catch (_) { /* not a web page */ }
+        if (BetterAisHosts.isUis(tabHost)) {
+            document.querySelectorAll('img.flag[data-flag-code]').forEach(img => {
+                img.src = 'https://' + tabHost + '/img/flags/' + img.dataset.flagCode + '.svg';
+            });
+        }
         if (tabLanguage && languageSetting === 'auto') applyLanguage('auto');
+        if (tab && BetterAisHosts.isUis(tabHost)) {
+            chrome.tabs.sendMessage(tab.id, { type: 'betteruis:default-link' }, function (response) {
+                if (chrome.runtime.lastError || !response || !response.link) return;
+                schoolLink = response.link;
+                schoolSwatch.style.backgroundColor = schoolLink;
+                schoolSwatch.style.color = schoolLink;
+                paintAccent();
+            });
+        }
     });
 
-    chrome.storage.local.get(['theme', 'linkColor', 'forcedTheme', 'schedule', 'uiLanguage', 'uiStyle', 'animations', 'showPfp', 'nothingUnlocked', 'ttAccent', 'brandAis'], function (data) {
+    chrome.storage.local.get(['theme', 'linkColor', 'forcedTheme', 'schedule', 'uiLanguage', 'uiStyle', 'animations', 'showPfp', 'nothingUnlocked', 'ttAccent', 'brandAis', 'originalIcons'], function (data) {
         // whoever is already using Nothing keeps it unlocked
         nothingUnlocked = data.nothingUnlocked === true || data.uiStyle === 'nothing';
         applyUnlock();
@@ -355,7 +379,8 @@ document.addEventListener('DOMContentLoaded', function () {
         pfpEnabled.checked = data.showPfp !== false;
         ttAccentEnabled.checked = data.ttAccent === true;
         brandAisEnabled.checked = data.brandAis === true;
-        const linkColor = data.linkColor || '#7a1030';
+        originalIconsEnabled.checked = data.originalIcons === true;
+        const linkColor = data.linkColor && data.linkColor.toLowerCase() !== LEGACY_DEFAULT ? data.linkColor : '';
         const forcedTheme = data.forcedTheme || '';
         const schedule = Object.assign({ enabled: false, start: '22:00', end: '06:00' }, data.schedule || {});
         manualTheme = data.theme || 'light';
@@ -420,6 +445,16 @@ document.addEventListener('DOMContentLoaded', function () {
         const brandAis = this.checked;
         chrome.storage.local.set({ brandAis });
         notifyContentScript({ brandAis });
+    });
+
+    // swapped icons can't be swapped back in place - the tab reloads
+    originalIconsEnabled.addEventListener('change', function () {
+        const originalIcons = this.checked;
+        chrome.storage.local.set({ originalIcons });
+        notifyContentScript({ originalIcons });
+        chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
+            if (tabs[0] && BetterAisHosts.isUis(new URL(tabs[0].url || 'about:blank').hostname)) chrome.tabs.reload(tabs[0].id);
+        });
     });
 
     pfpEnabled.addEventListener('change', function () {
@@ -521,7 +556,11 @@ document.addEventListener('DOMContentLoaded', function () {
         option.addEventListener('click', function () {
             const linkColor = this.dataset.color;
 
-            chrome.storage.local.set({ linkColor, forcedTheme: '' });
+            if (linkColor) chrome.storage.local.set({ linkColor, forcedTheme: '' });
+            else {
+                chrome.storage.local.remove('linkColor');
+                chrome.storage.local.set({ forcedTheme: '' });
+            }
             savedLink = linkColor;
             setPopupPreset('');
             paintAccent();
@@ -536,6 +575,29 @@ document.addEventListener('DOMContentLoaded', function () {
     // Credits & licenses page bundled with the extension (licenses.html)
     document.getElementById('creditsLink').addEventListener('click', function () {
         chrome.tabs.create({ url: chrome.runtime.getURL('licenses.html') });
+    });
+
+    // Icons BetterUis doesn't redraw yet on the open UIS page (icons.js
+    // answers): names and path only, so anyone - staff included - can send
+    // the list without sharing what's on the page.
+    const iconReport = document.getElementById('iconReport');
+    function flashReport(key) {
+        iconReport.textContent = t(key);
+        setTimeout(function () { iconReport.textContent = t('iconReport'); }, 3500);
+    }
+    iconReport.addEventListener('click', function () {
+        chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
+            if (!tabs[0]) return flashReport('iconReportNoPage');
+            chrome.tabs.sendMessage(tabs[0].id, { type: 'betteruis:missing-icons' }, function (report) {
+                if (chrome.runtime.lastError || !report) return flashReport('iconReportNoPage');
+                if (!report.icons.length) return flashReport('iconReportNone');
+                const lines = ['BetterUis ' + chrome.runtime.getManifest().version + ' – ' + report.host + report.path]
+                    .concat(report.icons.map(function (i) { return i.name + (i.count > 1 ? ' ×' + i.count : ''); }));
+                navigator.clipboard.writeText(lines.join('\n')).then(function () {
+                    flashReport('iconReportCopied');
+                }, function () { flashReport('iconReportNoPage'); });
+            });
+        });
     });
 
     // Apply & reload: reload the whole extension (re-reads every file from

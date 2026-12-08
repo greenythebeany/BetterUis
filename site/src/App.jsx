@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { BROWSER_ICONS } from './browsers.js';
-import { STORE_LIVE, STORE_URL, FIREFOX_LIVE, FIREFOX_URL, FIREFOX_ANDROID_URL, RELEASE_URL, ISSUES_URL, INSTALL_GUIDE_URL, REPO_URL, APP_REPO_URL, APP_APK_URL, APP_APK_VERSION } from './config.js';
+import { STORE_LIVE, STORE_URL, FIREFOX_LIVE, FIREFOX_URL, FIREFOX_ANDROID_URL, RELEASE_URL, ISSUES_URL, INSTALL_GUIDE_URL, REPO_URL, APP_REPO_URL, APP_APK_URL, APP_APK_VERSION, APP_IPA_URL, APP_IOS_GUIDE_URL } from './config.js';
 
 // extension version, read from ../manifest.json at build time (vite.config.js)
 // eslint-disable-next-line no-undef
@@ -192,6 +192,16 @@ function TopBar({ lang, setLang, theme, setTheme, motion, setMotion }) {
         <nav className="topnav" aria-label={lang === 'en' ? 'Sections' : 'Sekcie'}>
           <a href="#ukazka"><T sk="Pred a po" en="Before & after" /></a>
           <a href="#funkcie"><T sk="Funkcie" en="Features" /></a>
+          <a href="#skoly"><T sk="Školy" en="Schools" /></a>
+          <a href="#aplikacia" className="topnav-app">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="topnav-os">
+              <path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.87 3.23a11.4 11.4 0 0 0-9.82 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
+            </svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="topnav-os">
+              <path fill="currentColor" d="M16.37 12.6c-.02-2.3 1.88-3.41 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.23-.02 2.01-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.05-.51 2.68-1.28z" />
+            </svg>
+            <T sk="Aplikácia" en="App" />
+          </a>
           <a href="#instalacia"><T sk="Inštalácia" en="Install" /></a>
           <a href="#faq"><T sk="Otázky" en="FAQ" /></a>
         </nav>
@@ -594,16 +604,31 @@ function MobileApp() {
               </p>
               <a className="btn btn-primary" href={APP_APK_URL}><T sk={`Stiahnuť APK (v${APP_APK_VERSION})`} en={`Download APK (v${APP_APK_VERSION})`} /></a>
               <a className="text-link" href={APP_REPO_URL}><T sk="Zdrojový kód na GitHube →" en="Source code on GitHub →" /></a>
+              <p className="small muted">
+                <T
+                  sk="APK sťahuj len z tohto odkazu – z oficiálneho repozitára BetterUis-App na GitHube. Za súbory z akéhokoľvek iného zdroja (odkaz v e-maile, iný web, upravené verzie) nenesieme zodpovednosť a nemusia byť bezpečné."
+                  en="Only download the APK from this link – the official BetterUis-App repository on GitHub. We take no responsibility for files from any other source (a link in an email, another website, modified builds); they may not be safe."
+                />
+              </p>
             </article>
           )}
           {showIos && (
             <article className="install-card">
-              <span className="badge"><T sk="Pripravujeme" en="Coming later" /></span>
+              <span className="badge"><T sk="Prototyp" en="Prototype" /></span>
               <h3>iPhone a iPad</h3>
               <p>
                 <T
-                  sk="Verzia pre iOS príde po Androide. Dovtedy funguje BetterUis na počítači."
-                  en="The iOS version comes after Android. Until then BetterUis works on a computer."
+                  sk="Aplikácia zatiaľ nie je v App Store. Nainštaluješ ju zo súboru .ipa, ktorý podpíšeš vlastným Apple ID cez Sideloadly alebo AltStore – podľa návodu. S bezplatným Apple ID treba podpis obnoviť každých 7 dní."
+                  en="The app isn't on the App Store yet. You install it from an .ipa file that you sign with your own Apple ID in Sideloadly or AltStore – see the guide. With a free Apple ID the signature has to be renewed every 7 days."
+                />
+              </p>
+              <a className="btn btn-primary" href={APP_IPA_URL}><T sk={`Stiahnuť IPA (v${APP_APK_VERSION})`} en={`Download IPA (v${APP_APK_VERSION})`} /></a>
+              <a className="text-link" href={APP_IOS_GUIDE_URL}><T sk="Návod na inštaláciu →" en="Installation guide →" /></a>
+              <a className="text-link" href="https://sideloadly.io"><T sk="Sideloadly (sideloadly.io) →" en="Sideloadly (sideloadly.io) →" /></a>
+              <p className="small muted">
+                <T
+                  sk="Súbor sťahuj len z tohto odkazu – z oficiálneho repozitára BetterUis-App na GitHube. Za súbory z akéhokoľvek iného zdroja (odkaz v e-maile, iný web, upravené verzie) nenesieme zodpovednosť a nemusia byť bezpečné."
+                  en="Only download the file from this link – the official BetterUis-App repository on GitHub. We take no responsibility for files from any other source (a link in an email, another website, modified builds); they may not be safe."
                 />
               </p>
             </article>

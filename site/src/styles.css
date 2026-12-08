@@ -148,6 +148,22 @@ h3 {
   color: var(--ink);
 }
 
+.topnav-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.topnav-os {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.topnav-os + .topnav-os {
+  margin-right: 2px;
+}
+
 .topbar-tools {
   display: flex;
   gap: 8px;

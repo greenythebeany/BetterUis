@@ -982,3 +982,10 @@ html.still *::after {
 .steady-ghost {
   visibility: hidden;
 }
+
+/* language switch: a short, soft cross-fade (App.jsx setLang) */
+.lang-fade::view-transition-old(root),
+.lang-fade::view-transition-new(root) {
+  animation-duration: .32s;
+  animation-timing-function: var(--ease);
+}

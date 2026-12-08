@@ -14,6 +14,19 @@ function T({ sk, en }) {
   return useContext(LangContext) === 'en' ? en : sk;
 }
 
+// Both languages in one grid cell, the other one invisible: the block keeps
+// the height of the longer text, so switching language doesn't move what
+// comes after it (the hero buttons)
+function Steady({ sk, en }) {
+  const lang = useContext(LangContext);
+  return (
+    <span className="steady">
+      <span>{lang === 'en' ? en : sk}</span>
+      <span className="steady-ghost" aria-hidden="true">{lang === 'en' ? sk : en}</span>
+    </span>
+  );
+}
+
 function useLang() {
   return useContext(LangContext);
 }
@@ -261,9 +274,9 @@ function Hero() {
               <T sk="Nové v 6.0: BetterUis pre UIS deviatich škôl" en="New in 6.0: BetterUis for the UIS of nine schools" />
             </a>
           </p>
-          <h1><T sk="Informačný systém UIS, konečne moderný" en="The UIS information system, finally modern" /></h1>
+          <h1><Steady sk="Informačný systém UIS, konečne moderný" en="The UIS information system, finally modern" /></h1>
           <p className="lead">
-            <T
+            <Steady
               sk="BetterUis prekreslí UIS do čistého, súčasného dizajnu – na STU, MENDELU, ČZU, VŠE, SPU, TUZVO, EUBA, Paneurópskej VŠ aj VŠKK. Svetlá a tmavá téma, logo a farba tvojej školy, prehľadné tabuľky a rozloženie, ktoré funguje aj na mobile. Mení len to, ako stránky vyzerajú."
               en="BetterUis redraws UIS in a clean, current design – at STU, MENDELU, CZU, VSE, SPU, TUZVO, EUBA, Pan-European University and VSKK. Light and dark themes, your school's logo and colour, readable tables and a layout that works on a phone. It only changes how the pages look."
             />
@@ -272,6 +285,8 @@ function Hero() {
             <StoreButton />
             <a className="btn btn-ghost" href={RELEASE_URL}><T sk="Stiahnuť z GitHubu" en="Download from GitHub" /></a>
           </div>
+        </div>
+        <div className="hero-foot">
           <a className="text-link hero-source" href={REPO_URL}><T sk="Zdrojový kód na GitHube →" en="Source code on GitHub →" /></a>
           <PhoneNote />
           <p className="small muted">
@@ -862,6 +877,56 @@ function Footer() {
   );
 }
 
+// Language switch: the visible text decodes into the new language, Matrix
+// style - every letter runs through random glyphs and settles left to right.
+// Only text on screen is animated; the rest is already final.
+const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%&*+<>/=';
+let scrambleRun = 0;
+
+function scrambleText() {
+  const run = ++scrambleRun;
+  const nodes = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (!node.data.trim()) return NodeFilter.FILTER_REJECT;
+      const parent = node.parentElement;
+      if (!parent || parent.closest('script, style, svg, [aria-hidden="true"]')) return NodeFilter.FILTER_REJECT;
+      const box = parent.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > innerHeight || box.width === 0) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    },
+  });
+  while (walker.nextNode() && nodes.length < 400) {
+    const node = walker.currentNode;
+    nodes.push({ node, text: node.data, delay: Math.random() * 120 });
+  }
+  const duration = 520;
+  const start = performance.now();
+  const frame = (now) => {
+    if (run !== scrambleRun) return;
+    let busy = false;
+    for (const item of nodes) {
+      const { node, text } = item;
+      if (!node.isConnected) continue;
+      const t = Math.max(0, Math.min(1, (now - start - item.delay) / duration));
+      if (t >= 1) {
+        if (node.data !== text) node.data = text;
+        continue;
+      }
+      busy = true;
+      const settled = Math.floor(text.length * t);
+      let out = text.slice(0, settled);
+      for (let i = settled; i < text.length; i++) {
+        const ch = text[i];
+        out += /\s/.test(ch) ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      }
+      node.data = out;
+    }
+    if (busy) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
 export default function App() {
   const [lang, setLangState] = useState(initialLang);
   const [theme, setThemeState] = useState(() => document.documentElement.dataset.theme || 'light');
@@ -915,8 +980,9 @@ export default function App() {
   }, []);
 
   const setLang = (next) => {
-    setLangState(next);
+    flushSync(() => setLangState(next));
     writeStored('bu-lang', next);
+    if (!document.documentElement.classList.contains('still')) scrambleText();
   };
   // our own switch, like triptych.greenybeany.dev: animations run by default
   // (the system's reduce-motion setting is not consulted) and can be

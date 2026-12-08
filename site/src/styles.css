@@ -938,3 +938,14 @@ html.still *::after {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+/* theme switch: the new theme grows as a circle over the old one (App.jsx setTheme) */
+.theme-ripple::view-transition-old(root),
+.theme-ripple::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-ripple::view-transition-new(root) {
+  z-index: 1;
+}

@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { BROWSER_ICONS } from './browsers.js';
 import { STORE_LIVE, STORE_URL, FIREFOX_LIVE, FIREFOX_URL, FIREFOX_ANDROID_URL, RELEASE_URL, ISSUES_URL, INSTALL_GUIDE_URL, REPO_URL, APP_REPO_URL, APP_APK_URL, APP_APK_VERSION, APP_IPA_URL } from './config.js';
 
@@ -228,7 +229,7 @@ function TopBar({ lang, setLang, theme, setTheme, motion, setMotion }) {
           <button
             type="button"
             className="icon-btn"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            onClick={(event) => setTheme(theme === 'dark' ? 'light' : 'dark', event.currentTarget)}
             aria-label={lang === 'en' ? 'Toggle light / dark theme' : 'Prepnúť svetlú / tmavú tému'}
           >
             {theme === 'dark' ? (
@@ -925,10 +926,32 @@ export default function App() {
     document.documentElement.classList.toggle('still', !next);
     writeStored('bu-motion', next ? 'on' : 'off');
   };
-  const setTheme = (next) => {
-    setThemeState(next);
-    document.documentElement.dataset.theme = next;
-    writeStored('bu-theme', next);
+  // the new theme spreads as a circle from the theme button (View
+  // Transitions); instant without animations or where unsupported
+  const setTheme = (next, from) => {
+    const apply = () => {
+      flushSync(() => setThemeState(next));
+      document.documentElement.dataset.theme = next;
+      writeStored('bu-theme', next);
+    };
+    const root = document.documentElement;
+    if (!from || !document.startViewTransition || root.classList.contains('still')) {
+      apply();
+      return;
+    }
+    const box = from.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add('theme-ripple');
+    const transition = document.startViewTransition(apply);
+    transition.ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' },
+      );
+    });
+    transition.finished.finally(() => root.classList.remove('theme-ripple'));
   };
 
   return (

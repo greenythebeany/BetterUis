@@ -181,6 +181,12 @@ the login page.
 For Chromium browsers, install BetterUis from the [Chrome Web Store](https://chromewebstore.google.com/detail/lglhfnbkijbilfglhmmfinbommhcgcdc) - one click, and
 it updates itself. Firefox (computer and Android) installs it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/betteruis/) the same way.
 
+> [!WARNING]
+> **Install only from the official sources:** the Chrome Web Store, Firefox Add-ons, this repository,
+> [BetterUis-App](https://github.com/greenythebeany/BetterUis-App) or [betteruis.greenybeany.dev](https://betteruis.greenybeany.dev).
+> Never install a "new version" from a link in an email or message. A copy with altered code could read
+> UIS pages, including what you type when signing in. Updates arrive automatically from the store, never by email.
+
 | Browser | Works | How to install |
 |---|---|---|
 | Chrome, Brave, Edge, Opera, Vivaldi (desktop) | ✅ | [Chrome Web Store](https://chromewebstore.google.com/detail/lglhfnbkijbilfglhmmfinbommhcgcdc), updates automatically |

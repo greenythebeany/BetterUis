@@ -649,6 +649,10 @@ const FAQ = [
     en: ['Does it see my grades or messages?', 'It restyles the pages inside your browser, but nothing is saved or sent anywhere. There is no tracking and no data collection.'],
   },
   {
+    sk: ['Odkiaľ ho bezpečne nainštalovať?', 'Iba z Chrome Web Store, Firefox Add-ons alebo z tejto stránky a github.com/greenythebeany. Nikdy neinštaluj „novú verziu“ z odkazu v e-maile alebo správe – kópia s pozmeneným kódom by mohla čítať obsah UIS aj prihlasovacie údaje. Aktualizácie prichádzajú automaticky z obchodu, nikdy e-mailom.'],
+    en: ['Where is it safe to install from?', 'Only from the Chrome Web Store, Firefox Add-ons, or this site and github.com/greenythebeany. Never install a "new version" from a link in an email or message – a copy with altered code could read UIS pages, including your sign-in details. Updates arrive automatically from the store, never by email.'],
+  },
+  {
     sk: ['Ako zapnúť tmavý režim v UIS STU?', 'Nainštaluj BetterUis pre Chrome, Brave, Edge alebo Firefox a v jeho okne vyber tému Tmavá, prípadne zapni tmavý režim podľa času.'],
     en: ['How do I turn on dark mode in STU UIS?', 'Install BetterUis for Chrome, Brave, Edge or Firefox and pick the Dark theme in its popup, or let dark mode switch on by time of day.'],
   },

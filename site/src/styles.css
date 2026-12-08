@@ -628,6 +628,73 @@ h1 {
   margin-top: 14px;
 }
 
+/* app cards: same rows in both (badge, title, text, button, links, note),
+   so the download buttons line up */
+.app-install {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 0;
+}
+
+.app-install .install-card {
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  align-content: start;
+  justify-items: start;
+}
+
+.app-install .install-card h3 {
+  margin: 0;
+}
+
+.app-install .install-card > p {
+  margin: 12px 0 20px;
+}
+
+.card-links {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  margin-top: 14px;
+}
+
+.app-install .install-card > p.small {
+  margin: 14px 0 0;
+}
+
+/* iPhone install guide under the app cards */
+.guide {
+  max-width: 760px;
+  margin-top: 40px;
+  scroll-margin-top: 80px;
+}
+
+.guide h4 {
+  margin: 28px 0 8px;
+}
+
+.guide ol,
+.guide ul {
+  padding-left: 22px;
+}
+
+.guide li {
+  margin: 6px 0;
+}
+
+.guide-warn {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent, #7a1030);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.guide-warn ul {
+  margin: 8px 0 0;
+}
+
 /* ---- faq ---- */
 details {
   border-bottom: 1px solid var(--line);
@@ -801,6 +868,10 @@ details p {
   .features,
   .install {
     grid-template-columns: 1fr;
+  }
+
+  .app-install .install-card + .install-card {
+    margin-top: 16px;
   }
 
   .btn {

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { BROWSER_ICONS } from './browsers.js';
-import { STORE_LIVE, STORE_URL, FIREFOX_LIVE, FIREFOX_URL, FIREFOX_ANDROID_URL, RELEASE_URL, ISSUES_URL, INSTALL_GUIDE_URL, REPO_URL, APP_REPO_URL, APP_APK_URL, APP_APK_VERSION, APP_IPA_URL, APP_IOS_GUIDE_URL } from './config.js';
+import { STORE_LIVE, STORE_URL, FIREFOX_LIVE, FIREFOX_URL, FIREFOX_ANDROID_URL, RELEASE_URL, ISSUES_URL, INSTALL_GUIDE_URL, REPO_URL, APP_REPO_URL, APP_APK_URL, APP_APK_VERSION, APP_IPA_URL } from './config.js';
 
 // extension version, read from ../manifest.json at build time (vite.config.js)
 // eslint-disable-next-line no-undef
@@ -591,7 +591,7 @@ function MobileApp() {
             en="We're building BetterUis as an app: the same design, sign-in through UIS, pull to refresh and later an offline timetable. Free and unofficial – it is not an STU app."
           />
         </p>
-        <div className="install">
+        <div className="install app-install">
           {showAndroid && (
             <article className="install-card">
               <span className="badge"><T sk="Prototyp" en="Prototype" /></span>
@@ -603,7 +603,9 @@ function MobileApp() {
                 />
               </p>
               <a className="btn btn-primary" href={APP_APK_URL}><T sk={`Stiahnuť APK (v${APP_APK_VERSION})`} en={`Download APK (v${APP_APK_VERSION})`} /></a>
-              <a className="text-link" href={APP_REPO_URL}><T sk="Zdrojový kód na GitHube →" en="Source code on GitHub →" /></a>
+              <div className="card-links">
+                <a className="text-link" href={APP_REPO_URL}><T sk="Zdrojový kód na GitHube →" en="Source code on GitHub →" /></a>
+              </div>
               <p className="small muted">
                 <T
                   sk="APK sťahuj len z tohto odkazu – z oficiálneho repozitára BetterUis-App na GitHube. Za súbory z akéhokoľvek iného zdroja (odkaz v e-maile, iný web, upravené verzie) nenesieme zodpovednosť a nemusia byť bezpečné."
@@ -623,8 +625,10 @@ function MobileApp() {
                 />
               </p>
               <a className="btn btn-primary" href={APP_IPA_URL}><T sk={`Stiahnuť IPA (v${APP_APK_VERSION})`} en={`Download IPA (v${APP_APK_VERSION})`} /></a>
-              <a className="text-link" href={APP_IOS_GUIDE_URL}><T sk="Návod na inštaláciu →" en="Installation guide →" /></a>
-              <a className="text-link" href="https://sideloadly.io"><T sk="Sideloadly (sideloadly.io) →" en="Sideloadly (sideloadly.io) →" /></a>
+              <div className="card-links">
+                <a className="text-link" href="#iphone-navod"><T sk="Návod na inštaláciu →" en="Installation guide →" /></a>
+                <a className="text-link" href="https://sideloadly.io"><T sk="Sideloadly (sideloadly.io) →" en="Sideloadly (sideloadly.io) →" /></a>
+              </div>
               <p className="small muted">
                 <T
                   sk="Súbor sťahuj len z tohto odkazu – z oficiálneho repozitára BetterUis-App na GitHube. Za súbory z akéhokoľvek iného zdroja (odkaz v e-maile, iný web, upravené verzie) nenesieme zodpovednosť a nemusia byť bezpečné."
@@ -634,8 +638,80 @@ function MobileApp() {
             </article>
           )}
         </div>
+        {showIos && <IphoneGuide />}
       </div>
     </section>
+  );
+}
+
+const ITUNES_64 = 'https://www.apple.com/itunes/download/win64';
+const ITUNES_32 = 'https://www.apple.com/itunes/download/win32';
+// the iCloud installer sideloadly.io links to (web version, not Microsoft Store)
+const ICLOUD_WEB = 'https://updates.cdn-apple.com/2020/windows/001-39935-20200911-1A70AA56-F448-11EA-8CC0-99D41950005E/iCloudSetup.exe';
+
+// iPhone install guide (sideload with the user's own Apple ID), also in the
+// app repo as docs/ios-sideload.md
+function IphoneGuide() {
+  return (
+    <div className="guide" id="iphone-navod">
+      <h3><T sk="Ako nainštalovať BetterUis na iPhone" en="How to install BetterUis on an iPhone" /></h3>
+
+      <div className="guide-warn">
+        <strong><T sk="Skôr než začneš" en="Before you start" /></strong>
+        <ul>
+          <li><T sk="Súbor .ipa sťahuj iba z tlačidla vyššie – z oficiálneho repozitára BetterUis-App na GitHube. Nikdy z odkazu v e-maile, správe alebo z iného webu. Za súbory z iných zdrojov nenesieme zodpovednosť." en="Only download the .ipa from the button above – the official BetterUis-App repository on GitHub. Never from a link in an email, a message or another website. We take no responsibility for files from other sources." /></li>
+          <li><T sk="Aplikácia je neoficiálny prototyp – nie je to aplikácia STU ani žiadnej školy a používaš ju na vlastnú zodpovednosť." en="The app is an unofficial prototype – it is not an app of STU or any school, and you use it at your own risk." /></li>
+          <li><T sk="S bezplatným Apple ID aplikácia funguje 7 dní, potom ju treba znova podpísať (údaje v nej ostanú). Naraz môžeš mať takto nainštalované najviac 3 aplikácie." en="With a free Apple ID the app works for 7 days, then it has to be signed again (its data stays). You can have at most 3 such apps installed at a time." /></li>
+          <li><T sk="Apple ID zadávaš do programu tretej strany (Sideloadly alebo AltStore), nie do BetterUis. Ak nechceš použiť svoje hlavné Apple ID, založ si na to druhé." en="You enter your Apple ID into a third-party program (Sideloadly or AltStore), not into BetterUis. If you'd rather not use your main Apple ID, create a second one for this." /></li>
+          <li><T sk="Programy Sideloadly a AltStore nie sú naše – sťahuj ich iba z ich oficiálnych stránok uvedených nižšie." en="Sideloadly and AltStore are not ours – only download them from their official websites listed below." /></li>
+        </ul>
+      </div>
+
+      <h4><T sk="Čo potrebuješ" en="What you need" /></h4>
+      <ul>
+        <li><T sk="Počítač s Windows 10 alebo 11 (ide aj Windows 7 SP1 s doplnkami) alebo Mac s macOS 10.12 a novším" en="A computer with Windows 10 or 11 (Windows 7 SP1 works with add-ons) or a Mac with macOS 10.12 or later" /></li>
+        <li><T sk="iPhone alebo iPad a USB kábel" en="An iPhone or iPad and a USB cable" /></li>
+        <li><T sk="Apple ID (bezplatné stačí)" en="An Apple ID (a free one is enough)" /></li>
+        <li>
+          <T sk="Iba Windows: iTunes a iCloud vo webovej verzii od Apple. Verzie z Microsoft Store Sideloadly nevidí – ak ich máš, najprv ich odinštaluj." en="Windows only: iTunes and iCloud in the web version from Apple. Sideloadly can't see the Microsoft Store versions – uninstall them first if you have them." />
+          {' '}<a href={ITUNES_64}>iTunes 64-bit</a> · <a href={ITUNES_32}>iTunes 32-bit</a> · <a href={ICLOUD_WEB}>iCloud</a>
+        </li>
+        <li>
+          <T sk="Sideloadly z oficiálnej stránky:" en="Sideloadly from its official website:" />
+          {' '}<a href="https://sideloadly.io">sideloadly.io</a> (<a href="https://sideloadly.io/SideloadlySetup64.exe">Windows 64-bit</a> · <a href="https://sideloadly.io/SideloadlySetup32.exe">Windows 32-bit</a> · <a href="https://sideloadly.io/SideloadlySetup.dmg">macOS</a>)
+        </li>
+      </ul>
+
+      <h4><T sk="Inštalácia cez Sideloadly" en="Installing with Sideloadly" /></h4>
+      <ol>
+        <li><T sk="Windows: nainštaluj iTunes a iCloud z odkazov vyššie a reštartuj počítač." en="Windows: install iTunes and iCloud from the links above and restart the computer." /></li>
+        <li><T sk="Nainštaluj Sideloadly a stiahni súbor .ipa tlačidlom vyššie." en="Install Sideloadly and download the .ipa with the button above." /></li>
+        <li><T sk="Pripoj iPhone káblom, odomkni ho a potvrď „Dôverovať tomuto počítaču“." en="Connect the iPhone with a cable, unlock it and confirm “Trust This Computer”." /></li>
+        <li><T sk="Spusti Sideloadly a pretiahni doň súbor .ipa." en="Open Sideloadly and drag the .ipa into it." /></li>
+        <li><T sk="Zadaj Apple ID a klikni Start. Ak sa pýta na heslo alebo dvojfaktorový kód, zadaj ich." en="Enter your Apple ID and click Start. If it asks for your password or a two-factor code, enter them." /></li>
+        <li><T sk="Na iPhone otvor Nastavenia → Všeobecné → Správa VPN a zariadení, vyber svoje Apple ID a daj Dôverovať." en="On the iPhone open Settings → General → VPN & Device Management, pick your Apple ID and tap Trust." /></li>
+        <li><T sk="iOS 16 a novší: zapni Nastavenia → Súkromie a bezpečnosť → Režim pre vývojárov. iPhone sa reštartuje, potom potvrď Zapnúť." en="iOS 16 and later: turn on Settings → Privacy & Security → Developer Mode. The iPhone restarts, then confirm Turn On." /></li>
+        <li><T sk="Otvor BetterUis a prihlás sa do UIS ako zvyčajne." en="Open BetterUis and sign in to UIS as usual." /></li>
+      </ol>
+      <p className="small muted">
+        <T sk="Po 7 dňoch: pripoj iPhone a v Sideloadly zopakuj kroky 4 a 5 s tým istým súborom. Novú verziu nainštaluješ rovnako, len s novým súborom .ipa. Ak Sideloadly iPhone nevidí, preinštaluj webovú verziu iTunes a iCloud, reštartuj počítač, nechaj iPhone odomknutý a znova potvrď Dôverovať. Ďalšia pomoc: " en="After 7 days: connect the iPhone and repeat steps 4 and 5 in Sideloadly with the same file. A new version installs the same way, just with the new .ipa. If Sideloadly can't see the iPhone, reinstall the web versions of iTunes and iCloud, restart the computer, keep the iPhone unlocked and tap Trust again. More help: " />
+        <a href="https://sideloadly.io/faq">sideloadly.io/faq</a>
+      </p>
+
+      <h4><T sk="Alternatíva: AltStore (obnovuje podpis sám)" en="Alternative: AltStore (renews the signature itself)" /></h4>
+      <p>
+        <T sk="AltStore z oficiálnej stránky " en="AltStore from its official website " />
+        <a href="https://altstore.io">altstore.io</a>
+        <T sk=" vie podpis obnovovať automaticky, keď je počítač s AltServerom zapnutý a iPhone je na tej istej Wi-Fi. Nainštaluj AltServer, cez jeho ikonu v lište nainštaluj do iPhonu AltStore, povoľ dôveru a Režim pre vývojárov ako vyššie, a potom v AltStore → My Apps → + vyber súbor .ipa." en=" can renew the signature automatically while the computer running AltServer is on and the iPhone is on the same Wi-Fi. Install AltServer, use its tray icon to install AltStore onto the iPhone, allow trust and Developer Mode as above, then pick the .ipa in AltStore → My Apps → +." />
+      </p>
+
+      <h4><T sk="Čo v iPhone verzii zatiaľ nie je" en="What the iPhone version doesn't have yet" /></h4>
+      <ul>
+        <li><T sk="Upozornenia na novú poštu a dokumenty – iOS takéto kontroly na pozadí nedovolí, zatiaľ len na Androide." en="Notifications about new mail and documents – iOS doesn't allow such background checks; Android only for now." /></li>
+        <li><T sk="Automatická kontrola aktualizácií – novú verziu stiahni tu a nainštaluj rovnakým postupom." en="Automatic update checks – download the new version here and install it the same way." /></li>
+        <li><T sk="Sťahovanie súborov – súbor z UIS (napr. PDF) sa otvorí priamo v aplikácii a odtiaľ ho môžeš zdieľať alebo uložiť." en="File downloads – a file from UIS (e.g. a PDF) opens right in the app, and you can share or save it from there." /></li>
+      </ul>
+    </div>
   );
 }
 
@@ -708,8 +784,8 @@ const FAQ = [
     en: ['Is this an official STU product?', "No. BetterUis is an unofficial, independent project by a student. It is not made by or affiliated with STU, any other school or the information system's vendor."],
   },
   {
-    sk: ['Funguje aj na mojej škole?', 'Áno, ak tvoja škola používa UIS od IS4U. BetterUis funguje na is.stuba.sk, is.mendelu.cz, is.czu.cz, insis.vse.cz, is.uniag.sk, is.tuzvo.sk, is.euba.sk, is.paneurouni.com a is.vskk.cz. Každá škola má svoje logo (so súhlasom školy) aj svoju farbu zvýraznenia.'],
-    en: ['Does it work at my school?', "Yes, if your school uses UIS by IS4U. BetterUis works on is.stuba.sk, is.mendelu.cz, is.czu.cz, insis.vse.cz, is.uniag.sk, is.tuzvo.sk, is.euba.sk, is.paneurouni.com and is.vskk.cz. Every school shows its own logo (with its permission) and gets its own accent colour."],
+    sk: ['Funguje aj na mojej škole?', 'Áno, ak tvoja škola používa UIS od IS4U. BetterUis funguje na is.stuba.sk, is.mendelu.cz, is.czu.cz, insis.vse.cz, is.uniag.sk, is.tuzvo.sk, is.euba.sk, is.paneurouni.com a is.vskk.cz. Každá škola má svoje logo aj svoju farbu zvýraznenia.'],
+    en: ['Does it work at my school?', "Yes, if your school uses UIS by IS4U. BetterUis works on is.stuba.sk, is.mendelu.cz, is.czu.cz, insis.vse.cz, is.uniag.sk, is.tuzvo.sk, is.euba.sk, is.paneurouni.com and is.vskk.cz. Every school shows its own logo and gets its own accent colour."],
   },
   {
     sk: ['Vidí moje známky alebo správy?', 'Stránky upravuje priamo v tvojom prehliadači, ale nič neukladá ani nikam neposiela. Žiadne sledovanie, žiadne zbieranie údajov.'],
@@ -720,8 +796,8 @@ const FAQ = [
     en: ['Where is it safe to install from?', 'Only from the Chrome Web Store, Firefox Add-ons, or this site and github.com/greenythebeany. Never install a "new version" from a link in an email or message – a copy with altered code could read UIS pages, including your sign-in details. Updates arrive automatically from the store, never by email.'],
   },
   {
-    sk: ['Ako zapnúť tmavý režim v UIS STU?', 'Nainštaluj BetterUis pre Chrome, Brave, Edge alebo Firefox a v jeho okne vyber tému Tmavá, prípadne zapni tmavý režim podľa času.'],
-    en: ['How do I turn on dark mode in STU UIS?', 'Install BetterUis for Chrome, Brave, Edge or Firefox and pick the Dark theme in its popup, or let dark mode switch on by time of day.'],
+    sk: ['Ako zapnúť tmavý režim v UIS?', 'Nainštaluj BetterUis pre Chrome, Brave, Edge alebo Firefox a v jeho okne vyber tému Tmavá, prípadne zapni tmavý režim podľa času.'],
+    en: ['How do I turn on dark mode in UIS?', 'Install BetterUis for Chrome, Brave, Edge or Firefox and pick the Dark theme in its popup, or let dark mode switch on by time of day.'],
   },
   {
     sk: ['Môže na UIS niečo pokaziť?', 'Mení len vzhľad – každý formulár, tlačidlo a odkaz robí to isté ako predtým. Ak by niečo vyzeralo zle, vypni rozšírenie a pôvodná stránka je späť.'],

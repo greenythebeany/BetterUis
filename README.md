@@ -87,7 +87,7 @@ UIS accent colour, darkened where needed so links stay readable. Light mode is t
 ### Supported schools
 
 BetterUis runs on every UIS below. All of them share the same markup, so every feature works everywhere;
-Every school shows its own logo (used with its permission) next to the UIS logo; its colour parts follow
+Every school shows its own logo next to the UIS logo; its colour parts follow
 the accent colour.
 
 | School | Address |

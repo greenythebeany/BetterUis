@@ -574,8 +574,8 @@ function Schools() {
         <h2><T sk="Podporované školy" en="Supported schools" /></h2>
         <p className="section-lead">
           <T
-            sk="BetterUis funguje na UIS týchto škôl – každá má v hlavičke svoje logo (so súhlasom školy) a svoju farbu."
-            en="BetterUis works on the UIS of these schools – each shows its own logo in the header (with the school's permission) and its own colour."
+            sk="BetterUis funguje na UIS týchto škôl – každá má v hlavičke svoje logo a svoju farbu."
+            en="BetterUis works on the UIS of these schools – each shows its own logo in the header and its own colour."
           />
         </p>
         <div className="features">

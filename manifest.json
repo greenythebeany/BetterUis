@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BetterUis",
-  "version": "6.0.2",
+  "version": "6.0.3",
   "description": "__MSG_extDescription__",
   "default_locale": "sk",
   "permissions": [
@@ -54,6 +54,7 @@
         "dom.js",
         "content.js",
         "loader.js",
+        "avatars.js",
         "icons.js",
         "mobile.js",
         "i18n.js",

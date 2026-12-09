@@ -11040,6 +11040,55 @@ html:is(.dark-mode, .light-mode) input.UISSuggestInfo {
   background-color: var(--surface) !important;
 }
 
+/* stand-in for UIS's stock photo: a drawn bust (clothes in the accent
+   colour) on an accent-tinted tile, same frame as a real photo */
+html:is(.dark-mode, .light-mode) .ba-avatar {
+  --av-bg-1: color-mix(in srgb, var(--link) 18%, #fff);
+  --av-bg-2: color-mix(in srgb, var(--link) 6%, #fff);
+  --av-skin: #efd3bf;
+  --av-shade: #ddb79e;
+  --av-hair: #3d2c28;
+  --av-cloth: var(--link);
+  display: inline-block;
+  width: 64px;
+  aspect-ratio: 5 / 6;
+  border-radius: var(--radius-sm);
+  background: radial-gradient(120% 90% at 50% 30%, var(--av-bg-2), var(--av-bg-1));
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+html.dark-mode .ba-avatar {
+  --av-bg-1: color-mix(in srgb, var(--link) 30%, #15121a);
+  --av-bg-2: color-mix(in srgb, var(--link) 48%, #2a2530);
+  --av-hair: #24191a;
+  --av-cloth: color-mix(in srgb, var(--link) 75%, #fff);
+}
+
+/* the stock photo itself never shows: until people.js swaps it, it is an
+   empty tinted tile */
+html:is(.dark-mode, .light-mode) img:is([src*="foto.pl?id=72516;"], [src$="foto.pl?id=72516"], [src*="foto.pl?id=4909;"], [src$="foto.pl?id=4909"]) {
+  object-position: -99999px 0;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--link) 12%, var(--surface));
+}
+
+html:is(.dark-mode, .light-mode) .ba-person-photo .ba-avatar {
+  display: block;
+  width: 240px;
+}
+
+html:is(.dark-mode, .light-mode) .ba-avatar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+html:is(.dark-mode, .light-mode) .ba-av-skin { fill: var(--av-skin); }
+html:is(.dark-mode, .light-mode) .ba-av-shade { fill: var(--av-shade); }
+html:is(.dark-mode, .light-mode) .ba-av-hair { fill: var(--av-hair); }
+html:is(.dark-mode, .light-mode) .ba-av-cloth { fill: var(--av-cloth); }
+
 /* profile card */
 html:is(.dark-mode, .light-mode) .ba-person {
   display: grid;
@@ -11175,7 +11224,7 @@ html:is(.dark-mode, .light-mode) .ba-person-notes {
     padding: 18px;
   }
 
-  html:is(.dark-mode, .light-mode) .ba-person-photo img {
+  html:is(.dark-mode, .light-mode) .ba-person-photo :is(img, .ba-avatar) {
     width: 150px;
   }
 

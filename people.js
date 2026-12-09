@@ -26,6 +26,56 @@
     return node;
   }
 
+  // UIS shows the same stock photo for everyone without one, one per
+  // gender; swap it for a drawn bust in the accent colour
+  const STOCK_PHOTOS = { 72516: 'male', 4909: 'female' };
+
+  const BUST_BODY =
+    '<path class="ba-av-cloth" d="M18 240c2-34 26-54 64-62 4 12 10 20 18 20s14-8 18-20c38 8 62 28 64 62z"/>';
+  const BUST_NECK =
+    '<path class="ba-av-skin" d="M84 146v32c4 13 10 20 16 20s12-7 16-20v-32z"/>' +
+    '<path class="ba-av-shade" d="M84 150c5 9 10 13 16 13s11-4 16-13v12c-5 6-10 9-16 9s-11-3-16-9z"/>';
+  const BUST_FACE =
+    '<path class="ba-av-skin" d="M100 56c24 0 38 18 38 48 0 34-17 54-38 54s-38-20-38-54c0-30 14-48 38-48z"/>';
+
+  const BUST = {
+    male:
+      BUST_BODY + BUST_NECK +
+      '<ellipse class="ba-av-skin" cx="63" cy="108" rx="7" ry="11"/>' +
+      '<ellipse class="ba-av-skin" cx="137" cy="108" rx="7" ry="11"/>' +
+      BUST_FACE +
+      '<path class="ba-av-hair" d="M61 106c-5-34 11-60 41-60 27 0 43 19 38 56-2-9-5-16-9-20-13 7-35 9-53 3-9 4-14 11-17 21z"/>',
+    female:
+      '<path class="ba-av-hair" d="M100 44c32 0 49 24 48 60-1 30 2 56 16 80-14 10-36 10-50 0h-28c-14 10-36 10-50 0 14-24 17-50 16-80-1-36 16-60 48-60z"/>' +
+      BUST_BODY +
+      '<path class="ba-av-hair" d="M52 120c1 24-2 46-14 66 10 7 24 9 36 5 4-20 4-42 0-64z"/>' +
+      '<path class="ba-av-hair" d="M148 120c-1 24 2 46 14 66-10 7-24 9-36 5-4-20-4-42 0-64z"/>' +
+      BUST_NECK + BUST_FACE +
+      '<path class="ba-av-hair" d="M61 110c-4-34 12-56 40-56 25 0 40 18 38 46-8-14-22-24-42-26-8 14-20 27-36 36z"/>',
+  };
+
+  function stockKind(img) {
+    const m = /[?;&]id=(\d+)/.exec(img.getAttribute('src') || '');
+    return m ? STOCK_PHOTOS[m[1]] : undefined;
+  }
+
+  function stockAvatar(img, kind) {
+    const avatar = el('span', 'ba-avatar');
+    avatar.setAttribute('role', 'img');
+    if (img.alt) avatar.setAttribute('aria-label', img.alt);
+    avatar.innerHTML = '<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + BUST[kind] + '</svg>';
+    const w = img.getAttribute('width');
+    if (w && !img.closest('.ba-person-photo')) avatar.style.width = w + 'px';
+    img.replaceWith(avatar);
+  }
+
+  function stockPhotos() {
+    main.querySelectorAll('img[src*="foto.pl"]').forEach((img) => {
+      const kind = stockKind(img);
+      if (kind) stockAvatar(img, kind);
+    });
+  }
+
   // ---- search page ----------------------------------------------------------
   // A checkbox is followed by "&nbsp;Label" and a <br>: wrap both in a label.
   function labelled(input) {
@@ -165,6 +215,8 @@
       body.append(block);
     });
 
+    const kind = stockKind(photo);
+    if (kind) stockAvatar(photo, kind);
     outer.replaceWith(card);
     personActions(card);
   }
@@ -249,6 +301,7 @@
   function run() {
     searchPage();
     profile();
+    stockPhotos();
     contacts();
   }
 

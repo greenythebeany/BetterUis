@@ -10,7 +10,7 @@
   // [lead, text] per item; only the newest version needs notes - an update
   // that skips versions shows the one it lands on
   const NOTES = {
-    '6.0.1': {
+    '6.0.2': {
       sk: {
         title: 'Čo je nové v BetterUis {version}',
         sub: 'Rozšírenie sa práve aktualizovalo. Tu je prehľad zmien.',
@@ -23,6 +23,7 @@
           ['iPhone a iPad', 'systémové písmo, jemnejšie tiene a lišta v štýle iOS; iPad dostane mobilné rozloženie.'],
           ['Pôvodné ikony', 'ikony UIS sedia vo všetkých kartách, zoznamoch aj tlačidlách.'],
           ['Pošta', 'otvorená správa má vlastnú kartu: predmet, odosielateľ a text prehľadne, tlačidlá v jednom riadku.'],
+          ['Ľudia', 'namiesto sivej predvolenej fotky nakreslená postava vo farbe školy.'],
         ],
       },
       cz: {
@@ -37,6 +38,7 @@
           ['iPhone a iPad', 'systémové písmo, jemnější stíny a lišta ve stylu iOS; iPad dostane mobilní rozložení.'],
           ['Původní ikony', 'ikony UIS sedí ve všech kartách, seznamech i tlačítkách.'],
           ['Pošta', 'otevřená zpráva má vlastní kartu: předmět, odesílatel a text přehledně, tlačítka v jednom řádku.'],
+          ['Lidé', 'místo šedé výchozí fotky nakreslená postava v barvě školy.'],
         ],
       },
       en: {
@@ -51,6 +53,7 @@
           ['iPhone and iPad', 'system font, softer shadows and an iOS-style tab bar; iPad gets the phone layout.'],
           ['Original icons', 'UIS icons fit in every card, list and button.'],
           ['Mail', 'an open message gets its own card: subject, sender and text laid out clearly, actions in one row.'],
+          ['People', 'a drawn figure in the school colour instead of the grey stock photo.'],
         ],
       },
     },

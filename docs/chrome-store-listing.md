@@ -44,7 +44,7 @@ SÚKROMIE
 
 Zadarmo a s otvoreným kódom. Funguje len na stránkach UIS podporovaných škôl.
 
-BetterUis je neoficiálny študentský projekt – nie je produktom žiadnej z univerzít ani dodávateľa informačného systému (IS4U). Logá škôl sa zobrazujú s ich súhlasom.
+BetterUis je neoficiálny študentský projekt – nie je produktom žiadnej z univerzít ani dodávateľa informačného systému (IS4U).
 
 Web: https://betteruis.greenybeany.dev
 Zdrojový kód a hlásenie chýb: https://github.com/greenythebeany/BetterUis
@@ -72,7 +72,7 @@ No tracking, no data collection. BetterUis sends nothing anywhere and never read
 
 Free and open source. Runs only on the UIS pages of the supported schools.
 
-BetterUis is an unofficial student project – it is not a product of any of the universities or of the information system's vendor (IS4U). School logos are shown with each school's permission.
+BetterUis is an unofficial student project – it is not a product of any of the universities or of the information system's vendor (IS4U).
 
 Website: https://betteruis.greenybeany.dev
 Source code and bug reports: https://github.com/greenythebeany/BetterUis
@@ -100,7 +100,7 @@ SOUKROMÍ
 
 Zdarma a s otevřeným kódem. Funguje jen na stránkách UIS podporovaných škol.
 
-BetterUis je neoficiální studentský projekt – není produktem žádné z univerzit ani dodavatele informačního systému (IS4U). Loga škol se zobrazují s jejich souhlasem.
+BetterUis je neoficiální studentský projekt – není produktem žádné z univerzit ani dodavatele informačního systému (IS4U).
 
 Web: https://betteruis.greenybeany.dev
 Zdrojový kód a hlášení chyb: https://github.com/greenythebeany/BetterUis
@@ -149,5 +149,5 @@ Zdrojový kód a hlášení chyb: https://github.com/greenythebeany/BetterUis
 
 1. Účet v Chrome Web Store Developer Dashboard (jednorazový poplatok 5 USD) a overený e-mail.
 2. Nahrať `BetterUis-6.0.0-chrome.zip` (manifest v koreni ZIP-u). Nové host permissions → Chrome pri aktualizácii rozšírenie vypne, kým používateľ nové oprávnenia neprijme; kontrola v obchode môže trvať dlhšie.
-3. Do ikony ani názvu nedávať logo školy a netvrdiť, že ide o oficiálne rozšírenie (impersonation/trademark). Logá škôl na snímkach sú v poriadku – zobrazujú sa so súhlasom škôl.
+3. Do ikony ani názvu nedávať logo školy a netvrdiť, že ide o oficiálne rozšírenie (impersonation/trademark). Logá škôl na snímkach sú v poriadku.
 4. Kontrola zvyčajne trvá niekoľko dní, niekedy pár týždňov.

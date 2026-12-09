@@ -113,7 +113,7 @@
   }
 
   function profile() {
-    const photo = main.querySelector(':scope > table img[src*="foto.pl"]');
+    const photo = main.querySelector(':scope > table :is(img[src*="foto.pl"], img[data-ba-photo])');
     const outer = photo && photo.closest('main > table');
     if (!outer || outer.hasAttribute('data-ba-people')) return;
     const inner = outer.querySelector('td table');

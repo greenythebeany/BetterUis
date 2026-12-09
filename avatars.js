@@ -116,7 +116,7 @@
       ? { bg1: mix(link, [21, 18, 26], 0.3), bg2: mix(link, [42, 37, 48], 0.48), hair: '#24191a', cloth: mix(link, [255, 255, 255], 0.75) }
       : { bg1: mix(link, [255, 255, 255], 0.18), bg2: mix(link, [255, 255, 255], 0.06), hair: '#3d2c28', cloth: mix(link, [0, 0, 0], 1) };
     const svg =
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="240" viewBox="0 0 200 240">' +
       `<defs><radialGradient id="g" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="${c.bg2}"/><stop offset="1" stop-color="${c.bg1}"/></radialGradient></defs>` +
       '<rect width="200" height="240" fill="url(#g)"/>' +
       BUST[kind].replace(/\{hair\}/g, c.hair).replace(/\{cloth\}/g, c.cloth) +

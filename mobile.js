@@ -122,7 +122,7 @@
   }
 
   function labelTables(root) {
-    root.querySelectorAll('table:not(.betterais-cards):not(.portal_menu):not(.ba-mail-list)').forEach((table) => {
+    root.querySelectorAll('table:not(.betterais-cards):not(.portal_menu):not(.ba-mail-list):not(.ba-msg-card):not(.ba-msg-actions)').forEach((table) => {
       if (table.querySelector('td[class^="rozvrh-"]') || table.hasAttribute('data-betterais-tt') || table.closest('.uisLegendContent')) return;
       const headRows = Array.from(table.querySelectorAll(':scope > thead > tr.zahlavi'));
       const bodyRows = Array.from(table.querySelectorAll(':scope > tbody > tr'));
@@ -809,10 +809,119 @@
     });
   }
 
+  // ---- Pošta: one message (email.pl) ----
+  // The site shows the headers as a two-column table with the body in its
+  // last row and the actions as rows of buttons spaced with &nbsp;. Tag the
+  // parts so style.css can draw a message card: subject on top, headers as
+  // quiet label rows, the body as text, and the actions as one button row.
+  const SUBJECT = ['predmet', 'předmět', 'subject'];
+
+  function isSpacer(td) {
+    return !td.querySelector('input, select, a, img, span[id]')
+      && !td.textContent.replace(/[\s ]+/g, '');
+  }
+
+  function dropSpacing(td) {
+    Array.from(td.childNodes).forEach((n) => {
+      if (n.nodeType === Node.TEXT_NODE && !n.textContent.replace(/[\s ]+/g, '')) n.remove();
+    });
+    td.querySelectorAll(':scope > .uf-icon:empty').forEach((n) => n.remove());
+  }
+
+  function polishMessage(root) {
+    const form = root.querySelector('form[action$="/posta/email.pl"]:not(.ba-msg)');
+    if (!form) return;
+    const card = Array.from(form.querySelectorAll('table'))
+      .find((t) => t.querySelector(':scope > thead > tr.zahlavi') && t.querySelector(':scope > tbody > tr > td[colspan="2"]'));
+    if (!card) return;
+    form.classList.add('ba-msg');
+    // an id, so style.css outranks the phone layout's generic form-table rules
+    if (!form.id) form.id = 'ba-msg';
+    card.classList.add('ba-msg-card');
+    const wrap = card.parentElement.closest('table');
+    if (wrap && form.contains(wrap)) wrap.classList.add('ba-msg-wrap');
+
+    const tbody = card.tBodies[0];
+    let subject = null;
+    Array.from(tbody.rows).forEach((tr) => {
+      const cells = tr.cells;
+      if (cells.length === 2) {
+        tr.classList.add('ba-msg-field');
+        cells[0].classList.add('ba-msg-label');
+        cells[1].classList.add('ba-msg-value');
+        if (SUBJECT.includes(cells[0].textContent.trim().toLowerCase())) subject = tr;
+      } else if (cells.length === 1) {
+        tr.classList.add(isSpacer(cells[0]) ? 'ba-msg-gap' : 'ba-msg-body');
+        // the site ends every body with a few empty lines
+        let last = cells[0].lastChild;
+        while (last && (last.nodeName === 'BR' || (last.nodeType === Node.TEXT_NODE && !last.textContent.trim()))) {
+          const prev = last.previousSibling;
+          last.remove();
+          last = prev;
+        }
+      }
+    });
+    if (subject) {
+      subject.classList.add('ba-msg-subject');
+      tbody.prepend(subject);
+    }
+
+    const actions = Array.from(form.querySelectorAll('table'))
+      .find((t) => t !== card && t !== wrap && t.querySelector('input[type="submit"]'));
+    if (actions) {
+      actions.classList.add('ba-msg-actions');
+      Array.from(actions.rows).forEach((tr) => {
+        const td = tr.cells[0];
+        if (!td) return;
+        if (isSpacer(td)) {
+          tr.classList.add('ba-msg-gap');
+          return;
+        }
+        if (td.querySelector('select')) {
+          tr.classList.add('ba-msg-move');
+          const lead = td.firstChild;
+          if (lead && lead.nodeType === Node.TEXT_NODE && lead.textContent.trim()) {
+            lead.replaceWith(el('span', 'ba-msg-move-label', lead.textContent.trim()));
+          }
+        } else if (td.querySelector('input[type="submit"]')) {
+          tr.classList.add('ba-msg-buttons');
+        } else {
+          tr.classList.add('ba-msg-note');
+        }
+        dropSpacing(td);
+      });
+      const primary = actions.querySelector('input[name="odpovedet"]');
+      if (primary) primary.classList.add('ba-msg-primary');
+      const del = actions.querySelector('input[name="smazat"]');
+      if (del) del.classList.add('ba-msg-danger');
+      const next = actions.querySelector('a:has(.uf-icon[data-sysid="base-arrow-right"])');
+      if (next) next.classList.add('ba-msg-next');
+      // the buttons go above the card, as a toolbar; moving to a folder and
+      // the spam note stay under it
+      const groups = Array.from(actions.querySelectorAll('tr.ba-msg-buttons'));
+      if (groups.length && wrap) {
+        const bar = el('div', 'ba-msg-toolbar');
+        groups.forEach((tr) => {
+          const group = el('div', 'ba-msg-group');
+          group.append(...tr.cells[0].childNodes);
+          bar.append(group);
+          tr.remove();
+        });
+        if (next) bar.append(next);
+        wrap.before(bar);
+      }
+    }
+    form.querySelectorAll(':scope > table').forEach((t) => {
+      if (!t.querySelector('td')) t.classList.add('ba-msg-empty');
+    });
+    form.querySelectorAll(':scope > p:empty').forEach((p) => p.remove());
+  }
+
   function run() {
     buildAttendance(document);
     buildPublicSections(document);
     polishMail(document);
+    polishMessage(document);
     watchDialogs();
     window.addEventListener('load', () => buildAttendance(document), { once: true });
     labelTables(document);

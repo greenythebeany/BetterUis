@@ -10,7 +10,7 @@
   // [lead, text] per item; only the newest version needs notes - an update
   // that skips versions shows the one it lands on
   const NOTES = {
-    '6.0.4': {
+    '6.0.5': {
       sk: {
         title: 'Čo je nové v BetterUis {version}',
         sub: 'Rozšírenie sa práve aktualizovalo. Tu je prehľad zmien.',

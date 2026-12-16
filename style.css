@@ -6396,12 +6396,15 @@ html.light-mode .mainpage table.form-edit :is(input[type="submit"], input[type="
    customizable selects (appearance: base-select - Chrome/Edge/Brave), the
    list becomes a theme card with rounded rows and the chosen option in the
    accent. Multi-selects and list boxes (multiple / size) keep their own
-   rendering. Elsewhere (Firefox) the native list at least takes the theme's
-   colours. */
-html.dark-mode select option,
-html.light-mode select option {
-  background: var(--surface);
-  color: var(--ink);
+   rendering. Elsewhere (Firefox, older Chrome/Edge/Opera) the list stays
+   native and only gets the theme's colour scheme: colouring its options
+   ourselves left the system highlight as white text on a pale row there. */
+html.dark-mode select {
+  color-scheme: dark;
+}
+
+html.light-mode select {
+  color-scheme: light;
 }
 
 @supports (appearance: base-select) {
@@ -6455,9 +6458,10 @@ html.light-mode select option {
     cursor: pointer;
   }
 
-  html.dark-mode select:not([multiple]):not([size]) option:is(:hover, :focus-visible),
-  html.light-mode select:not([multiple]):not([size]) option:is(:hover, :focus-visible) {
+  html.dark-mode select:not([multiple]):not([size]) option:is(:hover, :focus, :focus-visible),
+  html.light-mode select:not([multiple]):not([size]) option:is(:hover, :focus, :focus-visible) {
     background: var(--surface-2);
+    color: var(--ink);
     outline: none;
   }
 

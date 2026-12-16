@@ -11644,6 +11644,22 @@ html:is(.dark-mode, .light-mode) tr.uis-hl-table:not(:hover) {
   html:is(.dark-mode, .light-mode) details:is(.ba-help, .ba-study) > summary {
     display: none;
   }
+  /* desktop: the picker stays open; labels, selects and "Vybrať" on one
+     centred line (the button used to drop under them, out of line) */
+  html:is(.dark-mode, .light-mode) .ba-study-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-study-body > div {
+    display: contents;
+  }
+
+  html:is(.dark-mode, .light-mode) .ba-study-body :is(select, input[type="submit"]) {
+    margin: 0 !important;
+  }
 }
 
 @media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {

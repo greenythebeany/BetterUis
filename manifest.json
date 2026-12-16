@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BetterUis",
-  "version": "6.0.5",
+  "version": "6.0.6",
   "description": "__MSG_extDescription__",
   "default_locale": "sk",
   "permissions": [
@@ -61,6 +61,7 @@
         "header.js",
         "phone.js",
         "motion.js",
+        "season.js",
         "sizes.js",
         "emails.js"
       ],

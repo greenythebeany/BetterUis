@@ -10,7 +10,7 @@
   // [lead, text] per item; only the newest version needs notes - an update
   // that skips versions shows the one it lands on
   const NOTES = {
-    '6.0.5': {
+    '6.0.6': {
       sk: {
         title: 'Čo je nové v BetterUis {version}',
         sub: 'Rozšírenie sa práve aktualizovalo. Tu je prehľad zmien.',
@@ -24,6 +24,7 @@
           ['Pôvodné ikony', 'ikony UIS sedia vo všetkých kartách, zoznamoch aj tlačidlách.'],
           ['Pošta', 'otvorená správa má vlastnú kartu: predmet, odosielateľ a text prehľadne, tlačidlá v jednom riadku.'],
           ['Ľudia', 'kto nemá fotku, má namiesto sivej predvolenej fotky nakreslenú postavu vo farbe školy – v profile, zoznamoch aj v hlavičke.'],
+          ['Vianoce', 'sviatočný pozdrav UIS na úvodnej stránke má novú kartu s vlastným stromčekom a padajú vločky (vypneš ich prepínačom Animácie).'],
         ],
       },
       cz: {
@@ -39,6 +40,7 @@
           ['Původní ikony', 'ikony UIS sedí ve všech kartách, seznamech i tlačítkách.'],
           ['Pošta', 'otevřená zpráva má vlastní kartu: předmět, odesílatel a text přehledně, tlačítka v jednom řádku.'],
           ['Lidé', 'kdo nemá fotku, má místo šedé výchozí fotky nakreslenou postavu v barvě školy – v profilu, seznamech i v hlavičce.'],
+          ['Vánoce', 'sváteční přání UIS na úvodní stránce má novou kartu s vlastním stromečkem a padají vločky (vypneš je přepínačem Animace).'],
         ],
       },
       en: {
@@ -54,6 +56,7 @@
           ['Original icons', 'UIS icons fit in every card, list and button.'],
           ['Mail', 'an open message gets its own card: subject, sender and text laid out clearly, actions in one row.'],
           ['People', 'anyone without a photo gets a drawn figure in the school colour instead of the grey stock photo – on profiles, in lists and in the header.'],
+          ['Christmas', "UIS's holiday greeting on the home page gets a new card with its own tree, and snow falls (turn it off with the Animations switch)."],
         ],
       },
     },

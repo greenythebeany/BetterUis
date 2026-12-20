@@ -2598,6 +2598,14 @@ html.light-mode table:has(> thead > tr.zahlavi) {
   overflow-wrap: anywhere;
 }
 
+/* ...and a site nowrap (attribute, inline style, <nobr>) can't hold under a fixed
+   layout: the column is as wide as declared, so the text spilled over the
+   next column (teacher's "Výučba" table: subject ran over "Úloha") */
+.mainpage table[width] :is(td, th),
+.mainpage table[width] :is(td, th) :is(nobr, span, a, b, strong, small) {
+  white-space: normal !important;
+}
+
 /* table-layout:fixed (above) makes column widths authoritative instead of
    content-based - so the icon column's "width: 1%" (a shrink-to-content
    trick that only works under the default auto layout) gets taken

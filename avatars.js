@@ -68,7 +68,9 @@
       const refs = {};
       await Promise.all(Object.entries(refIds).map(async ([kind, id]) => {
         const img = new Image();
-        img.src = `/auth/lide/foto.pl?id=${id}`;
+        // signed out, /auth/ answers 403 - the public pages serve the same
+        // pictures under /lide/
+        img.src = `${location.pathname.startsWith('/auth/') ? '/auth' : ''}/lide/foto.pl?id=${id}`;
         await loaded(img);
         refs[kind] = signature(img);
       }));

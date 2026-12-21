@@ -1742,6 +1742,11 @@ html.light-mode .odsazena.active {
   list-style: none !important;
 }
 
+/* a single post fills the board instead of sitting in one narrow column */
+.zasadka.vyveska ul:has(> li:only-child) {
+  grid-template-columns: 1fr !important;
+}
+
 .zasadka.vyveska ul > li {
   position: relative;
   /* same "::" prefix trick as .toast below: collapse the raw text node to
@@ -2604,6 +2609,14 @@ html.light-mode table:has(> thead > tr.zahlavi) {
 .mainpage table[width] :is(td, th),
 .mainpage table[width] :is(td, th) :is(nobr, span, a, b, strong, small) {
   white-space: normal !important;
+}
+
+/* layout.js marks any table whose cells still spill over their neighbours
+   (nowrap, &nbsp; between words, nowrap children) - let them wrap */
+table.ba-cells-wrap :is(td, th),
+table.ba-cells-wrap :is(td, th) * {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
 }
 
 /* table-layout:fixed (above) makes column widths authoritative instead of
@@ -8662,8 +8675,10 @@ html.light-mode .zasadky-container > .zasadka {
   margin: 0 !important;
 }
 
-html.dark-mode .zasadky-container > .zasadka.vyveska,
-html.light-mode .zasadky-container > .zasadka.vyveska {
+/* Výveska is a tile like the other notices; only when it's the sole
+   notice does it take the whole row */
+html.dark-mode .zasadky-container:not(:has(> .zasadka:not(.vyveska))) > .zasadka.vyveska,
+html.light-mode .zasadky-container:not(:has(> .zasadka:not(.vyveska))) > .zasadka.vyveska {
   grid-column: 1 / -1;
 }
 
@@ -14297,4 +14312,120 @@ html[data-icons="original"] :is(#ba-orig#ba-orig, *) .uf-icon > svg[data-size-sy
 /* an all-white sprite (drawn for a dark tile) gets a dark outline */
 html[data-icons="original"].light-mode .uf-icon.ba-icon-light {
   filter: drop-shadow(0 0 .6px rgba(0, 0, 0, .75)) drop-shadow(0 0 .6px rgba(0, 0, 0, .75));
+}
+
+/* ---- public pages audit (7.0.0) ------------------------------------------- */
+
+/* checkbox + its label as one unit (layout.js wraps them): a checkbox no
+   longer ends a line with its text on the next one */
+html:is(.dark-mode, .light-mode) label.ba-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  margin: 3px 16px 3px 0;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+html:is(.dark-mode, .light-mode) label.ba-pair > input {
+  flex: none;
+  margin: 0 !important;
+}
+
+/* a <br>-separated checkbox list (Katalóg predmetov - pracoviská) as a grid */
+/* beats the phone rule that turns every form cell into a block */
+html:is(.dark-mode, .light-mode) .mainpage table td:is(#ba-pl#ba-pl, .ba-pair-list).ba-pair-list {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 2px 16px;
+}
+
+html:is(.dark-mode, .light-mode) td.ba-pair-list > br {
+  display: none;
+}
+
+html:is(.dark-mode, .light-mode) td.ba-pair-list > label.ba-pair {
+  margin: 0;
+  min-height: 30px;
+}
+
+/* notice tiles: the bold run inside a link took the dim accent, unreadable
+   on the dark amber tile ("Upozornenie na podvodné telefonáty") */
+html:is(.dark-mode, .light-mode) .zasadky-container > .zasadka:not(.vyveska) td:last-child a :is(b, strong, span) {
+  color: inherit !important;
+}
+
+/* faculty tiles (Harmonogram, Študijné plány): white cards glared in dark
+   mode - a dark card, the faculty logo on a light plate of its own */
+html.dark-mode .vyber-fakult a.fakulta {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+html.dark-mode .vyber-fakult a.fakulta .nazev {
+  color: var(--ink-2) !important;
+}
+
+html.dark-mode .vyber-fakult a.fakulta:hover {
+  border-color: color-mix(in srgb, var(--link) 45%, var(--line)) !important;
+}
+
+html.dark-mode .vyber-fakult a.fakulta .logo {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: #f3f3f6;
+}
+
+/* Štatistiky (nvd3 chart): axis labels and grid were drawn black on the
+   dark page; the 1000px chart scrolls sideways instead of widening it */
+html.dark-mode svg.nvd3-svg text {
+  fill: var(--ink-2) !important;
+}
+
+html.dark-mode svg.nvd3-svg .nv-axis :is(line, path) {
+  stroke: var(--line) !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage [id^="graph_"] {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* justified UIS text left big holes between words in narrow cards */
+html:is(.dark-mode, .light-mode) .mainpage :is(.uis-masonry-box-desc, [align="justify"], [style*="justify"]) {
+  text-align: left !important;
+}
+
+/* long-form pages (Návod): intro paragraphs ran ~1400px wide */
+html:is(.dark-mode, .light-mode) .mainpage > :is(div.small, p):not(:has(table, form, input, select, img)) {
+  max-width: 82ch;
+}
+
+/* label/value tables (Sylabus): on a phone the bold nowrap labels pinned
+   the label column at 430px and pushed the page sideways - stack each
+   label over its value */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
+  html:is(.dark-mode, .light-mode) .mainpage table:has(> tbody > tr > td.odsazena[width] > b > span.nowrap),
+  html:is(.dark-mode, .light-mode) .mainpage table:has(> tbody > tr > td.odsazena[width] > b > span.nowrap) > tbody,
+  html:is(.dark-mode, .light-mode) .mainpage table:has(> tbody > tr > td.odsazena[width] > b > span.nowrap) > tbody > tr,
+  html:is(.dark-mode, .light-mode) .mainpage table:has(> tbody > tr > td.odsazena[width] > b > span.nowrap) > tbody > tr > td {
+    display: block !important;
+    width: auto !important;
+    max-width: 100%;
+  }
+
+  html:is(.dark-mode, .light-mode) .mainpage table:has(> tbody > tr > td.odsazena[width] > b > span.nowrap) span.nowrap {
+    white-space: normal !important;
+  }
+
+  html:is(.dark-mode, .light-mode) .mainpage table:has(> tbody > tr > td.odsazena[width] > b > span.nowrap) > tbody > tr > td.odsazena[width] {
+    padding-bottom: 0 !important;
+  }
+
+  html:is(.dark-mode, .light-mode) .mainpage table:has(> tbody > tr > td.odsazena[width] > b > span.nowrap) td {
+    overflow-wrap: anywhere;
+  }
 }

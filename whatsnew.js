@@ -10,13 +10,16 @@
   // [lead, text] per item; only the newest version needs notes - an update
   // that skips versions shows the one it lands on
   const NOTES = {
-    '6.0.8': {
+    '7.0.0': {
       sk: {
         title: 'Čo je nové v BetterUis {version}',
         sub: 'Rozšírenie sa práve aktualizovalo. Tu je prehľad zmien.',
         ok: 'Rozumiem',
         all: 'Všetky zmeny',
         items: [
+          ['Tabuľky', 'text v bunke sa už neprekrýva so susedným stĺpcom; sylabus a štatistiky sa zmestia na mobil.'],
+          ['Zaškrtávačky', 'vo vyhľadávaní, projektoch, publikáciách a katalógu predmetov ostane políčko pri svojom názve.'],
+          ['Tmavý režim', 'čitateľnejšie upozornenia na úvodnej stránke, dlaždice fakúlt aj graf štatistík.'],
           ['Viac škôl', 'BetterUis funguje na UIS všetkých deviatich škôl, každá so svojím logom a farbou.'],
           ['Farba školy', 'prvá farba v nastaveniach je farba tvojej školy; vlastnú si vyberieš ako doteraz.'],
           ['Stavy nielen farbou', 'zamietnuté, schválené či vypnuté upozornenia majú aj vlastnú ikonu.'],
@@ -33,6 +36,9 @@
         ok: 'Rozumím',
         all: 'Všechny změny',
         items: [
+          ['Tabulky', 'text v buňce se už nepřekrývá se sousedním sloupcem; sylabus a statistiky se vejdou na mobil.'],
+          ['Zaškrtávátka', 've vyhledávání, projektech, publikacích a katalogu předmětů zůstane políčko u svého názvu.'],
+          ['Tmavý režim', 'čitelnější upozornění na úvodní stránce, dlaždice fakult i graf statistik.'],
           ['Více škol', 'BetterUis funguje na UIS všech devíti škol, každá se svým logem a barvou.'],
           ['Barva školy', 'první barva v nastavení je barva tvé školy; vlastní si vybereš jako dosud.'],
           ['Stavy nejen barvou', 'zamítnuté, schválené či vypnuté upozornění mají i vlastní ikonu.'],
@@ -49,6 +55,9 @@
         ok: 'Got it',
         all: 'All changes',
         items: [
+          ['Tables', 'cell text no longer runs into the next column; the syllabus and statistics fit on a phone.'],
+          ['Checkboxes', 'in search, projects, publications and the course catalogue each box stays next to its label.'],
+          ['Dark mode', 'easier to read notices on the home page, faculty tiles and the statistics chart.'],
           ['More schools', 'BetterUis works on the UIS of all nine schools, each with its own logo and colour.'],
           ['School colour', "the first colour in the settings is your school's; pick your own as before."],
           ['States not by colour alone', 'rejected, approved or muted notifications get their own icon too.'],

@@ -72,6 +72,16 @@
         }
       }
     });
+    // a table still wider than its box would be cut off at the screen edge
+    // (the page itself can't scroll sideways): let the table scroll instead
+    document.querySelectorAll('main table:not(.ba-xscroll)').forEach((table) => {
+      const box = table.parentElement;
+      if (!box || box.closest('table.ba-xscroll')) return;
+      if (table.getBoundingClientRect().right > document.documentElement.clientWidth + 2
+        && table.offsetWidth > box.clientWidth + 2) {
+        table.classList.add('ba-xscroll');
+      }
+    });
   }
 
   let timer = 0;
@@ -121,13 +131,77 @@
 
   function run() {
     if (/\/lide\//.test(location.pathname)) return; // people.js builds its own
-    document.querySelectorAll('.mainpage td > input[type="checkbox"]').forEach((input) => {
+    document.querySelectorAll('.mainpage :is(td, form) > input[type="checkbox"]').forEach((input) => {
       if (input.closest('label, [data-ba-people]')) return;
       const cell = input.parentElement;
-      if (pair(input) && cell.querySelectorAll(':scope > br').length >= 2
+      if (pair(input) && cell.tagName === 'TD' && cell.querySelectorAll(':scope > br').length >= 2
         && cell.querySelectorAll(':scope > label.ba-pair').length >= 3) {
         cell.classList.add('ba-pair-list');
       }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
+
+// Pracoviská (pracoviste.pl): one 760px table, a row per faculty - logo
+// cell, then name, address and a nested table of contacts and officials
+// padded with blank rows, then the app icons. Label the parts so style.css
+// can turn each row into a card; the "STU | SvF | ..." strip becomes chips.
+(function () {
+  'use strict';
+
+  const blank = (node) => !node.textContent.replace(/[\s\u00a0]/g, '') && !node.querySelector('img, svg, input');
+
+  function run() {
+    const main = document.querySelector('main');
+    if (!main || !/\/pracoviste\//.test(location.pathname)) return;
+
+    main.querySelectorAll('table:not(.ba-unit-nav)').forEach((table) => {
+      const links = table.querySelectorAll('a');
+      if (links.length < 2 || table.querySelector('table, img')) return;
+      if (![...links].every((a) => /pracoviste\.pl[^#]*#\d+$/.test(a.getAttribute('href') || ''))) return;
+      table.classList.add('ba-unit-nav');
+      table.querySelectorAll('td').forEach((td) => { if (!td.querySelector('a')) td.classList.add('ba-sep'); });
+    });
+
+    main.querySelectorAll('table').forEach((table) => {
+      const rows = [...table.rows].filter((tr) => tr.parentElement.parentElement === table);
+      const units = rows.filter((tr) => tr.cells.length === 2 && tr.cells[0].querySelector('a[name]') && tr.cells[0].querySelector('img'));
+      if (!units.length) return;
+      table.classList.add('ba-units');
+      units.forEach((tr) => {
+        tr.classList.add('ba-unit');
+        tr.cells[0].classList.add('ba-unit-logo');
+        const body = tr.cells[1];
+        body.classList.add('ba-unit-body');
+        const name = body.querySelector(':scope > span');
+        if (name) name.classList.add('ba-unit-name');
+        // the address is a bare text node after the <br>
+        const br = name && name.nextElementSibling;
+        if (br && br.tagName === 'BR' && br.nextSibling && br.nextSibling.nodeType === 3) {
+          const addr = document.createElement('div');
+          addr.className = 'ba-unit-addr';
+          br.after(addr);
+          addr.append(addr.nextSibling);
+          br.remove();
+        }
+        const facts = body.querySelector(':scope > table');
+        if (!facts) return;
+        facts.classList.add('ba-unit-facts');
+        let firstPerson = true;
+        [...facts.rows].filter((r) => r.closest('table') === facts).forEach((r) => {
+          if (r.querySelector('.rada-ikon')) r.classList.add('ba-unit-apps');
+          else if (blank(r)) r.classList.add('ba-blank');
+          else if (r.cells.length === 1) r.classList.add('ba-unit-more');
+          else if (r.querySelector('a[href*="clovek.pl"]')) {
+            r.classList.add('ba-unit-person');
+            if (firstPerson) r.classList.add('ba-unit-first-person');
+            firstPerson = false;
+          }
+        });
+      });
     });
   }
 

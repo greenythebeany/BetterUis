@@ -63,7 +63,13 @@
         "motion.js",
         "season.js",
         "sizes.js",
-        "emails.js"
+        "emails.js",
+        "picker.js",
+        "trees.js",
+        "forms.js",
+        "swipe.js",
+        "extras.js",
+        "palette.js"
       ],
       "css": [
         "style.css",
@@ -217,6 +223,23 @@
       ],
       "run_at": "document_idle",
       "all_frames": false
+    },
+    {
+      "matches": [
+        "*://is.stuba.sk/auth/system/nastaveni_totp.pl*",
+        "*://is.mendelu.cz/auth/system/nastaveni_totp.pl*",
+        "*://is.czu.cz/auth/system/nastaveni_totp.pl*",
+        "*://insis.vse.cz/auth/system/nastaveni_totp.pl*",
+        "*://is.uniag.sk/auth/system/nastaveni_totp.pl*",
+        "*://is.tuzvo.sk/auth/system/nastaveni_totp.pl*",
+        "*://is.euba.sk/auth/system/nastaveni_totp.pl*",
+        "*://is.paneurouni.com/auth/system/nastaveni_totp.pl*",
+        "*://is.vskk.cz/auth/system/nastaveni_totp.pl*"
+      ],
+      "js": [
+        "twofactor.js"
+      ],
+      "run_at": "document_idle"
     }
   ],
   "browser_specific_settings": {

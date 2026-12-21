@@ -18,9 +18,9 @@
   const PHONE = window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px)');
 
   const TEXT = {
-    sk: { home: 'Domov', timetable: 'Rozvrh', portal: 'Portál', records: 'Záznamník', docs: 'Dokumenty', back: 'Späť', search: 'Hľadať', menu: 'Menu', close: 'Zavrieť', help: 'Nápoveda', where: 'Kde som', language: 'Jazyk', study: 'Štúdium', settings: 'BetterUis', view: 'Zobraziť', signin: 'Prihlásenie', now: 'Prebieha', today: 'Dnes', logical: 'Patrí logicky', other: 'Iné obdobie' },
-    cz: { home: 'Domů', timetable: 'Rozvrh', portal: 'Portál', records: 'Záznamník', docs: 'Dokumenty', back: 'Zpět', search: 'Hledat', menu: 'Menu', close: 'Zavřít', help: 'Nápověda', where: 'Kde jsem', language: 'Jazyk', study: 'Studium', settings: 'BetterUis', view: 'Zobrazit', signin: 'Přihlášení', now: 'Probíhá', today: 'Dnes', logical: 'Patří logicky', other: 'Jiné období' },
-    en: { home: 'Home', timetable: 'Timetable', portal: 'Portal', records: 'Records', docs: 'Documents', back: 'Back', search: 'Search', menu: 'Menu', close: 'Close', help: 'Help', where: 'You are here', language: 'Language', study: 'Study', settings: 'BetterUis', view: 'View', signin: 'Sign in', now: 'Ongoing', today: 'Today', logical: 'Logically here', other: 'Other term' },
+    sk: { home: 'Domov', timetable: 'Rozvrh', portal: 'Portál', records: 'Záznamník', docs: 'Dokumenty', back: 'Späť', search: 'Hľadať', menu: 'Menu', close: 'Zavrieť', help: 'Nápoveda', where: 'Kde som', language: 'Jazyk', study: 'Štúdium', settings: 'BetterUis', view: 'Zobraziť', signin: 'Prihlásenie', now: 'Prebieha', today: 'Dnes', logical: 'Patrí logicky', other: 'Iné obdobie', inDays: 'o {n} d.', tomorrow: 'zajtra' },
+    cz: { home: 'Domů', timetable: 'Rozvrh', portal: 'Portál', records: 'Záznamník', docs: 'Dokumenty', back: 'Zpět', search: 'Hledat', menu: 'Menu', close: 'Zavřít', help: 'Nápověda', where: 'Kde jsem', language: 'Jazyk', study: 'Studium', settings: 'BetterUis', view: 'Zobrazit', signin: 'Přihlášení', now: 'Probíhá', today: 'Dnes', logical: 'Patří logicky', other: 'Jiné období', inDays: 'za {n} d.', tomorrow: 'zítra' },
+    en: { home: 'Home', timetable: 'Timetable', portal: 'Portal', records: 'Records', docs: 'Documents', back: 'Back', search: 'Search', menu: 'Menu', close: 'Close', help: 'Help', where: 'You are here', language: 'Language', study: 'Study', settings: 'BetterUis', view: 'View', signin: 'Sign in', now: 'Ongoing', today: 'Today', logical: 'Logically here', other: 'Other term', inDays: 'in {n} d', tomorrow: 'tomorrow' },
   };
 
   const SVG = {
@@ -202,6 +202,11 @@
       if (live) top.append(el('span', 'ba-sched-tag is-live', t.now));
       else if (other) top.append(el('span', 'ba-sched-tag', t.other));
       else if (logical) top.append(el('span', 'ba-sched-tag', t.logical));
+      else if (dates[0].at > now) {
+        // how soon it starts, for the next six weeks
+        const days = Math.round((new Date(dates[0].at).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / 864e5);
+        if (days <= 42) top.append(el('span', 'ba-sched-tag is-soon', days === 1 ? t.tomorrow : t.inDays.replace('{n}', days)));
+      }
       const range = el('div', 'ba-sched-date');
       dates.forEach((d, i) => {
         if (i) range.append(el('span', 'ba-sched-dash', '–'));

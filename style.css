@@ -2212,6 +2212,12 @@ html.light-mode .lbn .odsazena span[style*="color: blue"] {
   justify-content: center !important;
   vertical-align: middle;
 }
+/* ...but an icon the site's script hid stays hidden (Súhlasy: granted and
+   not granted, both switches, showed at once) */
+.uf-icon[style*="display: none"],
+.uf-icon[style*="display:none"] {
+  display: none !important;
+}
 
 /* Only bump the breadcrumb's own icons - .xs is used throughout the site's
    data tables for inline status markers, which must stay text-sized. */
@@ -2616,7 +2622,7 @@ html.light-mode table:has(> thead > tr.zahlavi) {
 table.ba-cells-wrap :is(td, th),
 table.ba-cells-wrap :is(td, th) * {
   white-space: normal !important;
-  overflow-wrap: anywhere !important;
+  overflow-wrap: break-word !important;
 }
 
 /* table-layout:fixed (above) makes column widths authoritative instead of
@@ -4445,130 +4451,140 @@ html.light-mode a:hover .uf-icon > .betterais-icon-file {
   }
 }
 
-/* ---- phone: document server folder tree (.tree) ---------------------------
+/* ---- folder trees (.tree), every width --------------------------------------
    The site draws the connecting lines with absolutely positioned 1px divs
    sized in fixed pixels for a 21px row, so any taller row tears them apart.
-   On a phone they're replaced by plain indentation with one light guide
-   line per level, 40px rows, and a chevron (open / closed) or a dot (leaf)
-   in place of the +/- images. */
+   They're replaced by plain indentation with one light guide line per level
+   and a chevron (open / closed) or a dot (leaf) in place of the +/- images.
+   trees.js adds the panel, the filter and the pills around them. */
+:root.dark-mode #base .tree :is(.border-top, .border-bottom, .clear),
+:root.light-mode #base .tree :is(.border-top, .border-bottom, .clear) {
+  display: none !important;
+}
+
+:root.dark-mode #base .tree .subtree,
+:root.light-mode #base .tree .subtree {
+  border: none !important;
+  background: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:root.dark-mode #base .tree ul,
+:root.light-mode #base .tree ul {
+  list-style: none !important;
+  margin: 0 0 0 13px !important;
+  padding: 0 0 0 8px !important;
+  border-left: 1px solid var(--line-2);
+}
+
+:root.dark-mode #base .tree > ul,
+:root.light-mode #base .tree > ul {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  border-left: none;
+}
+
+:root.dark-mode #base .tree li,
+:root.light-mode #base .tree li {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+}
+
+:root.dark-mode #base .tree .node-container,
+:root.light-mode #base .tree .node-container {
+  position: relative;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+}
+
+:root.dark-mode #base .tree .node-container.root > .node-icon-container,
+:root.light-mode #base .tree .node-container.root > .node-icon-container {
+  display: none !important;
+}
+
+:root.dark-mode #base .tree .node-icon-container,
+:root.light-mode #base .tree .node-icon-container {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+}
+
+:root.dark-mode #base .tree .node-icon,
+:root.light-mode #base .tree .node-icon {
+  position: static !important;
+  float: none !important;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  border-radius: 8px;
+  background: none !important;
+  cursor: pointer;
+}
+
+/* chevron: down = open folder */
+:root.dark-mode #base .tree .node-icon::before,
+:root.light-mode #base .tree .node-icon::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--mute);
+  border-bottom: 2px solid var(--mute);
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform .2s ease;
+}
+
+/* right = closed folder */
+:root.dark-mode #base .tree .node-container.active.closed > .node-icon-container > .node-icon::before,
+:root.light-mode #base .tree .node-container.active.closed > .node-icon-container > .node-icon::before {
+  transform: rotate(-45deg) translate(-1px, -1px);
+}
+
+/* dot = folder without subfolders */
+:root.dark-mode #base .tree .node-container:not(.active) > .node-icon-container > .node-icon::before,
+:root.light-mode #base .tree .node-container:not(.active) > .node-icon-container > .node-icon::before {
+  width: 5px;
+  height: 5px;
+  border: none;
+  border-radius: 50%;
+  background: var(--line-2);
+  transform: none;
+}
+
+:root.dark-mode #base .tree .node-container.active > .node-icon-container > .node-icon:active,
+:root.light-mode #base .tree .node-container.active > .node-icon-container > .node-icon:active {
+  background: var(--surface-2) !important;
+}
+
+:root.dark-mode #base .tree .node-label,
+:root.light-mode #base .tree .node-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  float: none !important;
+  position: static !important;
+  margin: 0 !important;
+  padding: 6px 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
 @media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
-  :root.dark-mode #base .tree :is(.border-top, .border-bottom, .clear),
-  :root.light-mode #base .tree :is(.border-top, .border-bottom, .clear) {
-    display: none !important;
-  }
-
-  :root.dark-mode #base .tree .subtree,
-  :root.light-mode #base .tree .subtree {
-    border: none !important;
-    background: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  :root.dark-mode #base .tree ul,
-  :root.light-mode #base .tree ul {
-    list-style: none !important;
-    margin: 0 0 0 13px !important;
-    padding: 0 0 0 8px !important;
-    border-left: 1px solid var(--line-2);
-  }
-
-  :root.dark-mode #base .tree > ul,
-  :root.light-mode #base .tree > ul {
-    margin-left: 0 !important;
-    padding-left: 0 !important;
-    border-left: none;
-  }
-
-  :root.dark-mode #base .tree li,
-  :root.light-mode #base .tree li {
-    list-style: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: none !important;
-  }
-
-  :root.dark-mode #base .tree .node-container,
-  :root.light-mode #base .tree .node-container {
-    position: relative;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: none !important;
-  }
-
-  :root.dark-mode #base .tree .node-container.root > .node-icon-container,
-  :root.light-mode #base .tree .node-container.root > .node-icon-container {
-    display: none !important;
-  }
-
   :root.dark-mode #base .tree .node-icon-container,
   :root.light-mode #base .tree .node-icon-container {
-    display: flex !important;
-    align-items: center;
-    gap: 4px;
     min-height: 40px;
-  }
-
-  :root.dark-mode #base .tree .node-icon,
-  :root.light-mode #base .tree .node-icon {
-    position: static !important;
-    float: none !important;
-    flex: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px !important;
-    height: 28px !important;
-    margin: 0 !important;
-    border-radius: 8px;
-    background: none !important;
-    cursor: pointer;
-  }
-
-  /* chevron: down = open folder */
-  :root.dark-mode #base .tree .node-icon::before,
-  :root.light-mode #base .tree .node-icon::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-right: 2px solid var(--mute);
-    border-bottom: 2px solid var(--mute);
-    transform: rotate(45deg) translate(-2px, -2px);
-    transition: transform .2s ease;
-  }
-
-  /* right = closed folder */
-  :root.dark-mode #base .tree .node-container.active.closed > .node-icon-container > .node-icon::before,
-  :root.light-mode #base .tree .node-container.active.closed > .node-icon-container > .node-icon::before {
-    transform: rotate(-45deg) translate(-1px, -1px);
-  }
-
-  /* dot = folder without subfolders */
-  :root.dark-mode #base .tree .node-container:not(.active) > .node-icon-container > .node-icon::before,
-  :root.light-mode #base .tree .node-container:not(.active) > .node-icon-container > .node-icon::before {
-    width: 5px;
-    height: 5px;
-    border: none;
-    border-radius: 50%;
-    background: var(--line-2);
-    transform: none;
-  }
-
-  :root.dark-mode #base .tree .node-container.active > .node-icon-container > .node-icon:active,
-  :root.light-mode #base .tree .node-container.active > .node-icon-container > .node-icon:active {
-    background: var(--surface-2) !important;
   }
 
   :root.dark-mode #base .tree .node-label,
   :root.light-mode #base .tree .node-label {
-    flex: 1 1 auto;
-    min-width: 0;
-    float: none !important;
-    position: static !important;
-    margin: 0 !important;
-    padding: 6px 0;
     font-size: 15px;
-    line-height: 1.35;
   }
 }
 
@@ -13725,10 +13741,6 @@ html:is(.dark-mode, .light-mode) .ba-whatsnew-ok:hover {
 }
 
 /* ---- term schedule list (phone.js buildSchedule) --------------------------- */
-.ba-sched {
-  display: none;
-}
-
 @media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   :root:is(.dark-mode, .light-mode) #base .uisLegendContent:not(:has(td[class^="rozvrh-"])) tr {
     grid-template-columns: 26px minmax(0, 1fr);
@@ -13756,6 +13768,9 @@ html:is(.dark-mode, .light-mode) .ba-whatsnew-ok:hover {
   }
 
 
+}
+
+/* the schedule list replaces the axis table on every width (7.0.0) */
   :root:is(.dark-mode, .light-mode) #base table.strom.ba-sched-src {
     display: none !important;
   }
@@ -13896,6 +13911,11 @@ html:is(.dark-mode, .light-mode) .ba-whatsnew-ok:hover {
     color: var(--link);
   }
 
+  :root:is(.dark-mode, .light-mode) #base .ba-sched-tag.is-soon {
+    background: color-mix(in srgb, var(--tone-info, var(--link)) 14%, transparent);
+    color: var(--ink);
+  }
+
   :root:is(.dark-mode, .light-mode) #base .ba-sched-date {
     display: flex;
     flex-wrap: wrap;
@@ -13920,6 +13940,9 @@ html:is(.dark-mode, .light-mode) .ba-whatsnew-ok:hover {
     margin: 14px 0 14px -24px;
     border-top: 1px dashed var(--line);
   }
+
+:root:is(.dark-mode, .light-mode) #base .ba-sched {
+  max-width: 760px;
 }
 
 /* ---- other UIS schools (hosts.js, html[data-school] from content.js) -------
@@ -14427,5 +14450,2023 @@ html:is(.dark-mode, .light-mode) .mainpage > :is(div.small, p):not(:has(table, f
 
   html:is(.dark-mode, .light-mode) .mainpage table:has(> tbody > tr > td.odsazena[width] > b > span.nowrap) td {
     overflow-wrap: anywhere;
+  }
+}
+
+/* ---- Pracoviská (pracoviste.pl) - layout.js labels the parts ------------- */
+
+/* "STU | SvF | SjF ..." jump strip: chips, no pipes */
+html:is(.dark-mode, .light-mode) .mainpage table:is(#ba-un#ba-un, .ba-unit-nav).ba-unit-nav,
+html:is(.dark-mode, .light-mode) .mainpage table:is(#ba-un#ba-un, .ba-unit-nav).ba-unit-nav > tbody {
+  display: block !important;
+  width: auto !important;
+  margin: 0 0 18px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage table:is(#ba-un#ba-un, .ba-unit-nav).ba-unit-nav tr {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage table:is(#ba-un#ba-un, .ba-unit-nav).ba-unit-nav td.ba-sep {
+  display: none !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage table:is(#ba-un#ba-un, .ba-unit-nav).ba-unit-nav td {
+  display: block !important;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage table:is(#ba-un#ba-un, .ba-unit-nav).ba-unit-nav td a {
+  display: block;
+  padding: 7px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink) !important;
+  font: 500 13.5px/1.2 var(--font-sans);
+  text-decoration: none !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage table:is(#ba-un#ba-un, .ba-unit-nav).ba-unit-nav td a:hover {
+  border-color: color-mix(in srgb, var(--link) 50%, var(--line));
+  color: var(--link) !important;
+}
+
+/* one card per faculty: logo | name, address, facts, apps */
+html:is(.dark-mode, .light-mode) .mainpage table.ba-units,
+html:is(.dark-mode, .light-mode) .mainpage table.ba-units > tbody {
+  display: block !important;
+  width: auto !important;
+  max-width: 100%;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage table.ba-units > tbody > tr.ba-unit {
+  display: grid !important;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 4px 24px;
+  margin: 0 0 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--elev);
+  scroll-margin-top: 16px;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage tr.ba-unit > td {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage td:is(#ba-ul#ba-ul, .ba-unit-logo).ba-unit-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 132px !important;
+  padding: 14px 12px;
+  box-sizing: border-box;
+  border-radius: var(--radius-sm);
+  background: #f3f3f6;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage td.ba-unit-body > p:empty {
+  display: none;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage .ba-unit-name {
+  display: block;
+  color: var(--ink) !important;
+  font: 650 19px/1.3 var(--font-sans) !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage .ba-unit-addr {
+  margin: 4px 0 14px;
+  color: var(--ink-3, var(--ink-2));
+  font: 400 13.5px/1.4 var(--font-sans);
+}
+
+/* contacts and officials: label | value rows */
+html:is(.dark-mode, .light-mode) .mainpage table.ba-unit-facts,
+html:is(.dark-mode, .light-mode) .mainpage table.ba-unit-facts > tbody {
+  display: grid !important;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0 20px;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage table.ba-unit-facts > tbody {
+  grid-column: 1 / -1;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage table.ba-unit-facts > tbody > tr {
+  display: contents !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage table.ba-unit-facts > tbody > tr.ba-blank {
+  display: none !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage table.ba-unit-facts > tbody > tr > td {
+  display: block !important;
+  width: auto !important;
+  padding: 5px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line-soft, var(--line)) !important;
+  background: none !important;
+  color: var(--ink) !important;
+  font: 400 14px/1.4 var(--font-sans) !important;
+  overflow-wrap: anywhere;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage table.ba-unit-facts > tbody > tr > td:first-child:not(:only-child) {
+  color: var(--ink-2) !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage table.ba-unit-facts > tbody > tr.ba-unit-first-person > td {
+  margin-top: 14px;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage table.ba-unit-facts > tbody > tr.ba-unit-more > td,
+html:is(.dark-mode, .light-mode) .mainpage table.ba-unit-facts > tbody > tr.ba-unit-apps > td {
+  grid-column: 1 / -1;
+  border-bottom: 0 !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage table.ba-unit-facts > tbody > tr.ba-unit-more > td {
+  padding-top: 8px !important;
+  font-size: 13px !important;
+}
+
+/* the app icons: a compact row of tiles instead of a card in the card */
+html:is(.dark-mode, .light-mode) .mainpage tr.ba-unit-apps table,
+html:is(.dark-mode, .light-mode) .mainpage tr.ba-unit-apps table :is(tbody, tr, td) {
+  display: block !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage tr.ba-unit-apps > td {
+  padding-top: 14px !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage tr.ba-unit-apps > td > p:empty {
+  display: none;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage tr.ba-unit-apps .rada-ikon {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)) !important;
+  gap: 6px !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage tr.ba-unit-apps .rada-ikon > a.app-ikona {
+  width: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 10px 6px !important;
+  border-radius: var(--radius-sm);
+}
+
+html:is(.dark-mode, .light-mode) .mainpage tr.ba-unit-apps .rada-ikon > a.app-ikona:hover {
+  background: var(--surface-2) !important;
+}
+
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
+  html:is(.dark-mode, .light-mode) .mainpage table.ba-units > tbody > tr.ba-unit {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  html:is(.dark-mode, .light-mode) .mainpage td:is(#ba-ul#ba-ul, .ba-unit-logo).ba-unit-logo img {
+    max-width: 104px !important;
+    padding: 10px;
+  }
+
+  html:is(.dark-mode, .light-mode) .mainpage tr.ba-unit-apps .rada-ikon {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* ---- logged-in pages audit (7.0.0) -------------------------------------- */
+
+/* Súhlasy používateľa: the intro cell shrank to a 120px column beside the
+   "Chcem udeliť všetky súhlasy" box */
+html:is(.dark-mode, .light-mode) table.souhlasy_table > tbody > tr:first-child > td:first-child {
+  width: 60%;
+  min-width: 30ch;
+}
+
+/* help pages (help.pl): the light-blue .note box */
+html:is(.dark-mode, .light-mode) .documentation .note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px !important;
+  background: var(--surface) !important;
+  color: var(--ink-2) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 3px solid var(--tone-info) !important;
+  border-radius: var(--radius) !important;
+}
+html:is(.dark-mode, .light-mode) .documentation .note > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* Kontaktné centrum: the read-only request text was a pale yellow box */
+html:is(.dark-mode, .light-mode) .kc-input-wannabe {
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  padding: 12px 14px !important;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+}
+
+/* faculty logos (/img/loga/...) are dark ink: give them a light plate in dark mode */
+html.dark-mode .mainpage img[src*="/img/loga/"] {
+  background: #f3f3f6;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+}
+
+/* folder trees (table.strom, e.g. Elektronické študijné materiály): a wrapped
+   folder name overlapped the next row - the site's tree lines need
+   line-height 0, the name cells don't */
+html:is(.dark-mode, .light-mode) .mainpage table.strom:not(:has(td[background*="osa-"])) td.strom:has(a) {
+  line-height: 1.35 !important;
+  padding: 2px 0 !important;
+}
+
+/* layout.js: a table wider than the screen scrolls sideways instead of
+   being cut off at the edge */
+html:is(.dark-mode, .light-mode) main table.ba-xscroll {
+  display: block !important;
+  max-width: 100% !important;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+/* STU's own scripts (stulocal) open with a "not part of UIS" note table */
+html:is(.dark-mode, .light-mode) table.uni-devel-info {
+  max-width: calc(100% - 24px);
+  margin: 8px auto;
+  color: var(--mute);
+}
+
+/* help pages are laid out 600px wide */
+html:is(.dark-mode, .light-mode) .documentation {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
+  /* Súhlasy používateľa: one column; the "udeliť / odvolať" buttons wrap */
+  html:is(.dark-mode, .light-mode) table.souhlasy_table,
+  html:is(.dark-mode, .light-mode) table.souhlasy_table > tbody,
+  html:is(.dark-mode, .light-mode) table.souhlasy_table > tbody > tr,
+  html:is(.dark-mode, .light-mode) table.souhlasy_table > tbody > tr > td {
+    display: block !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  html:is(.dark-mode, .light-mode) table.souhlasy_table table,
+  html:is(.dark-mode, .light-mode) table.souhlasy_table table > tbody,
+  html:is(.dark-mode, .light-mode) table.souhlasy_table table > tbody > tr {
+    display: block !important;
+    width: 100% !important;
+  }
+  html:is(.dark-mode, .light-mode) table.souhlasy_table table > tbody > tr > td:is(#ba-sh#ba-sh, td) {
+    display: flex !important;
+    flex: 1 1 100% !important;
+    align-items: center;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  html:is(.dark-mode, .light-mode) table.souhlasy_table td {
+    flex-wrap: wrap !important;
+    gap: 8px;
+    min-width: 0 !important;
+  }
+  html:is(.dark-mode, .light-mode) table.souhlasy_table input[type="submit"] {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  /* Kontaktné centrum request: the sidebar and the request sat side by side,
+     the request off the right edge - stack them */
+  html:is(.dark-mode, .light-mode) main .query {
+    display: block !important;
+  }
+  html:is(.dark-mode, .light-mode) main .query > * {
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  html:is(.dark-mode, .light-mode) table.souhlasy_table :is(.hider, .hider > a) {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+
+/* stepper buttons (2FA setup: "Mám aplikáciu") were the browser's grey
+   default - same look as the site's submit buttons */
+html:is(.dark-mode, .light-mode) .stepper__body__buttons button {
+  color: #fff !important;
+  background-color: var(--link) !important;
+  padding: 9px 18px;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+  cursor: pointer;
+  font: 600 13px/1 var(--font-sans) !important;
+}
+html:is(.dark-mode, .light-mode) .stepper__body__buttons button:hover {
+  filter: brightness(1.08);
+}
+
+/* ---- two-factor setup (twofactor.js): one row per app, a chip per store -- */
+
+html:is(.dark-mode, .light-mode) .ba-2fa-apps {
+  display: grid;
+  gap: 8px;
+  max-width: 640px;
+  margin: 6px 0 4px;
+}
+
+html:is(.dark-mode, .light-mode) .ba-2fa-app {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--surface) !important;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+html:is(.dark-mode, .light-mode) .ba-2fa-app-icon {
+  width: 36px !important;
+  height: 36px !important;
+  object-fit: contain;
+  border-radius: 22%;
+  background: #fff;
+}
+
+html:is(.dark-mode, .light-mode) .ba-2fa-app-name {
+  font-weight: 600;
+  color: var(--ink);
+  min-width: 0;
+}
+
+html:is(.dark-mode, .light-mode) .ba-2fa-stores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+html:is(.dark-mode, .light-mode) a.ba-2fa-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+html:is(.dark-mode, .light-mode) a.ba-2fa-store:hover {
+  border-color: var(--link);
+  color: var(--link) !important;
+}
+
+html:is(.dark-mode, .light-mode) a.ba-2fa-store svg {
+  flex: none;
+}
+
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
+  /* name beside the icon, the store chips on their own line below */
+  html:is(.dark-mode, .light-mode) .ba-2fa-app {
+    grid-template-columns: 36px minmax(0, 1fr);
+    row-gap: 10px;
+  }
+  html:is(.dark-mode, .light-mode) .ba-2fa-stores {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+/* ---- long drop-down lists (picker.js): a field + a searchable panel ----- */
+
+html:is(.dark-mode, .light-mode) select.ba-pick-native {
+  display: none !important;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick {
+  position: relative;
+  display: inline-block;
+  width: min(460px, 100%);
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px 6px 12px;
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-2) !important;
+  border-radius: var(--radius-sm) !important;
+  font: 500 13px/1.25 var(--font-sans) !important;
+  text-align: left;
+  cursor: pointer;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-field:focus-visible,
+html:is(.dark-mode, .light-mode) .ba-pick.is-open .ba-pick-field {
+  outline: none;
+  border-color: var(--link) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--link) 20%, transparent);
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-label small,
+html:is(.dark-mode, .light-mode) .ba-pick-text small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mute);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-field > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--mute);
+  transition: transform var(--t-fast) var(--ease);
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick.is-open .ba-pick-field > svg {
+  transform: rotate(180deg);
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-panel {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 6px);
+  left: 0;
+  width: max(100%, min(520px, 92vw));
+  display: flex;
+  flex-direction: column;
+  background: var(--surface) !important;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  box-shadow: var(--elev);
+  overflow: hidden;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-panel[hidden] {
+  display: none;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--mute);
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-search svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick .ba-pick-search input:is(#ba-pk#ba-pk, input) {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+  font: 500 14px/1.2 var(--font-sans) !important;
+  outline: none !important;
+  height: auto !important;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  max-height: min(360px, 50vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 6px 8px 6px calc(8px + var(--depth, 0) * 16px);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-row.is-active,
+html:is(.dark-mode, .light-mode) .ba-pick-row:hover {
+  background: var(--surface-2);
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-row[aria-selected="true"] {
+  color: var(--link);
+  font-weight: 600;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: var(--mute);
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-toggle[data-toggle]:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-toggle svg {
+  width: 14px;
+  height: 14px;
+  transform: rotate(-90deg);
+  transition: transform var(--t-fast) var(--ease);
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-toggle.is-open svg {
+  transform: none;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-text {
+  min-width: 0;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-note {
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 12px;
+}
+
+html:is(.dark-mode, .light-mode) .ba-pick-note[hidden] {
+  display: none;
+}
+
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
+  html:is(.dark-mode, .light-mode) .ba-pick {
+    width: 100%;
+  }
+  html:is(.dark-mode, .light-mode) .ba-pick-panel {
+    width: 100%;
+  }
+  html:is(.dark-mode, .light-mode) .ba-pick-row {
+    min-height: 40px;
+  }
+}
+
+/* ---- extras.js ------------------------------------------------------------ */
+
+/* empty table: icon over the site's own "nothing found" text */
+html:is(.dark-mode, .light-mode) main table.ba-empty td.ba-empty-cell {
+  padding: 22px 16px !important;
+  color: var(--mute) !important;
+  text-align: center !important;
+}
+html:is(.dark-mode, .light-mode) main td.ba-empty-cell > svg {
+  display: block;
+  margin: 0 auto 6px;
+  color: var(--mute-2);
+}
+
+/* copy buttons beside IBANs and symbols */
+html:is(.dark-mode, .light-mode) td.ba-copyable {
+  white-space: nowrap;
+}
+html:is(.dark-mode, .light-mode) button.ba-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 6px;
+  padding: 0 !important;
+  vertical-align: middle;
+  border: 1px solid var(--line-2) !important;
+  border-radius: 7px !important;
+  background: var(--surface-2) !important;
+  color: var(--mute) !important;
+  cursor: pointer;
+}
+html:is(.dark-mode, .light-mode) button.ba-copy:hover {
+  color: var(--link) !important;
+  border-color: var(--link) !important;
+}
+html:is(.dark-mode, .light-mode) button.ba-copy.is-done {
+  color: var(--tone-info) !important;
+  border-color: currentColor !important;
+}
+
+/* time left to a deadline */
+html:is(.dark-mode, .light-mode) .ba-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+html:is(.dark-mode, .light-mode) .ba-left.is-near {
+  background: color-mix(in srgb, var(--link) 16%, transparent);
+  color: var(--link);
+}
+
+/* open course survey on the portal tile */
+html:is(.dark-mode, .light-mode) .ba-tile-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-top: 6px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--link) 16%, transparent);
+  color: var(--link);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: center;
+  text-decoration: none;
+}
+html:is(.dark-mode, .light-mode) .ba-tile-badge svg {
+  flex: none;
+}
+
+/* forum smileys as system emoji (extras.js) */
+html:is(.dark-mode, .light-mode) .ba-emoji {
+  display: inline-block;
+  font: 18px/1 "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  vertical-align: middle;
+}
+html:is(.dark-mode, .light-mode) .nowrap:has(> .ba-emoji) > tt {
+  padding: 2px 6px;
+  margin-left: 4px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--mute);
+  font-size: 12px;
+}
+
+/* touch screens: the phone's date picker over the site's date field */
+html:is(.dark-mode, .light-mode) .ba-date {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+html:is(.dark-mode, .light-mode) input.ba-date-native {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0;
+  border: 0 !important;
+  cursor: pointer;
+}
+
+/* tables that scroll sideways: the first column stays in view */
+html:is(.dark-mode, .light-mode) main table.ba-xscroll > :is(thead, tbody) > tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface) !important;
+  box-shadow: 1px 0 0 var(--line);
+}
+
+/* ---- printing any page (the timetable has its own .ba-print copy) -------- */
+@media print {
+  html:is(.dark-mode, .light-mode):not(:has(body > .ba-print)) {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #f6f5f6;
+    --ink: #111;
+    --ink-2: #222;
+    --mute: #555;
+    --mute-2: #777;
+    --line: #ddd;
+    --line-2: #ccc;
+    --elev: none;
+    --elev-lift: none;
+    --link: var(--link-raw);
+    background: #fff !important;
+    color: #111 !important;
+  }
+  html:is(.dark-mode, .light-mode):not(:has(body > .ba-print)) :is(
+    #header, #menu-popup, nav:has(> .breadcrumb), .breadcrumb, .buttonsinbreadcrumbs, .searchinbreadcrumbs, .helpinbreadcrumbs,
+    #ba-pbar, #ba-ptabs, #ba-pdrawer, #ba-pscrim, #ba-skel, #ba-msg, #ba-snow,
+    table.portal_menu, .uisLegend, .ba-copy, .ba-pick-panel, #cookiebar, .cookiebar,
+    input[type="submit"], input[type="button"], button
+  ) {
+    display: none !important;
+  }
+  html:is(.dark-mode, .light-mode):not(:has(body > .ba-print)) :is(body, #base, .wholepage, #stranka, main) {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+  html:is(.dark-mode, .light-mode):not(:has(body > .ba-print)) main :is(table, tr, .ba-2fa-app, .ba-sched-ev) {
+    break-inside: avoid;
+  }
+  html:is(.dark-mode, .light-mode):not(:has(body > .ba-print)) main a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+  html:is(.dark-mode, .light-mode):not(:has(body > .ba-print)) *,
+  html:is(.dark-mode, .light-mode):not(:has(body > .ba-print)) *::before,
+  html:is(.dark-mode, .light-mode):not(:has(body > .ba-print)) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* what a status icon means, on tap (extras.js) */
+html:is(.dark-mode, .light-mode) main td .uf-icon[aria-label]:not(a .uf-icon) {
+  cursor: help;
+}
+html:is(.dark-mode, .light-mode) .ba-tip {
+  position: absolute;
+  z-index: 60;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--bg);
+  font: 600 12.5px/1.3 var(--font-sans);
+  box-shadow: var(--elev);
+  pointer-events: none;
+}
+
+/* keyboard focus on everything that can take it, not only links, buttons
+   and inputs (selects, text areas, folds, the site's tabindex widgets) */
+html:is(.dark-mode, .light-mode) :is(select, textarea, summary, [tabindex]:not([tabindex="-1"]), [role="button"], label:has(> input)):focus-visible {
+  outline: 2px solid var(--link) !important;
+  outline-offset: 2px;
+}
+
+/* ---- quick jump, Ctrl+K (palette.js) ---------------------------------------- */
+html:is(.dark-mode, .light-mode) .ba-pal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12vh 16px 16px;
+  background: color-mix(in srgb, #000 45%, transparent);
+  backdrop-filter: blur(2px);
+}
+html:is(.dark-mode, .light-mode) .ba-pal-box {
+  width: min(560px, 100%);
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-lift);
+  overflow: hidden;
+}
+html:is(.dark-mode, .light-mode) .ba-pal-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--mute);
+}
+html:is(.dark-mode, .light-mode) .ba-pal-search > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+html:is(.dark-mode, .light-mode) .ba-pal-search input:is(#ba-pl#ba-pl, input) {
+  flex: 1;
+  min-width: 0;
+  height: auto !important;
+  padding: 4px 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: var(--ink) !important;
+  font: 500 16px/1.3 var(--font-sans) !important;
+}
+html:is(.dark-mode, .light-mode) .ba-pal-search kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  color: var(--mute);
+  font: 600 11px/1.2 var(--font-sans);
+}
+html:is(.dark-mode, .light-mode) .ba-pal-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+}
+html:is(.dark-mode, .light-mode) .ba-pal-list li {
+  margin: 0;
+}
+html:is(.dark-mode, .light-mode) .ba-pal-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--ink) !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+html:is(.dark-mode, .light-mode) .ba-pal-list a small {
+  overflow: hidden;
+  color: var(--mute);
+  font-size: 11.5px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html:is(.dark-mode, .light-mode) .ba-pal-list li.is-active a,
+html:is(.dark-mode, .light-mode) .ba-pal-list a:hover {
+  background: var(--surface-2);
+}
+html:is(.dark-mode, .light-mode) .ba-pal-list li.is-active a {
+  box-shadow: inset 3px 0 0 var(--link);
+}
+html:is(.dark-mode, .light-mode) .ba-pal-empty {
+  padding: 16px 12px;
+  color: var(--mute);
+  font-size: 13px;
+}
+
+/* E-index: credits obtained as a ring (studies.js creditRing) */
+html:is(.dark-mode, .light-mode) .ba-stat.ba-stat-ring {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  align-items: center;
+}
+html:is(.dark-mode, .light-mode) .ba-stat-ring > .ba-ring {
+  grid-row: 1 / 3;
+}
+html:is(.dark-mode, .light-mode) .ba-stat-ring b small {
+  color: var(--mute);
+  font-size: 16px;
+  font-weight: 500;
+}
+html:is(.dark-mode, .light-mode) .ba-ring-track {
+  stroke: var(--line-2);
+}
+html:is(.dark-mode, .light-mode) .ba-ring-fill {
+  stroke: var(--link);
+}
+html:is(.dark-mode, .light-mode) .ba-ring text {
+  fill: var(--ink);
+  font: 700 11px var(--font-sans);
+}
+
+/* topic seats (extras.js) */
+html:is(.dark-mode, .light-mode) .ba-seat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+html:is(.dark-mode, .light-mode) .ba-seat.is-free {
+  background: color-mix(in srgb, var(--tone-info) 15%, transparent);
+  color: var(--ink);
+}
+html:is(.dark-mode, .light-mode) .ba-seat.is-full {
+  background: var(--surface-2);
+  color: var(--mute);
+}
+html:is(.dark-mode, .light-mode) .ba-seat-word {
+  margin-right: 2px;
+}
+
+/* classmates as cards (extras.js) */
+html:is(.dark-mode, .light-mode) main table.ba-mates-src:is(#ba-ms#ba-ms, table) {
+  display: none !important;
+}
+html:is(.dark-mode, .light-mode) .ba-mates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 10px;
+  margin: 8px 0 16px;
+}
+html:is(.dark-mode, .light-mode) .ba-mate {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+html:is(.dark-mode, .light-mode) .ba-mate-initials {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--link) 18%, var(--surface-2));
+  color: var(--link);
+  font: 700 14px/1 var(--font-sans);
+  letter-spacing: .02em;
+}
+html:is(.dark-mode, .light-mode) .ba-mate-body {
+  flex: 1;
+  min-width: 0;
+}
+html:is(.dark-mode, .light-mode) a.ba-mate-name {
+  display: block;
+  overflow: hidden;
+  color: var(--ink) !important;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html:is(.dark-mode, .light-mode) .ba-mate-body small {
+  display: block;
+  overflow: hidden;
+  color: var(--mute);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html:is(.dark-mode, .light-mode) a.ba-mate-mail {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--mute) !important;
+}
+html:is(.dark-mode, .light-mode) a.ba-mate-mail:hover {
+  color: var(--link) !important;
+}
+html:is(.dark-mode, .light-mode) form.ba-mates-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+html:is(.dark-mode, .light-mode) form.ba-mates-actions > :is(p, br, .small) {
+  display: none;
+}
+html:is(.dark-mode, .light-mode) form.ba-mates-actions input[name="zobraz_fotky"] {
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-2) !important;
+}
+
+/* thesis assignment (zobraz_zp.pl, extras.js): one sheet, no cards in cards */
+html:is(.dark-mode, .light-mode) main table.ba-assign:is(#ba-as#ba-as, table) {
+  display: table !important;
+  width: 100% !important;
+  max-width: 900px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-lg) !important;
+  background: var(--surface) !important;
+  box-shadow: var(--elev) !important;
+  overflow: hidden;
+}
+html:is(.dark-mode, .light-mode) main table.ba-assign table:is(#ba-as#ba-as, table) {
+  width: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html:is(.dark-mode, .light-mode) main table.ba-assign :is(tr, td):is(#ba-as#ba-as, td, tr) {
+  background: transparent !important;
+}
+html:is(.dark-mode, .light-mode) main table.ba-assign td:is(#ba-as#ba-as, td) {
+  width: auto !important;
+  padding: 8px 20px !important;
+  border-color: var(--line) !important;
+}
+html:is(.dark-mode, .light-mode) main table.ba-assign td > br:first-child,
+html:is(.dark-mode, .light-mode) main table.ba-assign td.ba-assign-logo > br,
+html:is(.dark-mode, .light-mode) main table.ba-assign td.ba-assign-title > :is(br, p) {
+  display: none;
+}
+html:is(.dark-mode, .light-mode) main table.ba-assign td.ba-assign-logo:is(#ba-as#ba-as, td) {
+  padding: 12px 20px 4px !important;
+  text-align: center !important;
+}
+html:is(.dark-mode, .light-mode) main table.ba-assign td.ba-assign-logo img {
+  display: block;
+  margin: 0 auto !important;
+  max-height: 72px;
+}
+html:is(.dark-mode, .light-mode) main table.ba-assign td.ba-assign-title:is(#ba-as#ba-as, td) {
+  padding: 18px 20px 14px !important;
+  text-align: center !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+html:is(.dark-mode, .light-mode) main table.ba-assign td.ba-assign-title big b {
+  color: var(--ink);
+  font: 700 18px/1.3 var(--font-sans);
+  letter-spacing: .04em;
+}
+/* label | value rows */
+html:is(.dark-mode, .light-mode) main table.ba-assign table tr > td:first-child:not(:only-child):is(#ba-as#ba-as, td) {
+  width: 220px !important;
+  color: var(--mute) !important;
+  font-size: 12.5px;
+}
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
+  html:is(.dark-mode, .light-mode) main table.ba-assign table tr > td:first-child:not(:only-child):is(#ba-as#ba-as, td) {
+    width: auto !important;
+  }
+  html:is(.dark-mode, .light-mode) main table.ba-assign td:is(#ba-as#ba-as, td) {
+    padding: 6px 8px !important;
+  }
+  html:is(.dark-mode, .light-mode) main table.ba-assign :is(tbody, tr, td) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+  html:is(.dark-mode, .light-mode) main table.ba-assign td.ba-assign-title big b {
+    font-size: 15px;
+  }
+  html:is(.dark-mode, .light-mode) main table.ba-assign span[style*="font-size"] b {
+    font-size: 15px;
+  }
+}
+
+/* Kontaktné centrum request as a thread (extras.js) */
+html:is(.dark-mode, .light-mode) .ba-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 720px;
+  margin: 10px 0 16px;
+}
+html:is(.dark-mode, .light-mode) .ba-msg {
+  max-width: 86%;
+}
+html:is(.dark-mode, .light-mode) .ba-msg.is-mine {
+  align-self: flex-end;
+}
+html:is(.dark-mode, .light-mode) .ba-msg.is-reply {
+  align-self: flex-start;
+}
+html:is(.dark-mode, .light-mode) .ba-msg-meta {
+  margin: 0 6px 4px;
+  color: var(--mute);
+  font-size: 12px;
+}
+html:is(.dark-mode, .light-mode) .ba-msg.is-mine .ba-msg-meta {
+  text-align: right;
+}
+html:is(.dark-mode, .light-mode) .ba-msg-meta b {
+  color: var(--ink);
+  font-weight: 600;
+}
+html:is(.dark-mode, .light-mode) .ba-msg-label {
+  margin-right: 6px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--tone-info) 16%, transparent);
+  color: var(--ink);
+  font-weight: 600;
+}
+html:is(.dark-mode, .light-mode) .ba-msg.is-mine .kc-input-wannabe {
+  resize: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 16px 16px 4px 16px !important;
+  background: color-mix(in srgb, var(--link) 16%, var(--surface)) !important;
+}
+html:is(.dark-mode, .light-mode) .ba-msg.is-reply .ba-msg-text {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px 16px 16px 4px;
+  background: var(--surface-2);
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+/* ---- folder tree panel (trees.js) ----------------------------------------- */
+html:is(.dark-mode, .light-mode) .ba-tree {
+  max-width: 980px;
+  margin: 14px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--elev);
+}
+html:is(.dark-mode, .light-mode) .ba-tree-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+html:is(.dark-mode, .light-mode) .ba-tree-search {
+  display: flex;
+  flex: 1 1 260px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--mute);
+}
+html:is(.dark-mode, .light-mode) .ba-tree-search:focus-within {
+  border-color: var(--link);
+}
+html:is(.dark-mode, .light-mode) .ba-tree-search svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+html:is(.dark-mode, .light-mode) .ba-tree-search input:is(#ba-tr#ba-tr, input) {
+  flex: 1;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: none;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+  font: 14px/1.3 var(--font-sans);
+}
+html:is(.dark-mode, .light-mode) .ba-tree-bar > input[type="button"]:is(#ba-tr#ba-tr, input) {
+  height: 38px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border: 1px solid var(--line-2) !important;
+  border-radius: var(--radius) !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+  font-weight: 600 !important;
+}
+html:is(.dark-mode, .light-mode) .ba-tree-bar > input[type="button"]:is(#ba-tr#ba-tr, input):hover {
+  background: var(--surface-2) !important;
+}
+
+/* shortcuts to folders with something new */
+html:is(.dark-mode, .light-mode) .ba-tree-fresh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+html:is(.dark-mode, .light-mode) .ba-tree-fresh-title {
+  margin-right: 4px;
+  color: var(--mute);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+html:is(.dark-mode, .light-mode) a.ba-tree-chip:is(#ba-tr#ba-tr, a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 5px 6px 5px 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-pill);
+  color: var(--ink) !important;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+html:is(.dark-mode, .light-mode) .ba-tree-chip > span:first-child {
+  min-width: 0;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html:is(.dark-mode, .light-mode) a.ba-tree-chip:is(#ba-tr#ba-tr, a):hover {
+  border-color: var(--link);
+  background: var(--surface-2);
+}
+html:is(.dark-mode, .light-mode) .ba-tree-new,
+html:is(.dark-mode, .light-mode) .ba-tree-n {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+html:is(.dark-mode, .light-mode) .ba-tree-new {
+  background: var(--link-raw);
+  color: #fff;
+}
+html:is(.dark-mode, .light-mode) .ba-tree-n {
+  background: var(--surface-2);
+  color: var(--mute);
+}
+
+/* rows */
+html:is(.dark-mode, .light-mode) .ba-tree .tree:is(#ba-tr#ba-tr, div) {
+  padding: 8px 10px 12px;
+}
+html:is(.dark-mode, .light-mode) .ba-tree .node-icon-container:is(#ba-tr#ba-tr, div) {
+  padding: 0 8px 0 2px;
+  border-radius: var(--radius-sm);
+}
+html:is(.dark-mode, .light-mode) .ba-tree .node-icon-container:is(#ba-tr#ba-tr, div):hover {
+  background: var(--surface-2) !important;
+}
+html:is(.dark-mode, .light-mode) .ba-tree .node-label:is(#ba-tr#ba-tr, div) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  min-height: 0;
+}
+html:is(.dark-mode, .light-mode) .ba-tree .node-label:is(#ba-tr#ba-tr, div) > a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+html:is(.dark-mode, .light-mode) .ba-tree .node-label:is(#ba-tr#ba-tr, div) > a:hover {
+  text-decoration: underline;
+}
+html:is(.dark-mode, .light-mode) .ba-tree.is-folders .node-label::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: var(--mute);
+  -webkit-mask: var(--ba-folder) center / contain no-repeat;
+  mask: var(--ba-folder) center / contain no-repeat;
+  --ba-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 3a1 1 0 0 1 .608 .206l.1 .087l2.706 2.707h6.586a3 3 0 0 1 2.995 2.824l.005 .176v8a3 3 0 0 1 -2.824 2.995l-.176 .005h-14a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-11a3 3 0 0 1 2.824 -2.995l.176 -.005h4z'/%3E%3C/svg%3E");
+}
+html:is(.dark-mode, .light-mode) .ba-tree.is-folders .node-container.active:not(.closed) .node-label::before {
+  --ba-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19l2.757 -7.351a1 1 0 0 1 .936 -.649h12.307a1 1 0 0 1 .986 1.164l-.996 5.211a2 2 0 0 1 -1.964 1.625h-14.026a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2h4l3 3h7a2 2 0 0 1 2 2v2'/%3E%3C/svg%3E");
+}
+html:is(.dark-mode, .light-mode) .ba-tree.is-folders .node-label:has(> a > b)::before {
+  background: var(--link);
+}
+/* what you may do in the folder: at the right edge, quiet until hovered */
+html:is(.dark-mode, .light-mode) .ba-tree .node-label:is(#ba-tr#ba-tr, div) > .uf-icon {
+  flex: none;
+  margin-left: auto !important;
+  color: var(--mute);
+  opacity: .55;
+}
+html:is(.dark-mode, .light-mode) .ba-tree .node-label:is(#ba-tr#ba-tr, div) > .uf-icon ~ .uf-icon {
+  margin-left: 0 !important;
+}
+html:is(.dark-mode, .light-mode) .ba-tree .node-icon-container:hover .node-label > .uf-icon {
+  opacity: 1;
+}
+
+/* filter: only matching rows and the folders above them */
+html:is(.dark-mode, .light-mode) .ba-tree .tree.is-filter li:not(.ba-on) {
+  display: none;
+}
+html:is(.dark-mode, .light-mode) .ba-tree .tree.is-filter .subtree {
+  display: block !important;
+}
+html:is(.dark-mode, .light-mode) .ba-tree .tree.is-filter li:not(.ba-hit) > .node-container .node-label {
+  opacity: .6;
+}
+html:is(.dark-mode, .light-mode) .ba-tree .tree.is-filter .node-icon {
+  visibility: hidden;
+}
+html:is(.dark-mode, .light-mode) .ba-tree-none {
+  margin: 0;
+  padding: 8px 20px 24px;
+  color: var(--mute);
+}
+html:is(.dark-mode, .light-mode) .ba-tree-none[hidden] {
+  display: none;
+}
+
+/* storage quota: three numbers over one bar */
+html:is(.dark-mode, .light-mode) .ba-quota {
+  max-width: 980px;
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--elev);
+}
+html:is(.dark-mode, .light-mode) table.ba-quota-src:is(#ba-tr#ba-tr, table) {
+  display: none !important;
+}
+html:is(.dark-mode, .light-mode) .ba-quota-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 36px;
+  margin: 0 0 12px;
+}
+html:is(.dark-mode, .light-mode) .ba-quota-stats > div:is(#ba-tr#ba-tr, div) {
+  flex: 0 0 auto;
+  width: auto !important;
+}
+html:is(.dark-mode, .light-mode) .ba-quota-stats dt {
+  color: var(--mute);
+  font-size: 12.5px;
+}
+html:is(.dark-mode, .light-mode) .ba-quota-stats dd {
+  margin: 2px 0 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+html:is(.dark-mode, .light-mode) .ba-quota-bar {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+html:is(.dark-mode, .light-mode) .ba-quota-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--link);
+}
+html:is(.dark-mode, .light-mode) .ba-quota.is-full .ba-quota-bar > span {
+  background: var(--tone-danger);
+}
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
+  html:is(.dark-mode, .light-mode) .ba-tree-bar > input[type="button"]:is(#ba-tr#ba-tr, input) {
+    flex: 1 1 40%;
+    height: 42px !important;
+  }
+  html:is(.dark-mode, .light-mode) .ba-tree-search {
+    flex-basis: 100%;
+    height: 42px;
+  }
+  html:is(.dark-mode, .light-mode) .ba-tree-search input:is(#ba-tr#ba-tr, input) {
+    font-size: 16px;
+  }
+  html:is(.dark-mode, .light-mode) .ba-tree .tree:is(#ba-tr#ba-tr, div) {
+    padding: 6px 4px 10px;
+  }
+  html:is(.dark-mode, .light-mode) a.ba-tree-chip:is(#ba-tr#ba-tr, a):nth-of-type(n+6) {
+    display: none;
+  }
+}
+
+/* ---- Kontaktné centrum ----------------------------------------------------- */
+/* Hľadám riešenie: folders as a side list, forms as cards */
+html:is(.dark-mode, .light-mode) .kc-forms-selection {
+  gap: 20px;
+  max-width: 980px;
+  min-height: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--elev);
+}
+html:is(.dark-mode, .light-mode) .kc-folders {
+  flex: 0 0 300px;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  padding: 0;
+}
+html:is(.dark-mode, .light-mode) .kc-folder-name {
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  color: var(--ink-2);
+  line-height: 1.35;
+}
+html:is(.dark-mode, .light-mode) .kc-folder-name > * {
+  flex: none;
+}
+/* one folder icon: open for the selected one (icons.js replaces the marked
+   spans the site's own rule looks for) */
+html:is(.dark-mode, .light-mode) .kc-folder-name[data-selected="1"] > :nth-child(2):is(#ba-kc#ba-kc, *),
+html:is(.dark-mode, .light-mode) .kc-folder-name[data-selected="0"] > :nth-child(1):is(#ba-kc#ba-kc, *) {
+  display: none !important;
+}
+html:is(.dark-mode, .light-mode) .kc-folder-name:hover {
+  background: var(--surface-2);
+}
+html:is(.dark-mode, .light-mode) .kc-folder-name[data-selected="1"] {
+  background: color-mix(in srgb, var(--link) 14%, transparent);
+  color: var(--link);
+  font-weight: 600;
+}
+html:is(.dark-mode, .light-mode) .kc-divider {
+  background: var(--line);
+}
+html:is(.dark-mode, .light-mode) .kc-forms {
+  flex: 1;
+  min-width: 0;
+}
+html:is(.dark-mode, .light-mode) .kc-forms-in-folder {
+  gap: 10px;
+}
+html:is(.dark-mode, .light-mode) .kc-forms-in-folder > .uis_msg {
+  margin: 0 !important;
+}
+html:is(.dark-mode, .light-mode) a.kc-form-name:is(#ba-kc#ba-kc, a) {
+  width: 100%;
+  gap: 12px;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--ink) !important;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none !important;
+}
+html:is(.dark-mode, .light-mode) a.kc-form-name:is(#ba-kc#ba-kc, a)::first-letter {
+  text-transform: uppercase;
+}
+html:is(.dark-mode, .light-mode) a.kc-form-name:is(#ba-kc#ba-kc, a):hover {
+  border-color: var(--link);
+  box-shadow: none;
+}
+html:is(.dark-mode, .light-mode) a.kc-form-name .uf-icon {
+  color: var(--link);
+}
+html:is(.dark-mode, .light-mode) form.ba-kc-search:is(#ba-kc#ba-kc, form) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: 980px !important;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--elev);
+}
+html:is(.dark-mode, .light-mode) .ba-kc-search > :is(b, .small, .ba-help):is(#ba-kc#ba-kc, b, div, details) {
+  flex: 1 0 100% !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+html:is(.dark-mode, .light-mode) .ba-kc-search > b {
+  color: var(--ink);
+  font-size: 16px;
+}
+html:is(.dark-mode, .light-mode) .ba-kc-search > :is(br, p) {
+  display: none;
+}
+html:is(.dark-mode, .light-mode) .ba-kc-search > input[type="text"]:is(#ba-kc#ba-kc, input) {
+  flex: 1 1 260px;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 40px !important;
+  margin: 0 !important;
+}
+html:is(.dark-mode, .light-mode) .ba-kc-search > input[type="submit"]:is(#ba-kc#ba-kc, input) {
+  height: 40px !important;
+  margin: 0 !important;
+}
+html:is(.dark-mode, .light-mode) .ba-kc-search ~ hr.uisseparator {
+  display: none;
+}
+
+/* one request: side panel + conversation */
+html:is(.dark-mode, .light-mode) main .query {
+  gap: 24px;
+  align-items: flex-start;
+}
+html:is(.dark-mode, .light-mode) .query > .kc-divider {
+  display: none;
+}
+html:is(.dark-mode, .light-mode) #kc-sidebar {
+  flex: 0 0 340px;
+  max-width: 340px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--elev);
+  overflow: hidden;
+}
+html:is(.dark-mode, .light-mode) #kc-sidebar .kc-sidebar-header,
+html:is(.dark-mode, .light-mode) .query .small-header {
+  position: static;
+  min-height: 0;
+  margin: 0;
+  padding: 14px 16px 6px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.35;
+}
+html:is(.dark-mode, .light-mode) .query .small-header {
+  padding: 0 0 12px;
+}
+html:is(.dark-mode, .light-mode) #kc-sidebar .kc-sidebar-subject {
+  gap: 2px;
+  padding: 6px 16px 14px;
+  color: var(--ink);
+}
+html:is(.dark-mode, .light-mode) #kc-sidebar .kc-sidebar-subject > div:nth-child(odd) {
+  color: var(--mute);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+html:is(.dark-mode, .light-mode) #kc-sidebar .kc-sidetabs-divider {
+  display: none;
+}
+html:is(.dark-mode, .light-mode) #kc-sidebar table.kc-sidebar:is(#ba-kc#ba-kc, table) {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-block: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html:is(.dark-mode, .light-mode) #kc-sidebar table.kc-sidebar td:is(#ba-kc#ba-kc, td) {
+  padding: 8px 16px !important;
+  background: none !important;
+  font-size: 13px;
+}
+html:is(.dark-mode, .light-mode) #kc-sidebar .kc-sidetabs {
+  gap: 2px;
+  padding: 8px;
+}
+html:is(.dark-mode, .light-mode) #kc-sidebar .kc-sidetabs a {
+  gap: 10px;
+  padding: 9px 10px;
+  box-sizing: border-box;
+  border-radius: var(--radius);
+  color: var(--ink-2) !important;
+  text-decoration: none !important;
+}
+html:is(.dark-mode, .light-mode) #kc-sidebar .kc-sidetabs a:hover {
+  background: var(--surface-2);
+}
+html:is(.dark-mode, .light-mode) #kc-sidebar .kc-sidetabs a:has(> b) {
+  background: color-mix(in srgb, var(--link) 14%, transparent);
+  color: var(--link) !important;
+}
+html:is(.dark-mode, .light-mode) .query .kc-query-more-info {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+html:is(.dark-mode, .light-mode) .query .kc-query-more-info b {
+  color: var(--mute);
+  font-weight: 400;
+}
+html:is(.dark-mode, .light-mode) .query > div:last-child {
+  min-width: 0;
+  max-width: 760px;
+}
+html:is(.dark-mode, .light-mode) #kc-non-query-fields > big {
+  color: var(--ink);
+}
+html:is(.dark-mode, .light-mode) .ba-msg.is-mine .kc-input-wannabe:is(#ba-kc#ba-kc, div) {
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  box-shadow: none !important;
+}
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
+  html:is(.dark-mode, .light-mode) .kc-forms-selection,
+  html:is(.dark-mode, .light-mode) main .query {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  html:is(.dark-mode, .light-mode) .kc-folders,
+  html:is(.dark-mode, .light-mode) #kc-sidebar {
+    flex: none;
+    max-width: none;
+  }
+  html:is(.dark-mode, .light-mode) .kc-forms-selection > .kc-divider {
+    width: auto;
+    height: 1px;
+  }
+  html:is(.dark-mode, .light-mode) .query .kc-query-more-info {
+    width: auto;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  }
+  html:is(.dark-mode, .light-mode) .ba-msg {
+    max-width: 94%;
+  }
+}
+
+/* ---- long tick lists (forms.js) -------------------------------------------- */
+html:is(.dark-mode, .light-mode) .ba-ticks-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 8px;
+}
+html:is(.dark-mode, .light-mode) button.ba-ticks-state:is(#ba-tk#ba-tk, button) {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+  font: 600 13px/1.3 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+html:is(.dark-mode, .light-mode) button.ba-ticks-state svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--mute);
+  transform: rotate(180deg);
+  transition: transform .2s var(--ease);
+}
+html:is(.dark-mode, .light-mode) .ba-ticks.is-shut button.ba-ticks-state svg {
+  transform: none;
+}
+html:is(.dark-mode, .light-mode) button.ba-ticks-act:is(#ba-tk#ba-tk, button) {
+  min-height: 30px;
+  margin: 0 !important;
+  padding: 4px 12px !important;
+  border: 1px solid var(--line-2) !important;
+  border-radius: var(--radius-pill) !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+  font: 600 12px/1.3 var(--font-sans);
+  cursor: pointer;
+}
+html:is(.dark-mode, .light-mode) button.ba-ticks-act:is(#ba-tk#ba-tk, button):hover {
+  background: var(--surface-2) !important;
+}
+html:is(.dark-mode, .light-mode) input.ba-ticks-search:is(#ba-tk#ba-tk, input) {
+  flex: 1 1 100%;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 36px !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+  padding: 0 12px !important;
+  border: 1px solid var(--line-2) !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+}
+html:is(.dark-mode, .light-mode) .ba-ticks .ba-tick.ba-tick-off:is(#ba-tk#ba-tk, *),
+html:is(.dark-mode, .light-mode) .ba-ticks .ba-tick-off + .ba-tick-br,
+html:is(.dark-mode, .light-mode) .ba-ticks.is-shut > .ba-tick:is(#ba-tk#ba-tk, *),
+html:is(.dark-mode, .light-mode) .ba-ticks.is-shut > .ba-tick-br,
+html:is(.dark-mode, .light-mode) .ba-ticks.is-shut .ba-ticks-search:is(#ba-tk#ba-tk, input) {
+  display: none !important;
+}
+
+/* choosing a study or period opens it at once (forms.js) */
+html:is(.dark-mode, .light-mode) #titulek input.ba-pick-go:is(#ba-tk#ba-tk, input) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+html:is(.dark-mode, .light-mode) #titulek input.ba-pick-go:is(#ba-tk#ba-tk, input):focus {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 8px 16px !important;
+  opacity: 1;
+}
+html:is(.dark-mode, .light-mode) #titulek select.ba-study-pick {
+  max-width: 100%;
+  margin: 0 4px;
+}
+
+/* swipe a message (swipe.js) */
+html:is(.dark-mode, .light-mode) .ba-mail-list.ba-swipes:is(#ba-sw#ba-sw, table) {
+  overflow: hidden !important;
+}
+html:is(.dark-mode, .light-mode) .ba-mail-list.ba-swipes > tbody > tr:is(#ba-sw#ba-sw, tr) {
+  position: relative;
+}
+html:is(.dark-mode, .light-mode) .ba-swipe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  display: flex;
+  width: 216px;
+}
+html:is(.dark-mode, .light-mode) .ba-swipe > a:is(#ba-sw#ba-sw, a) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  background: var(--surface-2);
+  border-left: 1px solid var(--line);
+  color: var(--ink) !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  line-height: 1.2 !important;
+  text-indent: 0 !important;
+  text-decoration: none !important;
+}
+html:is(.dark-mode, .light-mode) .ba-swipe > a.is-delete:is(#ba-sw#ba-sw, a) {
+  background: #b3261e;
+  color: #fff !important;
+}
+html:is(.dark-mode, .light-mode) .ba-swipe > a.is-delete .uf-icon > svg {
+  color: #fff !important;
+  fill: currentColor;
+}
+
+/* ---- Súhlasy používateľa: cards --------------------------------------------- */
+html:is(.dark-mode, .light-mode) table.souhlasy_table:is(#ba-so#ba-so, table),
+html:is(.dark-mode, .light-mode) table.souhlasy_table:is(#ba-so#ba-so, table) > tbody,
+html:is(.dark-mode, .light-mode) table.souhlasy_table:is(#ba-so#ba-so, table) > tbody > tr,
+html:is(.dark-mode, .light-mode) table.souhlasy_table:is(#ba-so#ba-so, table) > tbody > tr > td {
+  display: block !important;
+  width: auto !important;
+  max-width: 860px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+/* spacer rows: a lone <br>, or nothing */
+html:is(.dark-mode, .light-mode) table.souhlasy_table > tbody > tr:not(:has(.souhlas, input, .small, .uisLegend, b, .hider, textarea, img)):is(#ba-so#ba-so#ba-so, tr) {
+  display: none !important;
+}
+html:is(.dark-mode, .light-mode) table.souhlasy_table #error_message:not(:has(table)) {
+  display: none !important;
+}
+html:is(.dark-mode, .light-mode) table.souhlasy_table .bunka_seda:is(#ba-so#ba-so, td) {
+  margin: 14px 0;
+}
+html:is(.dark-mode, .light-mode) table.souhlasy_table .bunka_seda table:is(#ba-so#ba-so, table) {
+  width: auto !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html:is(.dark-mode, .light-mode) table.souhlasy_table .bunka_seda table td:is(#ba-so#ba-so, td) {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  text-align: left !important;
+}
+html:is(.dark-mode, .light-mode) table.souhlasy_table .bunka_seda br {
+  display: none;
+}
+html:is(.dark-mode, .light-mode) table.souhlasy_table .bunka_seda input:is(#ba-so#ba-so, input) {
+  margin: 0 !important;
+}
+html:is(.dark-mode, .light-mode) .souhlas:is(#ba-so#ba-so, div) {
+  width: auto !important;
+  max-width: 860px !important;
+  margin: 0 0 12px !important;
+  padding: 16px 18px !important;
+  box-sizing: border-box;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-lg);
+  background: var(--surface) !important;
+  box-shadow: var(--elev);
+  color: var(--ink);
+}
+html:is(.dark-mode, .light-mode) .souhlas .data_row:is(#ba-so#ba-so, div) {
+  display: grid !important;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  width: auto !important;
+}
+html:is(.dark-mode, .light-mode) .souhlas .data_row > div:is(#ba-so#ba-so, div) {
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html:is(.dark-mode, .light-mode) .souhlas .souhlas_obrazek:is(#ba-so#ba-so, div) {
+  grid-area: 1 / 1 / 3 / 2;
+}
+html:is(.dark-mode, .light-mode) .souhlas .souhlas_nazev:is(#ba-so#ba-so, div) {
+  grid-area: 1 / 2 / 2 / 3;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+html:is(.dark-mode, .light-mode) .souhlas .souhlas_status_text:is(#ba-so#ba-so, div) {
+  grid-area: 2 / 2 / 3 / 3;
+  color: var(--mute);
+  font-size: 13px;
+}
+html:is(.dark-mode, .light-mode) .souhlas .souhlas_status_text i {
+  font-style: normal;
+}
+html:is(.dark-mode, .light-mode) .souhlas .souhlas_cudliky:is(#ba-so#ba-so, div) {
+  grid-area: 1 / 3 / 3 / 4;
+}
+
+html:is(.dark-mode, .light-mode) .mainpage table.form-edit > tbody > tr.ba-tick-title:is(#ba-tk#ba-tk, tr) {
+  display: flex !important;
+}
+html:is(.dark-mode, .light-mode) tr.ba-tick-title > td {
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+
+/* ---- document lists: new / read (trees.js) ----------------------------------- */
+html:is(.dark-mode, .light-mode) .ba-doc-state {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0;
+}
+html:is(.dark-mode, .light-mode) tr.ba-doc-new > td.betterais-cell-title,
+html:is(.dark-mode, .light-mode) tr.ba-doc-new > td:nth-child(3) {
+  font-weight: 700;
+}
+html:is(.dark-mode, .light-mode) .ba-doc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+html:is(.dark-mode, .light-mode) .ba-doc-bar input[type="submit"]:is(#ba-do#ba-do, input) {
+  margin: 0 !important;
+}
+html:is(.dark-mode, .light-mode) .ba-doc-bar input[type="submit"]:disabled:is(#ba-do#ba-do, input) {
+  opacity: .45;
+  cursor: default;
+}
+html:is(.dark-mode, .light-mode) .ba-doc-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 6px;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+/* the phone's cards have no tick box, so only "all" makes sense there */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) and (max-width: 1180px) {
+  html:is(.dark-mode, .light-mode) .ba-doc-bar:has(~ table.betterais-cards) :is(.ba-doc-all, input[name="oznacit_jako_prectene"]):is(#ba-do#ba-do, label, input) {
+    display: none !important;
   }
 }

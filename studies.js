@@ -80,6 +80,29 @@
     });
   }
 
+  // credits: UIS lists "credits enrolled", "credits obtained", "credits not
+  // obtained" first; the "obtained" tile gets a ring with the share of the
+  // enrolled ones and "/ N" (the label check is "kredit" - sk, cz and en)
+  function creditRing(rows, grid) {
+    const credit = rows.map((cells, i) => ({ cells, i })).filter(({ cells }) => /kredit|credit/i.test(text(cells[0])));
+    if (credit.length < 2) return;
+    const total = parseInt(text(credit[0].cells[1]), 10);
+    const got = parseInt(text(credit[1].cells[1]), 10);
+    if (!Number.isFinite(got) || !Number.isFinite(total) || total <= 0 || got > total) return;
+    const share = got / total;
+    const tile = grid.children[credit[1].i];
+    tile.classList.add('ba-stat-ring');
+    tile.querySelector('b').append(el('small', '', ` / ${total}`));
+    const r = 18;
+    const c = 2 * Math.PI * r;
+    tile.prepend(dom.parseMarkup(
+      `<svg class="ba-ring" viewBox="0 0 44 44" width="52" height="52" role="img" aria-label="${Math.round(share * 100)} %">` +
+      `<circle cx="22" cy="22" r="${r}" fill="none" stroke-width="5" class="ba-ring-track"/>` +
+      `<circle cx="22" cy="22" r="${r}" fill="none" stroke-width="5" stroke-linecap="round" class="ba-ring-fill" ` +
+      `stroke-dasharray="${(c * share).toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 22 22)"/>` +
+      `<text x="22" y="26" text-anchor="middle">${Math.round(share * 100)}%</text></svg>`));
+  }
+
   // a table whose only header is one cell spanning two columns, over
   // label | value rows
   function statTables() {
@@ -99,6 +122,7 @@
         tile.append(el('b', '', text(cells[1])), el('span', '', text(cells[0])));
         grid.append(tile);
       });
+      creditRing(rows, grid);
       section.append(grid);
       const toolbox = table.previousElementSibling;
       if (toolbox && toolbox.classList.contains('jstm-toolbox')) toolbox.remove();
